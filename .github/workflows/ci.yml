@@ -24,5 +24,7 @@ jobs:
       - name: Install Postgres 16 + pgTAP
         run: |
           sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
           sudo apt-get install -y postgresql-16 postgresql-16-pgtap
       - run: PG_BIN=/usr/lib/postgresql/16/bin scripts/db/test.sh
