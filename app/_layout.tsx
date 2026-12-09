@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { syncAnalyticsConsent, track } from '@/lib/analytics';
 import { initI18n } from '@/lib/i18n';
 import { initCrashReportingIfAllowed } from '@/lib/monitoring/sentry';
+import { useBrewLifecycle } from '@/features/brew/useBrewLifecycle';
 import { ThemeProvider, useTheme } from '@/theme';
 
 initI18n();
@@ -27,9 +28,9 @@ function ThemedStack() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Screen name="index" options={{ title: t('app.name') }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="consent" options={{ title: t('consent.title') }} />
-        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
         <Stack.Screen name="dev/town-stress" options={{ title: t('dev.townStress.title') }} />
         <Stack.Screen name="dev/focus-probe" options={{ title: t('dev.focusProbe.title') }} />
       </Stack>
@@ -39,6 +40,7 @@ function ThemedStack() {
 
 export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());
+  useBrewLifecycle();
 
   useEffect(() => {
     initCrashReportingIfAllowed();

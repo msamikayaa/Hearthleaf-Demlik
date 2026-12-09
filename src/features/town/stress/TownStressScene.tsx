@@ -25,12 +25,15 @@ import { SHEET, buildStressSprites } from './layout';
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 3;
 
-type Props = { animate: boolean; height: number };
+type Props = { animate: boolean; height: number; withBuildings?: boolean };
 
 /** Full 12x12 town drawn with a single Skia Atlas call, with pan + pinch. */
-export function TownStressScene({ animate, height }: Props) {
+export function TownStressScene({ animate, height, withBuildings = true }: Props) {
   const { width } = useWindowDimensions();
-  const sprites = useMemo(() => buildStressSprites(), []);
+  const sprites = useMemo(() => {
+    const all = buildStressSprites();
+    return withBuildings ? all : all.slice(0, GRID_SIZE * GRID_SIZE);
+  }, [withBuildings]);
   const texture = useTexture(<PlaceholderSheet />, { width: SHEET.width, height: SHEET.height });
 
   const srcRects = useMemo(

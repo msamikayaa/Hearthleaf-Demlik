@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { AppText, Button, Screen } from '@/components/ui';
+import { AppText, Button, Screen, SwitchRow } from '@/components/ui';
 import {
   useSettingsStore,
   type SupportedLocale,
@@ -11,11 +11,12 @@ import {
 import { useTheme } from '@/theme';
 
 const LANGUAGE_LABELS: Record<SupportedLocale, string> = { en: 'English', tr: 'Türkçe' };
+const SHOW_DEV_TOOLS = process.env.EXPO_PUBLIC_SHOW_DEV_TOOLS !== 'false';
 
 export default function Settings() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
-  const { locale, theme, setLocale, setTheme } = useSettingsStore();
+  const { locale, theme, haptics, setLocale, setTheme, toggle } = useSettingsStore();
 
   const themeOptions: { value: ThemePreference; label: string }[] = [
     { value: 'system', label: t('settings.themeSystem') },
@@ -59,11 +60,33 @@ export default function Settings() {
           />
         ))}
       </View>
+      <SwitchRow
+        label={t('settings.haptics')}
+        value={haptics}
+        onValueChange={() => toggle('haptics')}
+      />
       <Button
         variant="secondary"
         label={t('settings.privacy')}
         onPress={() => router.push('/consent')}
       />
+      {SHOW_DEV_TOOLS && (
+        <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
+          <AppText variant="caption" muted>
+            {t('settings.devTools')}
+          </AppText>
+          <Button
+            variant="secondary"
+            label={t('dev.townStress.title')}
+            onPress={() => router.push('/dev/town-stress')}
+          />
+          <Button
+            variant="secondary"
+            label={t('dev.focusProbe.title')}
+            onPress={() => router.push('/dev/focus-probe')}
+          />
+        </View>
+      )}
     </Screen>
   );
 }

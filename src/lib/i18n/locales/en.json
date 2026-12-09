@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Demlik"
+    "name": "Semaver",
+    "tagline": "Put your phone down. The tea is brewing."
   },
   "common": {
     "back": "Back",
@@ -10,15 +11,9 @@
     "errorTitle": "Something went wrong",
     "errorBody": "Your tea is safe. Please try again."
   },
-  "home": {
-    "title": "Put the kettle on",
-    "subtitle": "Press brew, set your phone down, and let the tea steep.",
-    "comingSoon": "Brewing arrives in the next milestone.",
-    "devTools": "Developer tools"
-  },
   "consent": {
     "title": "Your privacy",
-    "body": "Demlik works fully offline. You can optionally help us improve it by sharing anonymous usage statistics and crash reports. We never send your name, email or anything you write.",
+    "body": "Semaver works fully offline. You can optionally help us improve it by sharing anonymous usage statistics and crash reports. We never send your name, email or anything you write.",
     "analytics": "Anonymous usage statistics",
     "crashReports": "Crash reports",
     "save": "Save my choice"
@@ -31,7 +26,9 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "haptics": "Haptic feedback",
+    "devTools": "Developer tools"
   },
   "dev": {
     "townStress": {
@@ -53,6 +50,222 @@
         "app_switch": "Switched app",
         "unknown": "Unknown"
       }
+    }
+  },
+  "tabs": {
+    "brew": "Brew",
+    "village": "Village",
+    "journal": "Journal",
+    "settings": "Settings"
+  },
+  "onboarding": {
+    "step1Title": "Press brew, put the phone down",
+    "step1Body": "While your phone rests, the samovar slowly brews your tea.",
+    "step2Title": "Lock the screen as you like",
+    "step2Body": "Locking is fine. If you switch to another app for more than 15 seconds, the tea turns bitter and you keep half.",
+    "step3Title": "Every brew is a different tea",
+    "step3Body": "How long you brew, the time of day and the season decide the blend. Collect them all in your journal and serve the guests who visit your village.",
+    "start": "Start brewing",
+    "next": "Next",
+    "skip": "Skip"
+  },
+  "brew": {
+    "title": "The samovar is ready",
+    "pick": "How long will you brew?",
+    "custom": "Custom",
+    "minutes": "{{count}} min",
+    "start": "Brew",
+    "cancel": "Pour it out",
+    "cancelConfirm": "Stop now? You'll keep half of what has brewed so far.",
+    "cancelYes": "Stop brewing",
+    "cancelNo": "Keep brewing",
+    "brewing": "Brewing…",
+    "remaining": "{{time}} left",
+    "putDown": "Put your phone down. Locking the screen is fine.",
+    "predicted": "Likely blend: {{blend}}",
+    "notifPermissionTitle": "A gentle reminder?",
+    "notifPermissionBody": "Semaver can tell you when the tea is ready, or if it starts getting cold while you're in another app. Nothing else.",
+    "notifAllow": "Allow reminders",
+    "notifSkip": "Not now",
+    "notif": {
+      "coldTitle": "Your tea is getting cold",
+      "coldBody": "Come back within 15 seconds to keep it from turning bitter.",
+      "readyTitle": "Your tea is ready",
+      "readyBody": "{{minutes}} phone-free minutes. Come and see what you brewed."
+    }
+  },
+  "result": {
+    "completed": "Well brewed",
+    "bitter": "The tea turned bitter",
+    "cancelled": "Poured out early",
+    "bitterBody": "You were away in another app for {{seconds}} seconds. You still keep half.",
+    "minutes": "{{count}} phone-free minutes",
+    "newBlend": "New blend for your journal!",
+    "leaves": "+{{count}} tea leaves",
+    "materials": "Materials",
+    "dailyBonus": "First brew of the day +{{count}}",
+    "blendBonus": "New blend +{{count}}",
+    "orderBonus": "{{guest}}'s order served +{{count}}",
+    "done": "Lovely"
+  },
+  "materials": {
+    "brick": "Brick",
+    "wood": "Wood",
+    "seed": "Flower seed",
+    "fabric": "Fabric",
+    "leaves": "Tea leaves"
+  },
+  "guests": {
+    "mira": {
+      "name": "Mira",
+      "role": "the tea master"
+    },
+    "tomas": {
+      "name": "Tomas",
+      "role": "the baker"
+    },
+    "ines": {
+      "name": "Ines",
+      "role": "the librarian"
+    }
+  },
+  "orders": {
+    "title": "Today's guest",
+    "request": "{{guest}}, {{role}}, would like a {{band}} brew {{when}}.",
+    "band": {
+      "short": "short (10+ min)",
+      "steady": "steady (30+ min)",
+      "long": "long (60+ min)"
+    },
+    "when": {
+      "morning": "this morning",
+      "afternoon": "this afternoon",
+      "evening": "this evening",
+      "any": "at any time today",
+      "night": "tonight"
+    },
+    "done": "Served! {{guest}} is smiling.",
+    "reward": "Reward: +{{count}} leaves"
+  },
+  "stats": {
+    "today": "Today",
+    "week": "This week",
+    "streak": "Streak",
+    "best": "Best",
+    "minutesShort": "{{count}} min",
+    "days": "{{count}} days"
+  },
+  "journal": {
+    "title": "Blend journal",
+    "progress": "{{found}} of {{total}} blends discovered",
+    "locked": "Not yet brewed",
+    "hint": {
+      "short": "Under 30 min",
+      "steady": "30–59 min",
+      "long": "60+ min",
+      "special": "Special"
+    },
+    "brewedTimes": "Brewed {{count}}×",
+    "history": "Recent brews",
+    "empty": "Your journal is empty. Brew your first cup to start it."
+  },
+  "village": {
+    "title": "Your village",
+    "body": "Building with your materials arrives in the next update. For now, here's the land your village will grow on.",
+    "store": "In the storehouse"
+  },
+  "blends": {
+    "dawn_white": {
+      "name": "Dawn White",
+      "note": "A pale first light in the cup."
+    },
+    "morning_green": {
+      "name": "Morning Green",
+      "note": "Grassy, bright, wide awake."
+    },
+    "garden_breakfast": {
+      "name": "Garden Breakfast",
+      "note": "Strong enough for a long morning."
+    },
+    "noon_jasmine": {
+      "name": "Noon Jasmine",
+      "note": "A small floral pause at midday."
+    },
+    "afternoon_rize": {
+      "name": "Afternoon Rize",
+      "note": "Tulip glass, deep red, honest."
+    },
+    "library_earl": {
+      "name": "Library Earl Grey",
+      "note": "Bergamot and turning pages."
+    },
+    "sunset_rooibos": {
+      "name": "Sunset Rooibos",
+      "note": "Red as the last light, caffeine-free."
+    },
+    "evening_oolong": {
+      "name": "Evening Oolong",
+      "note": "Half green, half dark, like dusk."
+    },
+    "hearth_assam": {
+      "name": "Hearth Assam",
+      "note": "Malty and warm, made for long evenings."
+    },
+    "moon_chamomile": {
+      "name": "Moon Chamomile",
+      "note": "A soft cup before sleep."
+    },
+    "night_puerh": {
+      "name": "Night Pu-erh",
+      "note": "Earthy and patient, aged in the dark."
+    },
+    "lantern_smoky": {
+      "name": "Lantern Smoke",
+      "note": "Smoky leaves dried over a slow fire."
+    },
+    "spring_blossom": {
+      "name": "Spring Blossom",
+      "note": "Cherry petals floating on green."
+    },
+    "spring_rain": {
+      "name": "Spring Rain",
+      "note": "Smells like the first rain on stone."
+    },
+    "summer_mint": {
+      "name": "Summer Mint",
+      "note": "Fresh mint, a breeze through the window."
+    },
+    "summer_starlight": {
+      "name": "Summer Starlight",
+      "note": "Iced and quiet under the stars."
+    },
+    "autumn_apple": {
+      "name": "Autumn Apple",
+      "note": "Baked apple and cinnamon."
+    },
+    "autumn_ember": {
+      "name": "Autumn Ember",
+      "note": "Glowing like leaves in a bonfire."
+    },
+    "winter_spice": {
+      "name": "Winter Spice",
+      "note": "Clove, ginger and frosted windows."
+    },
+    "winter_snow": {
+      "name": "Winter Snow",
+      "note": "Silent white tea for a snowy night."
+    },
+    "first_pour": {
+      "name": "First Pour",
+      "note": "Your very first brew. Every village starts here."
+    },
+    "patience_brew": {
+      "name": "Patience Brew",
+      "note": "Ninety minutes or more. Rare and very dark."
+    },
+    "bitter_lesson": {
+      "name": "Bitter Lesson",
+      "note": "Left too long. Even this belongs in the journal."
     }
   }
 }

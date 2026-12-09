@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Demlik"
+    "name": "Semaver",
+    "tagline": "Telefonu bırak. Çay demleniyor."
   },
   "common": {
     "back": "Geri",
@@ -10,15 +11,9 @@
     "errorTitle": "Bir şeyler ters gitti",
     "errorBody": "Çayın güvende. Lütfen tekrar dene."
   },
-  "home": {
-    "title": "Çaydanlığı ocağa koy",
-    "subtitle": "Demle'ye bas, telefonu bırak, çay demlensin.",
-    "comingSoon": "Demleme bir sonraki aşamada geliyor.",
-    "devTools": "Geliştirici araçları"
-  },
   "consent": {
     "title": "Gizliliğin",
-    "body": "Demlik tamamen çevrimdışı çalışır. İstersen anonim kullanım istatistikleri ve hata raporları paylaşarak geliştirmemize yardım edebilirsin. Adını, e-postanı ya da yazdığın hiçbir şeyi göndermeyiz.",
+    "body": "Semaver tamamen çevrimdışı çalışır. İstersen anonim kullanım istatistikleri ve hata raporları paylaşarak geliştirmemize yardım edebilirsin. Adını, e-postanı ya da yazdığın hiçbir şeyi göndermeyiz.",
     "analytics": "Anonim kullanım istatistikleri",
     "crashReports": "Hata raporları",
     "save": "Seçimimi kaydet"
@@ -31,7 +26,9 @@
     "themeSystem": "Sistem",
     "themeLight": "Açık",
     "themeDark": "Koyu",
-    "privacy": "Gizlilik"
+    "privacy": "Gizlilik",
+    "haptics": "Titreşimli geri bildirim",
+    "devTools": "Geliştirici araçları"
   },
   "dev": {
     "townStress": {
@@ -53,6 +50,222 @@
         "app_switch": "Uygulama değişti",
         "unknown": "Bilinmiyor"
       }
+    }
+  },
+  "tabs": {
+    "brew": "Demle",
+    "village": "Köy",
+    "journal": "Defter",
+    "settings": "Ayarlar"
+  },
+  "onboarding": {
+    "step1Title": "Demle'ye bas, telefonu bırak",
+    "step1Body": "Telefonun dinlenirken semaver çayını yavaşça demler.",
+    "step2Title": "Ekranı istediğin gibi kilitle",
+    "step2Body": "Kilitlemek serbest. 15 saniyeden uzun başka bir uygulamaya geçersen çay acılaşır ve kazancın yarısı kalır.",
+    "step3Title": "Her dem başka bir çay",
+    "step3Body": "Ne kadar demlediğin, günün saati ve mevsim harmanı belirler. Hepsini defterinde topla ve köyüne gelen misafirlere ikram et.",
+    "start": "Demlemeye başla",
+    "next": "İleri",
+    "skip": "Geç"
+  },
+  "brew": {
+    "title": "Semaver hazır",
+    "pick": "Ne kadar demleyeceksin?",
+    "custom": "Özel",
+    "minutes": "{{count}} dk",
+    "start": "Demle",
+    "cancel": "Dök",
+    "cancelConfirm": "Şimdi bırakılsın mı? Şu ana kadar demlenenin yarısı sende kalır.",
+    "cancelYes": "Demlemeyi bitir",
+    "cancelNo": "Demlemeye devam",
+    "brewing": "Demleniyor…",
+    "remaining": "{{time}} kaldı",
+    "putDown": "Telefonu bırak. Ekranı kilitlemek serbest.",
+    "predicted": "Muhtemel harman: {{blend}}",
+    "notifPermissionTitle": "Nazik bir hatırlatma?",
+    "notifPermissionBody": "Semaver çay hazır olunca ya da başka bir uygulamadayken çay soğumaya başlarsa sana haber verebilir. Başka bir şey için değil.",
+    "notifAllow": "Hatırlatmalara izin ver",
+    "notifSkip": "Şimdi değil",
+    "notif": {
+      "coldTitle": "Çayın soğuyor",
+      "coldBody": "Acılaşmaması için 15 saniye içinde geri dön.",
+      "readyTitle": "Çayın hazır",
+      "readyBody": "{{minutes}} dakika telefonsuz. Ne demlediğine gel bak."
+    }
+  },
+  "result": {
+    "completed": "Tam kıvamında",
+    "bitter": "Çay acılaştı",
+    "cancelled": "Erken döküldü",
+    "bitterBody": "{{seconds}} saniye başka bir uygulamadaydın. Yine de yarısı sende kaldı.",
+    "minutes": "{{count}} dakika telefonsuz",
+    "newBlend": "Defterine yeni bir harman!",
+    "leaves": "+{{count}} çay yaprağı",
+    "materials": "Malzemeler",
+    "dailyBonus": "Günün ilk demi +{{count}}",
+    "blendBonus": "Yeni harman +{{count}}",
+    "orderBonus": "{{guest}} siparişi ikram edildi +{{count}}",
+    "done": "Afiyet olsun"
+  },
+  "materials": {
+    "brick": "Tuğla",
+    "wood": "Ahşap",
+    "seed": "Çiçek tohumu",
+    "fabric": "Kumaş",
+    "leaves": "Çay yaprağı"
+  },
+  "guests": {
+    "mira": {
+      "name": "Mira",
+      "role": "çay ustası"
+    },
+    "tomas": {
+      "name": "Tomas",
+      "role": "fırıncı"
+    },
+    "ines": {
+      "name": "Ines",
+      "role": "kütüphaneci"
+    }
+  },
+  "orders": {
+    "title": "Bugünün misafiri",
+    "request": "{{role}} {{guest}}, {{when}} {{band}} bir dem istiyor.",
+    "band": {
+      "short": "kısa (10+ dk)",
+      "steady": "orta (30+ dk)",
+      "long": "uzun (60+ dk)"
+    },
+    "when": {
+      "morning": "bu sabah",
+      "afternoon": "öğleden sonra",
+      "evening": "bu akşam",
+      "any": "bugün herhangi bir saatte",
+      "night": "bu gece"
+    },
+    "done": "İkram edildi! {{guest}} gülümsüyor.",
+    "reward": "Ödül: +{{count}} yaprak"
+  },
+  "stats": {
+    "today": "Bugün",
+    "week": "Bu hafta",
+    "streak": "Seri",
+    "best": "En iyi",
+    "minutesShort": "{{count}} dk",
+    "days": "{{count}} gün"
+  },
+  "journal": {
+    "title": "Harman defteri",
+    "progress": "{{total}} harmandan {{found}} tanesi bulundu",
+    "locked": "Henüz demlenmedi",
+    "hint": {
+      "short": "30 dk altı",
+      "steady": "30–59 dk",
+      "long": "60+ dk",
+      "special": "Özel"
+    },
+    "brewedTimes": "{{count}} kez demlendi",
+    "history": "Son demler",
+    "empty": "Defterin boş. Başlamak için ilk demini demle."
+  },
+  "village": {
+    "title": "Köyün",
+    "body": "Malzemelerle yapı kurmak bir sonraki güncellemede geliyor. Şimdilik köyünün büyüyeceği toprak burada.",
+    "store": "Ambarda"
+  },
+  "blends": {
+    "dawn_white": {
+      "name": "Şafak Beyazı",
+      "note": "Fincanda ilk ışık gibi solgun."
+    },
+    "morning_green": {
+      "name": "Sabah Yeşili",
+      "note": "Çimen kokulu, aydınlık, uyanık."
+    },
+    "garden_breakfast": {
+      "name": "Bahçe Kahvaltısı",
+      "note": "Uzun bir sabaha yetecek kadar sert."
+    },
+    "noon_jasmine": {
+      "name": "Öğle Yasemini",
+      "note": "Gün ortasında çiçekli küçük bir mola."
+    },
+    "afternoon_rize": {
+      "name": "İkindi Rizesi",
+      "note": "İnce belli bardak, tavşan kanı, dürüst."
+    },
+    "library_earl": {
+      "name": "Kütüphane Earl Grey'i",
+      "note": "Bergamot ve hışırdayan sayfalar."
+    },
+    "sunset_rooibos": {
+      "name": "Gün Batımı Rooibosu",
+      "note": "Son ışık gibi kırmızı, kafeinsiz."
+    },
+    "evening_oolong": {
+      "name": "Akşam Oolongu",
+      "note": "Yarı yeşil yarı koyu, alacakaranlık gibi."
+    },
+    "hearth_assam": {
+      "name": "Ocak Başı Assamı",
+      "note": "Maltlı ve sıcak, uzun akşamlar için."
+    },
+    "moon_chamomile": {
+      "name": "Ay Papatyası",
+      "note": "Uykudan önce yumuşak bir fincan."
+    },
+    "night_puerh": {
+      "name": "Gece Pu-erh'i",
+      "note": "Topraksı ve sabırlı, karanlıkta dinlenmiş."
+    },
+    "lantern_smoky": {
+      "name": "Fener Dumanı",
+      "note": "Ağır ateşte kurutulmuş dumanlı yapraklar."
+    },
+    "spring_blossom": {
+      "name": "Bahar Çiçeği",
+      "note": "Yeşilin üstünde yüzen kiraz yaprakları."
+    },
+    "spring_rain": {
+      "name": "Bahar Yağmuru",
+      "note": "Taşa düşen ilk yağmur kokusu."
+    },
+    "summer_mint": {
+      "name": "Yaz Nanesi",
+      "note": "Taze nane, pencereden giren meltem."
+    },
+    "summer_starlight": {
+      "name": "Yaz Yıldızları",
+      "note": "Yıldızların altında buzlu ve sessiz."
+    },
+    "autumn_apple": {
+      "name": "Güz Elması",
+      "note": "Fırın elma ve tarçın."
+    },
+    "autumn_ember": {
+      "name": "Güz Közü",
+      "note": "Ateşteki yapraklar gibi kor."
+    },
+    "winter_spice": {
+      "name": "Kış Baharatı",
+      "note": "Karanfil, zencefil ve buğulu camlar."
+    },
+    "winter_snow": {
+      "name": "Kış Karı",
+      "note": "Karlı bir gece için sessiz beyaz çay."
+    },
+    "first_pour": {
+      "name": "İlk Demleme",
+      "note": "İlk demin. Her köy burada başlar."
+    },
+    "patience_brew": {
+      "name": "Sabır Demi",
+      "note": "Doksan dakika ya da fazlası. Nadir ve çok koyu."
+    },
+    "bitter_lesson": {
+      "name": "Acı Ders",
+      "note": "Fazla bekledi. Bu da deftere yazılır."
     }
   }
 }
