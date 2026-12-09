@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Demlik",
+    "slug": "hearthleaf-demlik",
+    "version": "0.1.0",
+    "scheme": "demlik",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6EFE4"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.hearthleaf.demlik",
+      "adaptiveIcon": {
+        "backgroundColor": "#F6EFE4",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-router", "expo-localization", "expo-audio", "@sentry/react-native"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
