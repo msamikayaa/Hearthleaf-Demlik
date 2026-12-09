@@ -1,0 +1,103 @@
+import { useTranslation } from 'react-i18next';
+import { Modal, View } from 'react-native';
+
+import { AppText, Button } from '@/components/ui';
+import { useTheme } from '@/theme';
+import { blendColor } from '../blends';
+import type { BrewRecord } from '../settle';
+import { orderForDay } from '../orders';
+import { useBrewStore } from '../brewStore';
+
+export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: () => void }) {
+  const { t } = useTranslation();
+  const { colors, spacing, radius } = useTheme();
+  const seed = useBrewStore((s) => s.installSeed);
+  const b = record.reward.breakdown;
+  const guest = t(`guests.${orderForDay(record.day, seed).guest}.name`);
+  const counts = record.materials.reduce<Record<string, number>>((acc, m) => {
+    acc[m] = (acc[m] ?? 0) + 1;
+    return acc;
+  }, {});
+
+  return (
+    <Modal transparent animationType="fade" visible onRequestClose={onClose}>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: 'rgba(0,0,0,0.45)',
+          justifyContent: 'center',
+          padding: spacing.xl,
+        }}
+      >
+        <View
+          accessibilityViewIsModal
+          style={{
+            backgroundColor: colors.surfaceRaised,
+            borderRadius: radius.lg,
+            padding: spacing.xl,
+            gap: spacing.md,
+            maxWidth: 520,
+            width: '100%',
+            alignSelf: 'center',
+          }}
+        >
+          <AppText variant="headline" accessibilityRole="header">
+            {t(`result.${record.result}`)}
+          </AppText>
+          <AppText muted>{t('result.minutes', { count: record.minutes })}</AppText>
+          {record.result === 'bitter' && record.away && (
+            <AppText>
+              {t('result.bitterBody', { seconds: Math.round(record.away.awayMs / 1000) })}
+            </AppText>
+          )}
+          {record.blend && (
+            <View
+              style={{
+                flexDirection: 'row',
+                gap: spacing.md,
+                alignItems: 'center',
+                padding: spacing.md,
+                borderRadius: radius.md,
+                backgroundColor: colors.surface,
+              }}
+            >
+              <View
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 18,
+                  backgroundColor: blendColor(record.blend),
+                }}
+              />
+              <View style={{ flex: 1 }}>
+                {record.newBlend && (
+                  <AppText variant="caption" style={{ color: colors.accent }}>
+                    {t('result.newBlend')}
+                  </AppText>
+                )}
+                <AppText variant="title">{t(`blends.${record.blend}.name`)}</AppText>
+                <AppText variant="caption" muted>
+                  {t(`blends.${record.blend}.note`)}
+                </AppText>
+              </View>
+            </View>
+          )}
+          <AppText variant="title">{t('result.leaves', { count: record.reward.leaves })}</AppText>
+          {b.daily > 0 && <AppText muted>{t('result.dailyBonus', { count: b.daily })}</AppText>}
+          {b.blend > 0 && <AppText muted>{t('result.blendBonus', { count: b.blend })}</AppText>}
+          {b.order > 0 && (
+            <AppText muted>{t('result.orderBonus', { guest, count: b.order })}</AppText>
+          )}
+          {record.materials.length > 0 && (
+            <AppText>
+              {`${t('result.materials')}: ${Object.entries(counts)
+                .map(([m, n]) => `${t(`materials.${m as 'brick'}`)} ×${n}`)
+                .join(', ')}`}
+            </AppText>
+          )}
+          <Button label={t('result.done')} onPress={onClose} />
+        </View>
+      </View>
+    </Modal>
+  );
+}

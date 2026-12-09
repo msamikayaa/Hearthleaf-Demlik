@@ -21,6 +21,8 @@ type SettingsState = {
   music: boolean;
   haptics: boolean;
   consent: Consent;
+  onboarded: boolean;
+  setOnboarded: () => void;
   setLocale: (locale: SupportedLocale | undefined) => void;
   setTheme: (theme: ThemePreference) => void;
   setConsent: (consent: Omit<Consent, 'decidedAt'>) => void;
@@ -36,6 +38,8 @@ export const useSettingsStore = create<SettingsState>()(
       music: true,
       haptics: true,
       consent: { analytics: false, crashReports: false },
+      onboarded: false,
+      setOnboarded: () => set({ onboarded: true }),
       setLocale: (locale) => set({ locale }),
       setTheme: (theme) => set({ theme }),
       setConsent: (consent) =>
@@ -46,7 +50,8 @@ export const useSettingsStore = create<SettingsState>()(
       name: 'settings',
       version: 1,
       storage: createJSONStorage(() => zustandStorage),
-      partialize: ({ locale, theme, sound, music, haptics, consent }) => ({
+      partialize: ({ locale, theme, sound, music, haptics, consent, onboarded }) => ({
+        onboarded,
         locale,
         theme,
         sound,

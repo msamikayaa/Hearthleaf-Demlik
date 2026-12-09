@@ -1,0 +1,158 @@
+import type { AwayOutcome } from '@/features/session/away';
+import type { ClockReading } from '@/features/session/clock';
+import { durationBand, resolveBlend, type BlendId } from './blends';
+import { dayPartOf, gameDayKey, seasonOf } from './calendar';
+import {
+  EMPTY_RESOURCES,
+  MIN_RECORDED_MINUTES,
+  addResources,
+  computeReward,
+  drawMaterials,
+  type BrewResult,
+  type Material,
+  type Resources,
+  type Reward,
+} from './economy';
+import { orderForDay, orderMatches } from './orders';
+
+export type ActiveBrew = {
+  id: string;
+  plannedMin: number;
+  start: ClockReading;
+  startedAt: string;
+};
+
+export type BrewRecord = {
+  id: string;
+  startedAt: string;
+  endedAt: string;
+  day: string;
+  plannedMin: number;
+  minutes: number;
+  result: BrewResult;
+  blend: BlendId | null;
+  newBlend: boolean;
+  reward: Reward;
+  materials: Material[];
+  orderFulfilled: boolean;
+  away?: AwayOutcome;
+};
+
+export type JournalEntry = { count: number; firstDay: string };
+
+export type BrewState = {
+  active: ActiveBrew | null;
+  history: BrewRecord[];
+  resources: Resources;
+  bag: Material[];
+  journal: Partial<Record<BlendId, JournalEntry>>;
+  ordersDone: Record<string, true>;
+  installSeed: number;
+};
+
+export const INITIAL_BREW_STATE: BrewState = {
+  active: null,
+  history: [],
+  resources: EMPTY_RESOURCES,
+  bag: [],
+  journal: {},
+  ordersDone: {},
+  installSeed: 0,
+};
+
+export const HISTORY_LIMIT = 500;
+
+/**
+ * Ends the active brew and applies every consequence (blend, rewards, order,
+ * journal). Pure: time, randomness and the away outcome are passed in.
+ */
+export function settleBrew(
+  state: BrewState,
+  args: {
+    result: BrewResult;
+    elapsedMs: number;
+    now: Date;
+    rand?: () => number;
+    away?: AwayOutcome;
+  },
+): { state: BrewState; record: BrewRecord | null } {
+  const active = state.active;
+  if (!active) return { state, record: null };
+
+  const startedAt = new Date(active.startedAt);
+  const elapsedMin = Math.floor(Math.max(0, args.elapsedMs) / 60_000);
+  const minutes = Math.min(elapsedMin, active.plannedMin);
+
+  if (args.result === 'cancelled' && minutes < MIN_RECORDED_MINUTES) {
+    return { state: { ...state, active: null }, record: null };
+  }
+
+  const day = gameDayKey(startedAt);
+  const completed = args.result === 'completed';
+  const firstOfDay =
+    completed && !state.history.some((h) => h.day === day && h.result === 'completed');
+  const isFirstEver = completed && !state.history.some((h) => h.result === 'completed');
+
+  const blend = resolveBlend({
+    minutes,
+    result: args.result,
+    dayPart: dayPartOf(startedAt),
+    season: seasonOf(startedAt),
+    isFirstEver,
+  });
+  const newBlend = blend !== null && state.journal[blend] === undefined;
+
+  const order = orderForDay(day, state.installSeed);
+  const orderFulfilled =
+    !state.ordersDone[day] &&
+    orderMatches(order, {
+      day,
+      band: durationBand(minutes),
+      dayPart: dayPartOf(startedAt),
+      completed,
+    });
+
+  const reward = computeReward({
+    minutes,
+    result: args.result,
+    firstOfDay,
+    newBlend,
+    orderFulfilled,
+  });
+  const { drawn, bag } = drawMaterials(state.bag, reward.materialCount, args.rand);
+
+  const record: BrewRecord = {
+    id: active.id,
+    startedAt: active.startedAt,
+    endedAt: args.now.toISOString(),
+    day,
+    plannedMin: active.plannedMin,
+    minutes,
+    result: args.result,
+    blend,
+    newBlend,
+    reward,
+    materials: drawn,
+    orderFulfilled,
+    away: args.away,
+  };
+
+  const journal = { ...state.journal };
+  if (blend) {
+    const prev = journal[blend];
+    journal[blend] = prev ? { ...prev, count: prev.count + 1 } : { count: 1, firstDay: day };
+  }
+
+  return {
+    record,
+    state: {
+      ...state,
+      active: null,
+      history: [record, ...state.history].slice(0, HISTORY_LIMIT),
+      resources: addResources(state.resources, reward.leaves, drawn),
+      bag,
+      journal,
+      ordersDone: orderFulfilled ? { ...state.ordersDone, [day]: true } : state.ordersDone,
+    },
+  };
+}
