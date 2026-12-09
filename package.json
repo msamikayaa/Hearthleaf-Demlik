@@ -1,6 +1,6 @@
 {
-  "name": "hearthleaf-demlik",
-  "version": "0.1.0",
+  "name": "semaver",
+  "version": "0.2.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@sentry/react-native": "~8.28.1",

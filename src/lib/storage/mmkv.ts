@@ -2,7 +2,7 @@ import { createMMKV } from 'react-native-mmkv';
 import type { StateStorage } from 'zustand/middleware';
 
 /** Single on-device key-value store. Game state, settings and consent live here. */
-export const storage = createMMKV({ id: 'demlik' });
+export const storage = createMMKV({ id: 'semaver' });
 
 /** Adapter so Zustand `persist` can write to MMKV synchronously. */
 export const zustandStorage: StateStorage = {

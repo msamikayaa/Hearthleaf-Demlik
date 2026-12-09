@@ -5,7 +5,7 @@ Two measurements in M0 need a real phone. Use a **preview** build (release mode,
 ## Build
 Every push to `main` builds a test APK on GitHub (workflow **Android APK**).
 1. Open the repository → **Actions** → latest *Android APK* run (green ✓).
-2. Scroll to **Artifacts**, download `demlik-apk-N` (a zip), unzip it, copy the `.apk` to the phone and open it (allow "install unknown apps" once).
+2. Scroll to **Artifacts**, download `semaver-apk-N` (a zip), unzip it, copy the `.apk` to the phone and open it (allow "install unknown apps" once).
 
 You can also start a build by hand: Actions → Android APK → *Run workflow*.
 Alternative with an Expo account: `npx eas-cli@latest build --profile preview --platform android`.

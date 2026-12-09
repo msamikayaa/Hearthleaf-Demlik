@@ -1,4 +1,6 @@
-# PLAN.md — Steep / Demlik (çalışma adı)
+# PLAN.md — Semaver (eski çalışma adı: Steep / Demlik)
+
+> **Rev. 3 (2026-12-09):** Ad **Semaver** olarak seçildi (paket `app.semaver.focus`). Yeni mekanikler: harman defteri (süre × günün saati × mevsim), günlük misafir siparişleri, semaver (ortak demlik), yaşayan köy. Ayrıntılar CHANGELOG 0.2.0.
 
 > Telefonsuz odak + cozy kasaba kurma oyunu. Bu belge M0 öncesi plan ve onay belgesidir. Kod yazılmadı.
 > Tarih: 2026-12-09 · Durum: **Onay bekliyor** · Rev. 2: **İlk sürüm yalnızca Android**

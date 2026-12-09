@@ -51,11 +51,11 @@ jobs:
       - name: Name the APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk "dist/demlik-${GITHUB_SHA::7}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/semaver-${GITHUB_SHA::7}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: demlik-apk-${{ github.run_number }}
+          name: semaver-apk-${{ github.run_number }}
           path: dist/*.apk
           retention-days: 14
 
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: demlik-apk-${{ github.run_number }}
+          name: semaver-apk-${{ github.run_number }}
           path: dist
       - name: Enable KVM
         run: |

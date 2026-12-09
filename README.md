@@ -1,6 +1,6 @@
-# Demlik (working name; repo: Hearthleaf-Demlik)
+# Semaver (repo: Hearthleaf-Demlik)
 
-Phone-free focus + cozy town builder. Press **Brew**, put the phone down, the tea steeps; finished sessions earn materials to build a tea-garden village. See [PLAN.md](PLAN.md).
+Phone-free focus + cozy tea village. Press **Brew**, put the phone down and the samovar brews. How long, when and in which season you brew decides the blend you collect in your journal; guests visit with daily orders, and materials will build your village. See [PLAN.md](PLAN.md).
 
 **Platform:** Android first (phone + tablet). iOS is phase 2.
 

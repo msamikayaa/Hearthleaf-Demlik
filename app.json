@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Demlik",
-    "slug": "hearthleaf-demlik",
-    "version": "0.1.0",
-    "scheme": "demlik",
+    "name": "Semaver",
+    "slug": "semaver",
+    "version": "0.2.0",
+    "scheme": "semaver",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "app.hearthleaf.demlik",
+      "package": "app.semaver.focus",
       "adaptiveIcon": {
         "backgroundColor": "#F6EFE4",
         "foregroundImage": "./assets/android-icon-foreground.png",
