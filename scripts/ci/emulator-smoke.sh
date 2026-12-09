@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Installs the APK on a running emulator, walks the first screens and saves
+# Installs the APK on a running emulator, walks the main flows and saves
 # screenshots + logcat to $OUT. Fails if the app crashes.
 set -uo pipefail
-APK="$1"; OUT="${2:-emulator-out}"; PKG="${PKG:-app.hearthleaf.demlik}"
+APK="$1"; OUT="${2:-emulator-out}"; PKG="${PKG:-app.semaver.focus}"
 mkdir -p "$OUT"
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
+# Tap the element whose text or content-desc equals $1 (falls back to prefix match).
 tap_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml > "$OUT/ui-last.xml"
@@ -12,12 +13,20 @@ tap_text() {
   b=$(python3 - "$1" "$OUT/ui-last.xml" <<'PY'
 import re,sys
 want=sys.argv[1]; xml=open(sys.argv[2],encoding='utf-8',errors='ignore').read()
-for m in re.finditer(r'<node [^>]*>', xml):
-    n=m.group(0)
-    t=re.search(r'text="([^"]*)"',n); d=re.search(r'content-desc="([^"]*)"',n)
-    if (t and t.group(1)==want) or (d and d.group(1)==want):
-        x1,y1,x2,y2=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())
-        print((x1+x2)//2,(y1+y2)//2); break
+nodes=re.findall(r'<node [^>]*>', xml)
+def labels(n):
+    out=[]
+    for k in ('text','content-desc'):
+        m=re.search(k+r'="([^"]*)"',n)
+        if m and m.group(1): out.append(m.group(1))
+    return out
+def center(n):
+    x1,y1,x2,y2=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())
+    return f"{(x1+x2)//2} {(y1+y2)//2}"
+for exact in (True, False):
+    for n in nodes:
+        if any((l==want) if exact else l.startswith(want) for l in labels(n)):
+            print(center(n)); sys.exit()
 PY
 )
   if [ -n "$b" ]; then adb shell input tap $b; echo "tap '$1' at $b"; else echo "NOT FOUND: '$1'"; fi
@@ -27,35 +36,45 @@ adb logcat -c
 adb install -r "$APK" || exit 1
 adb shell settings put system screen_off_timeout 600000
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
-shot 01-launch 25
-tap_text "Save my choice"
-shot 02-home 5
-tap_text "Town stress test"
-shot 03-town-stress 15
-adb shell input swipe 500 600 200 900 800
-adb shell input swipe 200 900 700 500 800
-shot 04-town-stress-after-pan 6
-adb shell input keyevent KEYCODE_BACK
-tap_text "Lock detection probe"
-shot 05-focus-probe 4
-adb shell input keyevent KEYCODE_HOME
-sleep 3
+shot 01-onboarding-1 25
+tap_text "Next"; shot 02-onboarding-2 2
+tap_text "Next"; shot 03-onboarding-3 2
+tap_text "Start brewing"; shot 04-consent 3
+tap_text "Save my choice"; shot 05-brew-home 4
+tap_text "Custom"; shot 06-brew-custom 2
+tap_text "25 min"
+tap_text "Brew"; shot 07-notification-ask 3
+tap_text "Allow reminders"; sleep 2
+tap_text "Allow"; shot 08-brewing 5
+# Lock the screen for 20 s: must NOT turn bitter.
+adb shell input keyevent KEYCODE_SLEEP; sleep 20
+adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard 2>/dev/null || adb shell input keyevent 82
+shot 09-after-lock 6
+# Quick trip home (5 s): forgiven.
+adb shell input keyevent KEYCODE_HOME; sleep 5
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
-shot 06-focus-probe-after-home 5
-adb shell input keyevent KEYCODE_SLEEP
-sleep 5
-adb shell input keyevent KEYCODE_WAKEUP
-adb shell wm dismiss-keyguard 2>/dev/null || adb shell input keyevent 82
-shot 07-focus-probe-after-lock 6
-adb shell input keyevent KEYCODE_BACK
-tap_text "Settings"
-shot 08-settings 4
-tap_text "Türkçe"
-shot 09-settings-tr 3
-tap_text "Dark"; tap_text "Koyu"
-shot 10-settings-dark 3
+shot 10-after-quick-switch 5
+sleep 35
+tap_text "Pour it out"; shot 11-cancel-confirm 2
+tap_text "Stop brewing"; shot 12-result 3
+tap_text "Lovely"
+# Start another brew and leave for 20 s: must turn bitter.
+tap_text "Brew"; shot 13-brewing-2 3
+sleep 65
+adb shell input keyevent KEYCODE_HOME; sleep 4
+shot 14-cold-notification 1
+sleep 16
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
+shot 15-bitter-result 6
+tap_text "Lovely"
+tap_text "Journal"; shot 16-journal 3
+tap_text "Village"; shot 17-village 8
+tap_text "Settings"; shot 18-settings 3
+tap_text "Türkçe"; shot 19-settings-tr 3
+tap_text "Koyu"; shot 20-settings-dark 3
+tap_text "Demle"; shot 21-brew-tr-dark 3
 
 adb logcat -d > "$OUT/logcat.txt"
-grep -E "FATAL EXCEPTION|ReactNativeJS.*(Error|error)" "$OUT/logcat.txt" > "$OUT/errors.txt" || true
+grep -E "FATAL EXCEPTION|ReactNativeJS.*(Error|error)|E ReactNative" "$OUT/logcat.txt" > "$OUT/errors.txt" || true
 if grep -q "FATAL EXCEPTION" "$OUT/errors.txt"; then echo "App crashed"; cat "$OUT/errors.txt"; exit 1; fi
 echo "Smoke test finished"
