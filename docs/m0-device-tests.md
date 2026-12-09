@@ -3,11 +3,12 @@
 Two measurements in M0 need a real phone. Use a **preview** build (release mode, JS minified) for FPS; a development build is slower and not representative.
 
 ## Build
-```bash
-npx eas-cli@latest login
-npx eas-cli@latest build --profile preview --platform android
-```
-Install the APK from the link EAS prints (open it on the phone).
+Every push to `main` builds a test APK on GitHub (workflow **Android APK**).
+1. Open the repository → **Actions** → latest *Android APK* run (green ✓).
+2. Scroll to **Artifacts**, download `demlik-apk-N` (a zip), unzip it, copy the `.apk` to the phone and open it (allow "install unknown apps" once).
+
+You can also start a build by hand: Actions → Android APK → *Run workflow*.
+Alternative with an Expo account: `npx eas-cli@latest build --profile preview --platform android`.
 
 ## 1. Town stress test (acceptance: smooth scroll with all 144 tiles filled)
 1. Home → *Developer tools* → **Town stress test**.

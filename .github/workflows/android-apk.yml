@@ -1,0 +1,62 @@
+name: Android APK
+
+# Builds an installable test APK on GitHub (no Expo account or local Android
+# SDK needed). Download it from the run's "Artifacts" section.
+# Release build signed with the debug key: fine for testing, NOT for Play upload.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SENTRY_DISABLE_AUTO_UPLOAD: 'true'
+      SENTRY_DISABLE_NATIVE_DEBUG_UPLOAD: 'true'
+      EXPO_NO_TELEMETRY: '1'
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: npm ci
+
+      - name: Generate native Android project
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build release APK (also compiles the steep-focus Kotlin module)
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: Run Kotlin unit tests for steep-focus
+        working-directory: android
+        run: ./gradlew :steep-focus:testReleaseUnitTest --no-daemon -PreactNativeArchitectures=arm64-v8a
+
+      - name: Name the APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/demlik-${GITHUB_SHA::7}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demlik-apk-${{ github.run_number }}
+          path: dist/*.apk
+          retention-days: 14
