@@ -46,10 +46,6 @@ jobs:
         working-directory: android
         run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
 
-      - name: Run Kotlin unit tests for steep-focus
-        working-directory: android
-        run: ./gradlew :steep-focus:testReleaseUnitTest --no-daemon -PreactNativeArchitectures=arm64-v8a
-
       - name: Name the APK
         run: |
           mkdir -p dist
@@ -60,3 +56,8 @@ jobs:
           name: demlik-apk-${{ github.run_number }}
           path: dist/*.apk
           retention-days: 14
+
+      # After the upload, so a test failure never hides the APK.
+      - name: Run Kotlin unit tests for steep-focus
+        working-directory: android
+        run: ./gradlew :steep-focus:test --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
