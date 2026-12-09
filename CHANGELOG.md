@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] — Semaver — 2026-12-09
+
+### Changed
+- Renamed the app to **Semaver** (Android package `app.semaver.focus`, scheme `semaver`). New samovar icon, adaptive icon and splash.
+- Navigation is now four tabs: Brew, Village, Journal, Settings. Developer tools moved under Settings.
+
+### Added
+- Real brewing loop: duration presets (25/50/90) and custom 10–180 min, animated Skia samovar that fills a tulip glass, countdown on the monotonic clock, "pour it out" with confirmation.
+- Bitter rule live: leaving for another app for more than 15 s turns the tea bitter (half reward); locking the screen never does. Reboot-safe (credits up to the last checkpoint).
+- Notifications: "your tea is getting cold" only when you switch apps (not when you lock), "your tea is ready" at the end. Permission asked just in time with an explanation.
+- **Blend journal**: 23 blends decided by brew length × time of day × season (+ First Pour, Patience Brew, Bitter Lesson). EN + TR names and notes.
+- **Guest orders**: a daily request from Mira, Tomas or Ines (length + time of day); fulfilling it gives a bonus.
+- Rewards: 0.4 leaves/min, one material per full 25 min from a fair shuffled bag, first-brew-of-the-day, new-blend and order bonuses. Result card with breakdown.
+- Stats: today, this week, current streak (game day rolls over at 04:00).
+- Three-step onboarding before the privacy choice.
+- Emulator smoke test on GitHub Actions (API 34) with screenshots of every main flow.
+- 106 unit tests (brew store with mocked native signals, settle, economy, blends, orders, stats, calendar).
+
+### Known issues
+- Village building (placing structures) is not implemented yet; the Village tab shows the land and the storehouse.
+- Story pages for the guests are not written yet (planned M3).
+- Ready notification timing on Android may be late by a few minutes (inexact alarms); rewards are unaffected.
+
 ## [0.1.0] — M0 — 2026-12-09
 
 ### Added
