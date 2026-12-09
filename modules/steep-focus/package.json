@@ -1,0 +1,7 @@
+{
+  "name": "steep-focus",
+  "version": "0.1.0",
+  "description": "Monotonic clock, boot id and screen lock vs app-switch signals for Demlik focus sessions",
+  "main": "src/index.ts",
+  "private": true
+}
