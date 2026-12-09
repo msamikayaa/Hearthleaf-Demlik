@@ -1,0 +1,26 @@
+{
+  "$comment": "Every drawable asset. Illustrators replace files at the same path; missing files fall back to geometric placeholders. Loader + zod schema arrive in M2.",
+  "version": 1,
+  "tile": { "baseWidth": 128, "baseHeight": 64 },
+  "layers": ["ground", "decor_low", "buildings", "characters", "fx", "ui_overlay"],
+  "assets": [
+    {
+      "id": "ground.grass.1",
+      "file": "town/ground/grass_1.png",
+      "footprint": [1, 1],
+      "size": [128, 64],
+      "anchor": [64, 0],
+      "layer": "ground",
+      "frames": { "idle": { "count": 1, "fps": 0 } }
+    },
+    {
+      "id": "building.tea_stove.l1",
+      "file": "town/buildings/tea_stove_l1.png",
+      "footprint": [2, 2],
+      "size": [256, 192],
+      "anchor": [128, 176],
+      "layer": "buildings",
+      "frames": { "idle": { "count": 1, "fps": 0 }, "steam": { "count": 6, "fps": 8 } }
+    }
+  ]
+}
