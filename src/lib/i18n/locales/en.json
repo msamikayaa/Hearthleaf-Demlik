@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "Demlik"
+  },
+  "common": {
+    "back": "Back",
+    "continue": "Continue",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Your tea is safe. Please try again."
+  },
+  "home": {
+    "title": "Put the kettle on",
+    "subtitle": "Press brew, set your phone down, and let the tea steep.",
+    "comingSoon": "Brewing arrives in the next milestone.",
+    "devTools": "Developer tools"
+  },
+  "consent": {
+    "title": "Your privacy",
+    "body": "Demlik works fully offline. You can optionally help us improve it by sharing anonymous usage statistics and crash reports. We never send your name, email or anything you write.",
+    "analytics": "Anonymous usage statistics",
+    "crashReports": "Crash reports",
+    "save": "Save my choice"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageSystem": "Device language",
+    "theme": "Appearance",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "privacy": "Privacy"
+  },
+  "dev": {
+    "townStress": {
+      "title": "Town stress test",
+      "description": "Draws a full 12×12 town (144 tiles + buildings). Pan and pinch to measure smoothness.",
+      "fps": "UI {{fps}} fps · worst frame {{worst}} ms",
+      "animate": "Animate all sprites",
+      "reset": "Reset stats",
+      "sprites": "{{count}} sprites"
+    },
+    "focusProbe": {
+      "title": "Lock detection probe",
+      "description": "Lock the screen, or switch to another app, then come back. Every signal is logged with a monotonic timestamp.",
+      "nativeMissing": "Native focus module is not available on this platform.",
+      "clear": "Clear log",
+      "empty": "No events yet.",
+      "classification": {
+        "locked": "Screen locked",
+        "app_switch": "Switched app",
+        "unknown": "Unknown"
+      }
+    }
+  }
+}

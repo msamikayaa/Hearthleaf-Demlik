@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "Demlik"
+  },
+  "common": {
+    "back": "Geri",
+    "continue": "Devam",
+    "loading": "Yükleniyor…",
+    "retry": "Tekrar dene",
+    "errorTitle": "Bir şeyler ters gitti",
+    "errorBody": "Çayın güvende. Lütfen tekrar dene."
+  },
+  "home": {
+    "title": "Çaydanlığı ocağa koy",
+    "subtitle": "Demle'ye bas, telefonu bırak, çay demlensin.",
+    "comingSoon": "Demleme bir sonraki aşamada geliyor.",
+    "devTools": "Geliştirici araçları"
+  },
+  "consent": {
+    "title": "Gizliliğin",
+    "body": "Demlik tamamen çevrimdışı çalışır. İstersen anonim kullanım istatistikleri ve hata raporları paylaşarak geliştirmemize yardım edebilirsin. Adını, e-postanı ya da yazdığın hiçbir şeyi göndermeyiz.",
+    "analytics": "Anonim kullanım istatistikleri",
+    "crashReports": "Hata raporları",
+    "save": "Seçimimi kaydet"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "languageSystem": "Cihaz dili",
+    "theme": "Görünüm",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "privacy": "Gizlilik"
+  },
+  "dev": {
+    "townStress": {
+      "title": "Kasaba stres testi",
+      "description": "12×12 dolu bir kasaba çizer (144 karo + yapılar). Akıcılığı ölçmek için kaydır ve yakınlaştır.",
+      "fps": "UI {{fps}} fps · en kötü kare {{worst}} ms",
+      "animate": "Tüm sprite'ları canlandır",
+      "reset": "İstatistikleri sıfırla",
+      "sprites": "{{count}} sprite"
+    },
+    "focusProbe": {
+      "title": "Kilit tespiti deneme ekranı",
+      "description": "Ekranı kilitle ya da başka bir uygulamaya geç, sonra geri dön. Her sinyal monotonik zaman damgasıyla kaydedilir.",
+      "nativeMissing": "Native odak modülü bu platformda yok.",
+      "clear": "Kaydı temizle",
+      "empty": "Henüz olay yok.",
+      "classification": {
+        "locked": "Ekran kilitlendi",
+        "app_switch": "Uygulama değişti",
+        "unknown": "Bilinmiyor"
+      }
+    }
+  }
+}
