@@ -95,7 +95,7 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
                 .join(', ')}`}
             </AppText>
           )}
-          <Button label={t('result.done')} onPress={onClose} />
+          <Button testID="result-done" label={t('result.done')} onPress={onClose} />
         </View>
       </View>
     </Modal>

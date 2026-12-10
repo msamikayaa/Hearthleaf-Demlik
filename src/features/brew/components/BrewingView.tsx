@@ -69,6 +69,7 @@ export function BrewingView() {
         <View style={{ gap: spacing.sm, width: '100%' }}>
           <AppText style={{ textAlign: 'center' }}>{t('brew.cancelConfirm')}</AppText>
           <Button
+            testID="brew-cancel-confirm"
             label={t('brew.cancelYes')}
             variant="secondary"
             onPress={() => {
@@ -80,7 +81,12 @@ export function BrewingView() {
           <Button label={t('brew.cancelNo')} onPress={() => setConfirming(false)} />
         </View>
       ) : (
-        <Button label={t('brew.cancel')} variant="secondary" onPress={() => setConfirming(true)} />
+        <Button
+          testID="brew-cancel"
+          label={t('brew.cancel')}
+          variant="secondary"
+          onPress={() => setConfirming(true)}
+        />
       )}
     </View>
   );

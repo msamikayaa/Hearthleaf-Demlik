@@ -23,6 +23,10 @@ def labels(n):
 def center(n):
     x1,y1,x2,y2=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())
     return f"{(x1+x2)//2} {(y1+y2)//2}"
+rid=re.compile(r'resource-id="(?:[^"]*:id/)?'+re.escape(want)+'"')
+for n in nodes:
+    if rid.search(n):
+        print(center(n)); sys.exit()
 for exact in (True, False):
     for n in nodes:
         if any((l==want) if exact else l.startswith(want) for l in labels(n)):
@@ -43,8 +47,8 @@ tap_text "Start brewing"; shot 04-consent 3
 tap_text "Save my choice"; shot 05-brew-home 4
 tap_text "Custom"; shot 06-brew-custom 2
 tap_text "25 min"
-tap_text "Brew"; shot 07-notification-ask 3
-tap_text "Allow reminders"; sleep 2
+tap_text "brew-start"; shot 07-notification-ask 3
+tap_text "notif-allow"; sleep 2
 tap_text "Allow"; shot 08-brewing 5
 # Lock the screen for 20 s: must NOT turn bitter.
 adb shell input keyevent KEYCODE_SLEEP; sleep 20
@@ -55,18 +59,18 @@ adb shell input keyevent KEYCODE_HOME; sleep 5
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 shot 10-after-quick-switch 5
 sleep 35
-tap_text "Pour it out"; shot 11-cancel-confirm 2
-tap_text "Stop brewing"; shot 12-result 3
-tap_text "Lovely"
+tap_text "brew-cancel"; shot 11-cancel-confirm 2
+tap_text "brew-cancel-confirm"; shot 12-result 3
+tap_text "result-done"
 # Start another brew and leave for 20 s: must turn bitter.
-tap_text "Brew"; shot 13-brewing-2 3
+tap_text "brew-start"; shot 13-brewing-2 3
 sleep 65
 adb shell input keyevent KEYCODE_HOME; sleep 4
 shot 14-cold-notification 1
 sleep 16
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 shot 15-bitter-result 6
-tap_text "Lovely"
+tap_text "result-done"
 tap_text "Journal"; shot 16-journal 3
 tap_text "Village"; shot 17-village 8
 tap_text "Settings"; shot 18-settings 3

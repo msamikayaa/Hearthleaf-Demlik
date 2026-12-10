@@ -40,7 +40,13 @@ export default function BrewScreen() {
   };
 
   const onBrew = async () => {
-    if (await shouldAskNotificationPermission()) setAskNotif(true);
+    let ask = false;
+    try {
+      ask = await shouldAskNotificationPermission();
+    } catch (e) {
+      console.warn('Notification permission check failed', e);
+    }
+    if (ask) setAskNotif(true);
     else await begin();
   };
 
@@ -62,6 +68,7 @@ export default function BrewScreen() {
           </AppText>
           <AppText>{t('brew.notifPermissionBody')}</AppText>
           <Button
+            testID="notif-allow"
             label={t('brew.notifAllow')}
             onPress={async () => {
               await requestNotificationPermission();
@@ -90,7 +97,7 @@ export default function BrewScreen() {
             </AppText>
           </View>
           <DurationPicker value={minutes} onChange={setMinutes} />
-          <Button label={t('brew.start')} onPress={onBrew} />
+          <Button testID="brew-start" label={t('brew.start')} onPress={onBrew} />
           <OrderCard />
           <StatsRow />
         </>

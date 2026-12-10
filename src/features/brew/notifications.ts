@@ -28,8 +28,13 @@ export async function shouldAskNotificationPermission(): Promise<boolean> {
 }
 
 export async function requestNotificationPermission(): Promise<boolean> {
-  const s = await Notifications.requestPermissionsAsync();
-  return s.granted;
+  try {
+    const s = await Notifications.requestPermissionsAsync();
+    return s.granted;
+  } catch (e) {
+    console.warn('Notification permission request failed', e);
+    return false;
+  }
 }
 
 async function schedule(title: string, body: string, seconds: number): Promise<string | null> {

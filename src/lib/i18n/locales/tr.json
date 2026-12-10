@@ -131,7 +131,7 @@
   },
   "orders": {
     "title": "Bugünün misafiri",
-    "request": "{{role}} {{guest}}, {{when}} {{band}} bir dem istiyor.",
+    "request": "{{guest}} ({{role}}) {{when}} {{band}} bir dem istiyor.",
     "band": {
       "short": "kısa (10+ dk)",
       "steady": "orta (30+ dk)",
