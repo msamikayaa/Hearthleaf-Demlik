@@ -4,9 +4,21 @@
 set -uo pipefail
 APK="$1"; OUT="${2:-emulator-out}"; PKG="${PKG:-app.semaver.focus}"
 mkdir -p "$OUT"
-shot() { sleep "${2:-3}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
+shot() { sleep "${2:-3}"; dismiss_anr; adb exec-out screencap -p > "$OUT/$1.png"; echo "shot $1"; }
 # Tap the element whose text or content-desc equals $1 (falls back to prefix match).
+# Dismiss system "isn't responding" dialogs that slow CI emulators show.
+dismiss_anr() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  if adb shell cat /sdcard/ui.xml | grep -q "isn&apos;t responding\|isn't responding"; then
+    echo "dismissing ANR dialog"
+    local b
+    b=$(adb shell cat /sdcard/ui.xml | python3 -c "import re,sys;x=sys.stdin.read();m=re.search(r'text=\"Wait\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"',x);print(f'{(int(m[1])+int(m[3]))//2} {(int(m[2])+int(m[4]))//2}' if m else '')")
+    if [ -n "$b" ]; then adb shell input tap $b; else adb shell input keyevent KEYCODE_BACK; fi
+    sleep 2
+  fi
+}
 tap_text() {
+  dismiss_anr
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml > "$OUT/ui-last.xml"
   local b
@@ -36,6 +48,12 @@ PY
   if [ -n "$b" ]; then adb shell input tap $b; echo "tap '$1' at $b"; else echo "NOT FOUND: '$1'"; fi
 }
 
+# Let the freshly booted emulator settle before driving it.
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+sleep 30
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+dismiss_anr
 adb logcat -c
 adb install -r "$APK" || exit 1
 adb shell settings put system screen_off_timeout 600000
