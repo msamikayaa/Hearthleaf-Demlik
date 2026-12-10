@@ -134,11 +134,13 @@ tap_text "chain-2"; sleep 1
 tap_text "brew-start"; shot 37-chain-brewing 4
 tap_text "brew-cancel" "540 1544"; sleep 2
 tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "result-done"; sleep 1
 tap_text "mode-night"; shot 38-mode-night 2
 tap_text "night-15"; sleep 1
 tap_text "brew-start"; shot 39-night-brewing 4
 tap_text "brew-cancel" "540 1544"; sleep 2
 tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "result-done"; sleep 1
 tap_text "mode-focus"; sleep 1
 echo "--- appwidget providers ---"
 adb shell dumpsys appwidget | grep -i "semaver" | head -5
@@ -146,6 +148,7 @@ adb shell am start -a android.intent.action.VIEW -d "semaver://brew?start=25" "$
 shot 40-deeplink-brewing 6
 tap_text "brew-cancel" "540 1544"; sleep 2
 tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "result-done"; sleep 1
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 1900 540 1000 400; sleep 2
 tap_text "widget-add"; shot 41-widget-pin-dialog 3
@@ -158,6 +161,7 @@ adb shell input keyevent KEYCODE_HOME; shot 42-widget-home 4
 tap_text "Brew 25 min"; shot 43-widget-tap-brewing 6
 tap_text "brew-cancel" "540 1544"; sleep 2
 tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "result-done"; sleep 1
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 700 540 1900 400; sleep 1
 shot 18-settings 2
