@@ -18,7 +18,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Saved data version 3 (story progress); older saves start with no pages read.
 
 ### Known issues
-- The Turkish text is my own translation and has not been proofread by a native editor.
+- The Turkish story text has not been proofread by a native editor yet.
 - No character portraits yet; guests appear only as text.
 
 ## [0.3.0] — Village building (M2) — 2026-12-10
