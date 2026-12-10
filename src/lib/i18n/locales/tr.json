@@ -50,7 +50,8 @@
         "app_switch": "Uygulama değişti",
         "unknown": "Bilinmiyor"
       }
-    }
+    },
+    "grant": "Test malzemesi ekle (+100 yaprak, her birinden +5)"
   },
   "tabs": {
     "brew": "Demle",
@@ -106,7 +107,8 @@
     "dailyBonus": "Günün ilk demi +{{count}}",
     "blendBonus": "Yeni harman +{{count}}",
     "orderBonus": "{{guest}} siparişi ikram edildi +{{count}}",
-    "done": "Afiyet olsun"
+    "done": "Afiyet olsun",
+    "goal": "Sıradaki yapın için +1 {{material}}"
   },
   "materials": {
     "brick": "Tuğla",
@@ -171,8 +173,31 @@
   },
   "village": {
     "title": "Köyün",
-    "body": "Malzemelerle yapı kurmak bir sonraki güncellemede geliyor. Şimdilik köyünün büyüyeceği toprak burada.",
-    "store": "Ambarda"
+    "store": "Ambarda",
+    "next": "Sıradaki yapı",
+    "allBuilt": "Bu mevsimin bütün yapıları kuruldu. Yenileri sonraki içerik güncellemesiyle gelecek; o zamana kadar sevdiklerinin seviyesini yükselt.",
+    "cost": "{{leaves}} yaprak + {{count}} {{material}}",
+    "free": "Ücretsiz",
+    "build": "Kur",
+    "needMore": "Biraz daha demle: {{missing}} eksik.",
+    "guestArrives": "{{guest}} ({{role}}) bununla birlikte köye taşınır.",
+    "goalHint": "Her günün ilk tam demi bunun için bir {{material}} getirir.",
+    "listTitle": "Yapılar",
+    "levelShort": "Sv {{level}}",
+    "placeTitle": "{{name}} nereye kurulsun?",
+    "placeHint": "Bir kareye dokun ya da taslağı sürükle. İki parmakla görünümü kaydır.",
+    "rotate": "Döndür",
+    "confirm": "Buraya kur",
+    "cancel": "Vazgeç",
+    "blocked": "Orada zaten bir şey var.",
+    "outside": "Orası köyün dışında.",
+    "selectedLevel": "Seviye {{level}} / {{max}}",
+    "upgrade": "Seviye atlat ({{cost}})",
+    "maxLevel": "Tam gelişti",
+    "move": "Taşı",
+    "close": "Kapat",
+    "a11yMap": "Köy haritası. Haritasız seçmek ya da kurmak için aşağıdaki yapı listesini kullan.",
+    "built": "{{name}} kuruldu!"
   },
   "blends": {
     "dawn_white": {
@@ -266,6 +291,40 @@
     "bitter_lesson": {
       "name": "Acı Ders",
       "note": "Fazla bekledi. Bu da deftere yazılır."
+    }
+  },
+  "buildings": {
+    "tea_stove": {
+      "name": "Çay ocağı",
+      "desc": "Mira'nın köşesi. Köy sıcak bir çaydanlıkla başlar."
+    },
+    "flower_bed": {
+      "name": "Çiçek tarhı",
+      "desc": "Yol kenarına biraz renk."
+    },
+    "fountain": {
+      "name": "Çeşme",
+      "desc": "Çaydanlığa ve kuşlara taze su."
+    },
+    "bakery": {
+      "name": "Fırın",
+      "desc": "Tomas her demliğe simit pişirir."
+    },
+    "cat_house": {
+      "name": "Kedi evi",
+      "desc": "Küçük, tüylü birinin bir eve ihtiyacı vardı."
+    },
+    "library": {
+      "name": "Kütüphane",
+      "desc": "Ines köyün hikâyelerini saklar."
+    },
+    "veg_patch": {
+      "name": "Bostan",
+      "desc": "Yeni harmanlar için nane ve melisa."
+    },
+    "garden_bench": {
+      "name": "Çay bahçesi oturağı",
+      "desc": "Otur, yudumla, köyü seyret."
     }
   }
 }

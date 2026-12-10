@@ -21,6 +21,8 @@ jest.mock('steep-focus', () => ({
 
 // eslint-disable-next-line import/first
 import { useBrewStore } from '../brewStore';
+// eslint-disable-next-line import/first
+import { starterBuildings } from '@/features/town/townOps';
 
 const MIN = 60_000;
 
@@ -37,6 +39,7 @@ function reset() {
     lastResult: null,
     resources: { leaves: 0, brick: 0, wood: 0, seed: 0, fabric: 0 },
     bag: [],
+    buildings: starterBuildings(),
   });
 }
 
@@ -134,5 +137,35 @@ describe('brew store (with native signals)', () => {
     const rec = useBrewStore.getState().cancel();
     expect(rec?.result).toBe('cancelled');
     expect(rec?.reward.leaves).toBe(6); // floor(12 / 2)
+  });
+
+  it('a finished brew pays for the flower bed, which can then be built', () => {
+    const s = useBrewStore.getState();
+    s.start(25);
+    native.now += 25 * MIN;
+    useBrewStore.getState().evaluate();
+    // 10 base + 10 first of day + 5 new blend (+15 if today's order matched), plus the goal seed.
+    const earned = useBrewStore.getState().resources;
+    expect(earned.seed).toBeGreaterThanOrEqual(1);
+    expect(earned.leaves).toBeGreaterThanOrEqual(25);
+    const r = useBrewStore.getState().build({ type: 'flower_bed', x: 0, y: 0, rotation: 0 });
+    expect(r.ok).toBe(true);
+    expect(useBrewStore.getState().buildings.map((b) => b.type)).toEqual([
+      'tea_stove',
+      'flower_bed',
+    ]);
+    expect(useBrewStore.getState().resources.leaves).toBe(earned.leaves - 15);
+  });
+
+  it('moving onto the tea stove is refused and changes nothing', () => {
+    useBrewStore.setState({ resources: { leaves: 99, brick: 0, wood: 0, seed: 1, fabric: 0 } });
+    useBrewStore.getState().build({ type: 'flower_bed', x: 0, y: 0, rotation: 0 });
+    const id = useBrewStore.getState().buildings[1]!.id;
+    const before = useBrewStore.getState().buildings;
+    expect(useBrewStore.getState().moveBuilding(id, { x: 5, y: 5, rotation: 0 })).toEqual({
+      ok: false,
+      error: 'overlap',
+    });
+    expect(useBrewStore.getState().buildings).toBe(before);
   });
 });

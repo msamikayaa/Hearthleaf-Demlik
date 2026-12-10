@@ -10,7 +10,14 @@ export type ButtonProps = Omit<PressableProps, 'children'> & {
   variant?: 'primary' | 'secondary';
 };
 
-export function Button({ label, variant = 'primary', onPress, style, ...rest }: ButtonProps) {
+export function Button({
+  label,
+  variant = 'primary',
+  onPress,
+  style,
+  disabled,
+  ...rest
+}: ButtonProps) {
   const { colors, radius, spacing } = useTheme();
   const haptics = useSettingsStore((s) => s.haptics);
   const primary = variant === 'primary';
@@ -18,6 +25,8 @@ export function Button({ label, variant = 'primary', onPress, style, ...rest }: 
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
       onPress={(e) => {
         if (haptics) void Haptics.selectionAsync();
         onPress?.(e);
@@ -34,7 +43,7 @@ export function Button({ label, variant = 'primary', onPress, style, ...rest }: 
           backgroundColor: primary ? colors.primary : colors.surface,
           borderWidth: primary ? 0 : 1,
           borderColor: colors.border,
-          opacity: state.pressed ? 0.85 : 1,
+          opacity: disabled ? 0.45 : state.pressed ? 0.85 : 1,
         },
         typeof style === 'function' ? style(state) : style,
       ]}

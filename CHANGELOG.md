@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.0] — Village building (M2) — 2026-12-10
+
+### Added
+- **Village building**: eight buildings in unlock order (tea stove, flower bed, fountain, bakery, cat house, library, vegetable patch, tea garden bench) with the PLAN section 8 costs. Catalog lives in `content/buildings.json`, validated with zod.
+- Placement mode: the outline starts at the free spot nearest the centre; tap a tile or drag the outline to move it, rotate a quarter turn, green/red footprint for valid/blocked spots, collision and bounds checks on the 12x12 grid.
+- Select a building on the map or in the list: level up (level 2 = leaves x2 + 2 materials, level 3 = x3 + 4; taller box and level pips), move or rotate for free.
+- Guests arrive with their buildings: Mira with the tea stove (free, placed on day 0), Tomas with the bakery, Ines with the library. Daily orders now come only from guests who live in the village.
+- Daily goal material: the first completed brew of each day also brings one material for the next building ("1 bag + 1 goal"), so a single 25-minute brew a day opens a new building every day of the first week.
+- Economy simulation (`src/features/town/simulate.ts`) runs light/regular/heavy players for 30 days with the real reward and build rules, checked in tests.
+- Village map is static (no idle redraw); accessible building list as an alternative to the map; two columns on tablets (map + panel).
+- Developer tool: "Add test materials" (dev builds only, hidden when `EXPO_PUBLIC_SHOW_DEV_TOOLS=false`).
+- 133 unit tests (catalog, placement, town operations, simulation, placeholder geometry, village screen flow).
+
+### Changed
+- Saved data version 2: older saves get the tea stove automatically.
+
+### Known issues
+- Buildings are geometric placeholder boxes until illustrated sprites exist; there are no characters walking yet.
+- Story pages are not written yet (M3).
+- Placement drag is untested on real touch screens; the emulator test uses taps and buttons.
+
 ## [0.2.0] — Semaver — 2026-12-09
 
 ### Changed
@@ -21,7 +42,6 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - 106 unit tests (brew store with mocked native signals, settle, economy, blends, orders, stats, calendar).
 
 ### Known issues
-- Village building (placing structures) is not implemented yet; the Village tab shows the land and the storehouse.
 - Story pages for the guests are not written yet (planned M3).
 - Ready notification timing on Android may be late by a few minutes (inexact alarms); rewards are unaffected.
 

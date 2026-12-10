@@ -14,6 +14,9 @@ import {
   type Reward,
 } from './economy';
 import { orderForDay, orderMatches } from './orders';
+import { arrivedGuests } from '@/features/town/catalog';
+import type { PlacedBuilding } from '@/features/town/placement';
+import { goalMaterial, starterBuildings } from '@/features/town/townOps';
 
 export type ActiveBrew = {
   id: string;
@@ -34,6 +37,8 @@ export type BrewRecord = {
   newBlend: boolean;
   reward: Reward;
   materials: Material[];
+  /** Extra material for the next building (first completed brew of the day). */
+  goal?: Material | null;
   orderFulfilled: boolean;
   away?: AwayOutcome;
 };
@@ -48,6 +53,7 @@ export type BrewState = {
   journal: Partial<Record<BlendId, JournalEntry>>;
   ordersDone: Record<string, true>;
   installSeed: number;
+  buildings: PlacedBuilding[];
 };
 
 export const INITIAL_BREW_STATE: BrewState = {
@@ -58,6 +64,7 @@ export const INITIAL_BREW_STATE: BrewState = {
   journal: {},
   ordersDone: {},
   installSeed: 0,
+  buildings: starterBuildings(),
 };
 
 export const HISTORY_LIMIT = 500;
@@ -102,7 +109,11 @@ export function settleBrew(
   });
   const newBlend = blend !== null && state.journal[blend] === undefined;
 
-  const order = orderForDay(day, state.installSeed);
+  const order = orderForDay(
+    day,
+    state.installSeed,
+    arrivedGuests(state.buildings.map((b) => b.type)),
+  );
   const orderFulfilled =
     !state.ordersDone[day] &&
     orderMatches(order, {
@@ -119,7 +130,12 @@ export function settleBrew(
     newBlend,
     orderFulfilled,
   });
-  const { drawn, bag } = drawMaterials(state.bag, reward.materialCount, args.rand);
+  const bagDraw = drawMaterials(state.bag, reward.materialCount, args.rand);
+  // One targeted material a day keeps the next building within reach even
+  // for a single 25-minute brew (PLAN section 8: "1 bag + 1 goal").
+  const goal = firstOfDay ? goalMaterial(state.buildings.map((b) => b.type)) : null;
+  const drawn = goal ? [...bagDraw.drawn, goal] : bagDraw.drawn;
+  const bag = bagDraw.bag;
 
   const record: BrewRecord = {
     id: active.id,
@@ -133,6 +149,7 @@ export function settleBrew(
     newBlend,
     reward,
     materials: drawn,
+    goal,
     orderFulfilled,
     away: args.away,
   };

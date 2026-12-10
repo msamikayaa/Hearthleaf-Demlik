@@ -29,7 +29,7 @@ describe('settleBrew', () => {
     expect(out.state).toBe(INITIAL_BREW_STATE);
   });
 
-  it('first ever brew: First Pour, daily + new blend bonus, one material', () => {
+  it('first ever brew: First Pour, daily + new blend bonus, bag + goal material', () => {
     const out = settleBrew(withActive(INITIAL_BREW_STATE), {
       result: 'completed',
       elapsedMs: min(25),
@@ -40,10 +40,28 @@ describe('settleBrew', () => {
     expect(rec.blend).toBe('first_pour');
     expect(rec.newBlend).toBe(true);
     expect(rec.reward.breakdown).toMatchObject({ base: 10, daily: 10, blend: 5 });
-    expect(rec.materials).toHaveLength(1);
+    expect(rec.materials).toHaveLength(2);
+    // The goal material is the flower bed's seed (next building to unlock).
+    expect(rec.goal).toBe('seed');
+    expect(rec.materials).toContain('seed');
     expect(out.state.active).toBeNull();
     expect(out.state.journal.first_pour).toEqual({ count: 1, firstDay: '2026-12-09' });
     expect(out.state.resources.leaves).toBe(rec.reward.leaves);
+  });
+
+  it('gives the goal material only on the first completed brew of the day', () => {
+    const first = settleBrew(withActive(INITIAL_BREW_STATE), {
+      result: 'completed',
+      elapsedMs: min(10),
+      now: START,
+    });
+    const second = settleBrew(withActive(first.state), {
+      result: 'completed',
+      elapsedMs: min(10),
+      now: START,
+    });
+    expect(first.record!.goal).toBe('seed');
+    expect(second.record!.goal).toBeNull();
   });
 
   it('caps credited minutes at the planned length', () => {

@@ -7,13 +7,15 @@ import { blendColor } from '../blends';
 import type { BrewRecord } from '../settle';
 import { orderForDay } from '../orders';
 import { useBrewStore } from '../brewStore';
+import { useArrivedGuests } from '../useArrivedGuests';
 
 export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: () => void }) {
   const { t } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const seed = useBrewStore((s) => s.installSeed);
   const b = record.reward.breakdown;
-  const guest = t(`guests.${orderForDay(record.day, seed).guest}.name`);
+  const guests = useArrivedGuests();
+  const guest = t(`guests.${orderForDay(record.day, seed, guests).guest}.name`);
   const counts = record.materials.reduce<Record<string, number>>((acc, m) => {
     acc[m] = (acc[m] ?? 0) + 1;
     return acc;
@@ -94,6 +96,9 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
                 .map(([m, n]) => `${t(`materials.${m as 'brick'}`)} ×${n}`)
                 .join(', ')}`}
             </AppText>
+          )}
+          {record.goal && (
+            <AppText muted>{t('result.goal', { material: t(`materials.${record.goal}`) })}</AppText>
           )}
           <Button testID="result-done" label={t('result.done')} onPress={onClose} />
         </View>

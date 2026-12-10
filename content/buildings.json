@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "buildings": [
+    {
+      "type": "tea_stove",
+      "w": 2,
+      "h": 2,
+      "leaves": 15,
+      "material": "brick",
+      "free": true,
+      "guest": "mira",
+      "color": "#B5603A",
+      "height": 54
+    },
+    {
+      "type": "flower_bed",
+      "w": 1,
+      "h": 1,
+      "leaves": 15,
+      "material": "seed",
+      "free": false,
+      "guest": null,
+      "color": "#C9748F",
+      "height": 14
+    },
+    {
+      "type": "fountain",
+      "w": 1,
+      "h": 1,
+      "leaves": 20,
+      "material": "brick",
+      "free": false,
+      "guest": null,
+      "color": "#6E9FB8",
+      "height": 26
+    },
+    {
+      "type": "bakery",
+      "w": 2,
+      "h": 2,
+      "leaves": 20,
+      "material": "wood",
+      "free": false,
+      "guest": "tomas",
+      "color": "#D39A4E",
+      "height": 60
+    },
+    {
+      "type": "cat_house",
+      "w": 1,
+      "h": 1,
+      "leaves": 20,
+      "material": "fabric",
+      "free": false,
+      "guest": null,
+      "color": "#9C7BB0",
+      "height": 30
+    },
+    {
+      "type": "library",
+      "w": 2,
+      "h": 2,
+      "leaves": 20,
+      "material": "wood",
+      "free": false,
+      "guest": "ines",
+      "color": "#5F8A6B",
+      "height": 66
+    },
+    {
+      "type": "veg_patch",
+      "w": 2,
+      "h": 1,
+      "leaves": 20,
+      "material": "seed",
+      "free": false,
+      "guest": null,
+      "color": "#7FA05A",
+      "height": 12
+    },
+    {
+      "type": "garden_bench",
+      "w": 2,
+      "h": 1,
+      "leaves": 25,
+      "material": "fabric",
+      "free": false,
+      "guest": null,
+      "color": "#A8754E",
+      "height": 18
+    }
+  ]
+}

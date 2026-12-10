@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { AppText, Button, Screen, SwitchRow } from '@/components/ui';
+import { useBrewStore } from '@/features/brew/brewStore';
 import {
   useSettingsStore,
   type SupportedLocale,
@@ -84,6 +85,23 @@ export default function Settings() {
             variant="secondary"
             label={t('dev.focusProbe.title')}
             onPress={() => router.push('/dev/focus-probe')}
+          />
+          <Button
+            testID="dev-grant"
+            variant="secondary"
+            label={t('dev.grant')}
+            onPress={() => {
+              const r = useBrewStore.getState().resources;
+              useBrewStore.setState({
+                resources: {
+                  leaves: r.leaves + 100,
+                  brick: r.brick + 5,
+                  wood: r.wood + 5,
+                  seed: r.seed + 5,
+                  fabric: r.fabric + 5,
+                },
+              });
+            }}
           />
         </View>
       )}

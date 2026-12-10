@@ -50,7 +50,8 @@
         "app_switch": "Switched app",
         "unknown": "Unknown"
       }
-    }
+    },
+    "grant": "Add test materials (+100 leaves, +5 of each)"
   },
   "tabs": {
     "brew": "Brew",
@@ -106,7 +107,8 @@
     "dailyBonus": "First brew of the day +{{count}}",
     "blendBonus": "New blend +{{count}}",
     "orderBonus": "{{guest}}'s order served +{{count}}",
-    "done": "Lovely"
+    "done": "Lovely",
+    "goal": "+1 {{material}} for your next building"
   },
   "materials": {
     "brick": "Brick",
@@ -171,8 +173,31 @@
   },
   "village": {
     "title": "Your village",
-    "body": "Building with your materials arrives in the next update. For now, here's the land your village will grow on.",
-    "store": "In the storehouse"
+    "store": "In the storehouse",
+    "next": "Next to build",
+    "allBuilt": "Every building of this season is standing. New ones arrive with the next content update; until then, level up your favourites.",
+    "cost": "{{leaves}} leaves + {{count}} {{material}}",
+    "free": "Free",
+    "build": "Build",
+    "needMore": "Brew a bit more: {{missing}} still missing.",
+    "guestArrives": "{{guest}} ({{role}}) moves in with it.",
+    "goalHint": "Your first full brew each day brings one {{material}} for it.",
+    "listTitle": "Buildings",
+    "levelShort": "Lv {{level}}",
+    "placeTitle": "Place the {{name}}",
+    "placeHint": "Tap a tile or drag the outline. Two fingers move the view.",
+    "rotate": "Rotate",
+    "confirm": "Place here",
+    "cancel": "Cancel",
+    "blocked": "Something is already there.",
+    "outside": "That's outside the village.",
+    "selectedLevel": "Level {{level}} of {{max}}",
+    "upgrade": "Level up ({{cost}})",
+    "maxLevel": "Fully grown",
+    "move": "Move",
+    "close": "Close",
+    "a11yMap": "Village map. Use the building list below to select or build without the map.",
+    "built": "{{name}} built!"
   },
   "blends": {
     "dawn_white": {
@@ -266,6 +291,40 @@
     "bitter_lesson": {
       "name": "Bitter Lesson",
       "note": "Left too long. Even this belongs in the journal."
+    }
+  },
+  "buildings": {
+    "tea_stove": {
+      "name": "Tea stove",
+      "desc": "Mira's corner. The village starts with a warm kettle."
+    },
+    "flower_bed": {
+      "name": "Flower bed",
+      "desc": "A little colour by the path."
+    },
+    "fountain": {
+      "name": "Fountain",
+      "desc": "Fresh water for the kettle and the birds."
+    },
+    "bakery": {
+      "name": "Bakery",
+      "desc": "Tomas bakes simit for every pot."
+    },
+    "cat_house": {
+      "name": "Cat house",
+      "desc": "Someone small and fluffy needed a home."
+    },
+    "library": {
+      "name": "Library",
+      "desc": "Ines keeps the stories of the village."
+    },
+    "veg_patch": {
+      "name": "Vegetable patch",
+      "desc": "Mint and lemon balm for new blends."
+    },
+    "garden_bench": {
+      "name": "Tea garden bench",
+      "desc": "Sit, sip, watch the village go by."
     }
   }
 }

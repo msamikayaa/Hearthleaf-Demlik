@@ -26,13 +26,22 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-/** Deterministic daily order: the same day gives the same order on reinstall. */
-export function orderForDay(day: string, installSeed = 0): GuestOrder {
+/**
+ * Deterministic daily order: the same day gives the same order on reinstall.
+ * Only guests who already live in the village (`guests`) place orders.
+ */
+export function orderForDay(
+  day: string,
+  installSeed = 0,
+  guests: readonly GuestId[] = GUESTS,
+): GuestOrder {
   const rand = mulberry32(hash(day) ^ installSeed);
   const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rand() * xs.length)] as T;
   // Long brews are rarer so the order stays achievable most days.
   const band = rand() < 0.2 ? 'long' : pick(BANDS.slice(0, 2));
-  return { day, guest: pick(GUESTS), band, dayPart: pick(PARTS) };
+  const dayPart = pick(PARTS);
+  const pool = guests.length > 0 ? guests : (['mira'] as const);
+  return { day, guest: pick(pool), band, dayPart };
 }
 
 export function orderMatches(

@@ -7,14 +7,16 @@ import { useBrewStore } from '../brewStore';
 import { gameDayKey } from '../calendar';
 import { ORDER_BONUS_LEAVES } from '../economy';
 import { orderForDay } from '../orders';
+import { useArrivedGuests } from '../useArrivedGuests';
 
 export function OrderCard() {
   const { t } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const seed = useBrewStore((s) => s.installSeed);
   const ordersDone = useBrewStore((s) => s.ordersDone);
+  const guests = useArrivedGuests();
   const day = gameDayKey(new Date());
-  const order = orderForDay(day, seed);
+  const order = orderForDay(day, seed, guests);
   const done = ordersDone[day] === true;
   const guest = t(`guests.${order.guest}.name`);
   return (

@@ -45,6 +45,9 @@ for exact in (True, False):
             print(center(n)); sys.exit()
 PY
 )
+  # The ticking brew countdown keeps uiautomator from ever seeing an idle UI,
+  # so the dump fails there; callers pass known coordinates as a fallback.
+  if [ -z "$b" ] && [ -n "${2:-}" ]; then b="$2"; echo "fallback for '$1'"; fi
   if [ -n "$b" ]; then adb shell input tap $b; echo "tap '$1' at $b"; else echo "NOT FOUND: '$1'"; fi
 }
 
@@ -77,11 +80,11 @@ adb shell input keyevent KEYCODE_HOME; sleep 5
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 shot 10-after-quick-switch 5
 sleep 35
-tap_text "brew-cancel"; shot 11-cancel-confirm 2
-tap_text "brew-cancel-confirm"; shot 12-result 3
+tap_text "brew-cancel" "540 1544"; shot 11-cancel-confirm 2
+tap_text "brew-cancel-confirm" "540 1692"; shot 12-result 3
 tap_text "result-done"
 # Start another brew and leave for 20 s: must turn bitter.
-tap_text "brew-start"; shot 13-brewing-2 3
+tap_text "brew-start" "540 1419"; shot 13-brewing-2 3
 sleep 65
 adb shell input keyevent KEYCODE_HOME; sleep 4
 shot 14-cold-notification 1
@@ -91,7 +94,28 @@ shot 15-bitter-result 6
 tap_text "result-done"
 tap_text "Journal"; shot 16-journal 3
 tap_text "Village"; shot 17-village 8
-tap_text "Settings"; shot 18-settings 3
+# Village building (v0.3): grant test materials, build, upgrade, move.
+tap_text "Settings"; sleep 2
+adb shell input swipe 540 1900 540 700 400; sleep 1
+tap_text "dev-grant"; sleep 1
+tap_text "Village"; sleep 3
+tap_text "build-next"; shot 22-village-placing 2
+tap_text "place-rotate"; sleep 1
+tap_text "place-confirm"; shot 23-village-built 3
+tap_text "build-next"; sleep 1
+tap_text "place-confirm"; sleep 2
+tap_text "build-next"; sleep 1
+tap_text "place-confirm"; shot 24-village-bakery 3
+adb shell input swipe 540 2000 540 1100 400; sleep 1
+tap_text "building-tea_stove"; sleep 1
+adb shell input swipe 540 1100 540 2000 400; sleep 1
+tap_text "building-upgrade"; shot 25-village-upgraded 2
+tap_text "building-move"; sleep 1
+tap_text "place-rotate"; shot 26-village-moving 2
+tap_text "place-cancel"; sleep 1
+tap_text "Settings"; sleep 2
+adb shell input swipe 540 700 540 1900 400; sleep 1
+shot 18-settings 2
 tap_text "Türkçe"; shot 19-settings-tr 3
 tap_text "Koyu"; shot 20-settings-dark 3
 tap_text "Demle"; shot 21-brew-tr-dark 3

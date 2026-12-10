@@ -6,6 +6,15 @@ import { classifyAway, type AwayOutcome } from '@/features/session/away';
 import { elapsedBetween, readClock } from '@/features/session/clock';
 import { track, minutesBucket } from '@/lib/analytics';
 import { zustandStorage } from '@/lib/storage/mmkv';
+import {
+  build as buildOp,
+  move as moveOp,
+  upgrade as upgradeOp,
+  starterBuildings,
+  type OpResult,
+  type Town,
+} from '@/features/town/townOps';
+import type { Placement, Rotation } from '@/features/town/placement';
 import { INITIAL_BREW_STATE, settleBrew, type BrewRecord, type BrewState } from './settle';
 
 export const MIN_BREW_MINUTES = 10;
@@ -28,6 +37,9 @@ type BrewStore = BrewState & {
   dismissResult: () => void;
   /** Remaining ms of the active brew (0 when none). */
   remainingMs: () => number;
+  build: (p: Placement) => OpResult;
+  moveBuilding: (id: string, p: { x: number; y: number; rotation: Rotation }) => OpResult;
+  upgradeBuilding: (id: string) => OpResult;
 };
 
 function newId() {
@@ -56,6 +68,12 @@ export const useBrewStore = create<BrewStore>()(
         }
         return out.record;
       };
+
+      const applyTown = (r: OpResult): OpResult => {
+        if (r.ok) set({ resources: r.town.resources, buildings: r.town.buildings });
+        return r;
+      };
+      const town = (): Town => ({ resources: get().resources, buildings: get().buildings });
 
       return {
         ...INITIAL_BREW_STATE,
@@ -121,6 +139,14 @@ export const useBrewStore = create<BrewStore>()(
 
         dismissResult: () => set({ lastResult: null }),
 
+        build: (p) => {
+          const r = applyTown(buildOp(town(), p, `${p.type}-${newId()}`));
+          if (r.ok) track({ name: 'building_built', props: { type: p.type } });
+          return r;
+        },
+        moveBuilding: (id, p) => applyTown(moveOp(town(), id, p)),
+        upgradeBuilding: (id) => applyTown(upgradeOp(town(), id)),
+
         remainingMs: () => {
           const { active } = get();
           if (!active) return 0;
@@ -132,7 +158,13 @@ export const useBrewStore = create<BrewStore>()(
     },
     {
       name: 'brew',
-      version: 1,
+      version: 2,
+      // v1 (0.2.x) had no village: start it with the free tea stove.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<BrewState>;
+        if (version < 2 && !p.buildings) return { ...p, buildings: starterBuildings() };
+        return p;
+      },
       storage: createJSONStorage(() => zustandStorage),
       partialize: (s) => ({
         active: s.active,
@@ -142,6 +174,7 @@ export const useBrewStore = create<BrewStore>()(
         journal: s.journal,
         ordersDone: s.ordersDone,
         installSeed: s.installSeed,
+        buildings: s.buildings,
         checks: s.checks,
         lastResult: s.lastResult,
       }),
