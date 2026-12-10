@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] — Guests and stories (M3) — 2026-12-10
+
+### Added
+- **Guest stories**: Mira, Tomas and Ines each have a 12-page story (36 pages), written in English first and translated to Turkish. The three stories link up: an old tea garden, a torn village chronicle and where Mira really comes from.
+- Page unlocking (PLAN V10): every completed brew opens the next page of the story you follow. If you follow no one, the newest guest with pages left moves on. Bitter or poured-out brews open nothing. Once every story is read, a completed brew gives one extra material instead.
+- Story reader: opens at the first unread page, previous/next, follow or stop following, scales with system font size, headings and buttons labelled for screen readers.
+- Journal now starts with a Guests section: pages unlocked, new-page badge, which story is moving on, and which building brings a guest who has not arrived yet.
+- Result card shows the page a brew opened, with a "Read it" button.
+- Content checks in tests: schema, 12 pages per guest in every language, word range (EN 80–120, TR 50–120), no untranslated pages.
+- Developer tool: "Open the next story page" (dev builds only).
+- 154 unit tests.
+
+### Changed
+- Saved data version 3 (story progress); older saves start with no pages read.
+
+### Known issues
+- The Turkish text is my own translation and has not been proofread by a native editor.
+- No character portraits yet; guests appear only as text.
+
 ## [0.3.0] — Village building (M2) — 2026-12-10
 
 ### Added

@@ -1,7 +1,9 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Modal, View } from 'react-native';
 
 import { AppText, Button } from '@/components/ui';
+import { storyPages } from '@/features/stories/content';
 import { useTheme } from '@/theme';
 import { blendColor } from '../blends';
 import type { BrewRecord } from '../settle';
@@ -10,7 +12,7 @@ import { useBrewStore } from '../brewStore';
 import { useArrivedGuests } from '../useArrivedGuests';
 
 export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const seed = useBrewStore((s) => s.installSeed);
   const b = record.reward.breakdown;
@@ -99,6 +101,27 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
           )}
           {record.goal && (
             <AppText muted>{t('result.goal', { material: t(`materials.${record.goal}`) })}</AppText>
+          )}
+          {record.page && (
+            <AppText style={{ color: colors.accent }}>
+              {t('result.page', {
+                guest: t(`guests.${record.page.guest}.name`),
+                title: storyPages(i18n.language, record.page.guest)[record.page.index]?.title ?? '',
+              })}
+            </AppText>
+          )}
+          {record.storyBonus && <AppText muted>{t('result.storyBonus')}</AppText>}
+          {record.page && (
+            <Button
+              testID="result-read"
+              variant="secondary"
+              label={t('result.read')}
+              onPress={() => {
+                const g = record.page?.guest;
+                onClose();
+                if (g) router.push(`/story/${g}`);
+              }}
+            />
           )}
           <Button testID="result-done" label={t('result.done')} onPress={onClose} />
         </View>

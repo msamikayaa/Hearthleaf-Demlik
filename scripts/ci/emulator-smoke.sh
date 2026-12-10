@@ -98,6 +98,8 @@ tap_text "Village"; shot 17-village 8
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 1900 540 700 400; sleep 1
 tap_text "dev-grant"; sleep 1
+tap_text "dev-page"; sleep 1
+tap_text "dev-page"; sleep 1
 tap_text "Village"; sleep 3
 tap_text "build-next"; shot 22-village-placing 2
 tap_text "place-rotate"; sleep 1
@@ -112,6 +114,11 @@ tap_text "building-upgrade"; shot 25-village-upgraded 2
 tap_text "building-move"; sleep 1
 tap_text "place-rotate"; shot 26-village-moving 2
 tap_text "place-cancel"; sleep 1
+# Stories (v0.4): two pages were opened with the dev tool above.
+tap_text "Journal"; shot 27-journal-guests 3
+tap_text "guest-mira"; shot 28-story-page 3
+tap_text "story-prev"; shot 29-story-page-1 2
+adb shell input keyevent KEYCODE_BACK; sleep 2
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 700 540 1900 400; sleep 1
 shot 18-settings 2

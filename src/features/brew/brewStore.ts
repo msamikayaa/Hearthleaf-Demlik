@@ -15,6 +15,7 @@ import {
   type Town,
 } from '@/features/town/townOps';
 import type { Placement, Rotation } from '@/features/town/placement';
+import type { GuestId } from './orders';
 import { INITIAL_BREW_STATE, settleBrew, type BrewRecord, type BrewState } from './settle';
 
 export const MIN_BREW_MINUTES = 10;
@@ -40,6 +41,8 @@ type BrewStore = BrewState & {
   build: (p: Placement) => OpResult;
   moveBuilding: (id: string, p: { x: number; y: number; rotation: Rotation }) => OpResult;
   upgradeBuilding: (id: string) => OpResult;
+  chooseGuest: (g: GuestId | null) => void;
+  markRead: (g: GuestId, index: number) => void;
 };
 
 function newId() {
@@ -146,6 +149,13 @@ export const useBrewStore = create<BrewStore>()(
         },
         moveBuilding: (id, p) => applyTown(moveOp(town(), id, p)),
         upgradeBuilding: (id) => applyTown(upgradeOp(town(), id)),
+        chooseGuest: (g) => set({ chosenGuest: g }),
+        markRead: (g, index) => {
+          const read = get().storyRead;
+          const unlocked = get().storyProgress[g] ?? 0;
+          const next = Math.min(unlocked, Math.max(read[g] ?? 0, index + 1));
+          if (next !== (read[g] ?? 0)) set({ storyRead: { ...read, [g]: next } });
+        },
 
         remainingMs: () => {
           const { active } = get();
@@ -158,11 +168,12 @@ export const useBrewStore = create<BrewStore>()(
     },
     {
       name: 'brew',
-      version: 2,
-      // v1 (0.2.x) had no village: start it with the free tea stove.
+      version: 3,
+      // v1 (0.2.x) had no village; v2 (0.3.x) had no stories.
       migrate: (persisted, version) => {
-        const p = (persisted ?? {}) as Partial<BrewState>;
-        if (version < 2 && !p.buildings) return { ...p, buildings: starterBuildings() };
+        let p = (persisted ?? {}) as Partial<BrewState>;
+        if (version < 2 && !p.buildings) p = { ...p, buildings: starterBuildings() };
+        if (version < 3) p = { storyProgress: {}, storyRead: {}, chosenGuest: null, ...p };
         return p;
       },
       storage: createJSONStorage(() => zustandStorage),
@@ -175,6 +186,9 @@ export const useBrewStore = create<BrewStore>()(
         ordersDone: s.ordersDone,
         installSeed: s.installSeed,
         buildings: s.buildings,
+        storyProgress: s.storyProgress,
+        storyRead: s.storyRead,
+        chosenGuest: s.chosenGuest,
         checks: s.checks,
         lastResult: s.lastResult,
       }),

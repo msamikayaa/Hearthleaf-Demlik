@@ -1,5 +1,6 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View, useWindowDimensions } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 
 import { AppText, Screen } from '@/components/ui';
 import {
@@ -10,7 +11,11 @@ import {
   type BlendId,
 } from '@/features/brew/blends';
 import { useBrewStore } from '@/features/brew/brewStore';
-import { tabletBreakpoint, useTheme } from '@/theme';
+import { GUESTS } from '@/features/brew/orders';
+import { useArrivedGuests } from '@/features/brew/useArrivedGuests';
+import { CATALOG } from '@/features/town/catalog';
+import { activeGuest, PAGES_PER_GUEST, unreadCount } from '@/features/stories/progress';
+import { minTouchTarget, tabletBreakpoint, useTheme } from '@/theme';
 
 function hintFor(id: BlendId): 'short' | 'steady' | 'long' | 'special' {
   for (const part of Object.values(BASE_BLENDS)) {
@@ -28,9 +33,64 @@ export default function Journal() {
   const history = useBrewStore((s) => s.history);
   const found = ALL_BLENDS.filter((b) => journal[b]).length;
   const columns = width >= tabletBreakpoint ? 3 : 2;
+  const arrived = useArrivedGuests();
+  const progress = useBrewStore((s) => s.storyProgress);
+  const read = useBrewStore((s) => s.storyRead);
+  const chosen = useBrewStore((s) => s.chosenGuest);
+  const active = activeGuest(arrived, chosen, progress);
 
   return (
     <Screen>
+      <AppText variant="headline" accessibilityRole="header">
+        {t('stories.title')}
+      </AppText>
+      <View style={{ gap: spacing.sm }}>
+        {GUESTS.map((g) => {
+          const here = arrived.includes(g);
+          const unread = unreadCount(progress, read, g);
+          const building = CATALOG.find((d) => d.guest === g)?.type ?? 'tea_stove';
+          const status = here
+            ? t('stories.pages', { count: progress[g] ?? 0, total: PAGES_PER_GUEST })
+            : t('stories.locked', { building: t(`buildings.${building}.name`) });
+          return (
+            <Pressable
+              key={g}
+              testID={`guest-${g}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${t(`guests.${g}.name`)}, ${t(`guests.${g}.role`)}. ${status}${
+                unread > 0 ? `. ${t('stories.newPages', { count: unread })}` : ''
+              }`}
+              onPress={() => router.push(`/story/${g}`)}
+              style={{
+                minHeight: minTouchTarget,
+                padding: spacing.md,
+                borderRadius: radius.md,
+                backgroundColor: colors.surface,
+                borderWidth: 1,
+                borderColor: g === active ? colors.accent : colors.border,
+                opacity: here ? 1 : 0.6,
+                gap: spacing.xs,
+              }}
+            >
+              <View
+                style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}
+              >
+                <AppText style={{ fontWeight: '600' }}>
+                  {`${t(`guests.${g}.name`)} · ${t(`guests.${g}.role`)}`}
+                </AppText>
+                {unread > 0 && (
+                  <AppText style={{ color: colors.accent, fontWeight: '600' }}>
+                    {t('stories.newPages', { count: unread })}
+                  </AppText>
+                )}
+              </View>
+              <AppText variant="caption" muted>
+                {g === active && here ? `${t('stories.following')} · ${status}` : status}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
       <AppText variant="headline" accessibilityRole="header">
         {t('journal.title')}
       </AppText>

@@ -51,7 +51,8 @@
         "unknown": "Bilinmiyor"
       }
     },
-    "grant": "Test malzemesi ekle (+100 yaprak, her birinden +5)"
+    "grant": "Test malzemesi ekle (+100 yaprak, her birinden +5)",
+    "page": "Sonraki hikâye sayfasını aç"
   },
   "tabs": {
     "brew": "Demle",
@@ -108,7 +109,10 @@
     "blendBonus": "Yeni harman +{{count}}",
     "orderBonus": "{{guest}} siparişi ikram edildi +{{count}}",
     "done": "Afiyet olsun",
-    "goal": "Sıradaki yapın için +1 {{material}}"
+    "goal": "Sıradaki yapın için +1 {{material}}",
+    "page": "{{guest}} hikâyesinden yeni sayfa: {{title}}",
+    "read": "Oku",
+    "storyBonus": "Bütün hikâyeler okundu: yerine +1 malzeme"
   },
   "materials": {
     "brick": "Tuğla",
@@ -326,5 +330,21 @@
       "name": "Çay bahçesi oturağı",
       "desc": "Otur, yudumla, köyü seyret."
     }
+  },
+  "stories": {
+    "title": "Misafirler",
+    "pages": "{{count}} / {{total}} sayfa",
+    "newPages": "{{count}} yeni",
+    "following": "Takipte",
+    "follow": "Bu hikâyeyi takip et",
+    "unfollow": "Takibi bırak",
+    "followHint": "Her tamamlanan dem, takip ettiğin hikâyenin bir sayfasını açar. Kimseyi takip etmezsen en son gelen misafirin hikâyesi ilerler.",
+    "locked": "{{building}} ile birlikte köye taşınır.",
+    "empty": "{{guest}} hikâyesinin ilk sayfasını açmak için bir demi tamamla.",
+    "pageOf": "Sayfa {{n}} / {{total}}",
+    "prev": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "waitNext": "Sonraki sayfayı açmak için bir dem daha tamamla.",
+    "finished": "Hikâyenin hepsi bu, şimdilik."
   }
 }

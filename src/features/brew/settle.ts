@@ -17,6 +17,8 @@ import { orderForDay, orderMatches } from './orders';
 import { arrivedGuests } from '@/features/town/catalog';
 import type { PlacedBuilding } from '@/features/town/placement';
 import { goalMaterial, starterBuildings } from '@/features/town/townOps';
+import { unlockForBrew, type StoryProgress } from '@/features/stories/progress';
+import type { GuestId } from './orders';
 
 export type ActiveBrew = {
   id: string;
@@ -39,6 +41,10 @@ export type BrewRecord = {
   materials: Material[];
   /** Extra material for the next building (first completed brew of the day). */
   goal?: Material | null;
+  /** Story page opened by this brew. */
+  page?: { guest: GuestId; index: number } | null;
+  /** True when every story was finished and a material was given instead. */
+  storyBonus?: boolean;
   orderFulfilled: boolean;
   away?: AwayOutcome;
 };
@@ -54,6 +60,12 @@ export type BrewState = {
   ordersDone: Record<string, true>;
   installSeed: number;
   buildings: PlacedBuilding[];
+  /** Pages unlocked per guest. */
+  storyProgress: StoryProgress;
+  /** Pages opened in the reader per guest. */
+  storyRead: StoryProgress;
+  /** Guest the player picked to follow (null = automatic). */
+  chosenGuest: GuestId | null;
 };
 
 export const INITIAL_BREW_STATE: BrewState = {
@@ -65,6 +77,9 @@ export const INITIAL_BREW_STATE: BrewState = {
   ordersDone: {},
   installSeed: 0,
   buildings: starterBuildings(),
+  storyProgress: {},
+  storyRead: {},
+  chosenGuest: null,
 };
 
 export const HISTORY_LIMIT = 500;
@@ -109,11 +124,8 @@ export function settleBrew(
   });
   const newBlend = blend !== null && state.journal[blend] === undefined;
 
-  const order = orderForDay(
-    day,
-    state.installSeed,
-    arrivedGuests(state.buildings.map((b) => b.type)),
-  );
+  const arrived = arrivedGuests(state.buildings.map((b) => b.type));
+  const order = orderForDay(day, state.installSeed, arrived);
   const orderFulfilled =
     !state.ordersDone[day] &&
     orderMatches(order, {
@@ -130,7 +142,9 @@ export function settleBrew(
     newBlend,
     orderFulfilled,
   });
-  const bagDraw = drawMaterials(state.bag, reward.materialCount, args.rand);
+  const unlock = unlockForBrew(completed, arrived, state.chosenGuest, state.storyProgress);
+  const storyBonus = unlock.kind === 'bonus';
+  const bagDraw = drawMaterials(state.bag, reward.materialCount + (storyBonus ? 1 : 0), args.rand);
   // One targeted material a day keeps the next building within reach even
   // for a single 25-minute brew (PLAN section 8: "1 bag + 1 goal").
   const goal = firstOfDay ? goalMaterial(state.buildings.map((b) => b.type)) : null;
@@ -150,6 +164,8 @@ export function settleBrew(
     reward,
     materials: drawn,
     goal,
+    page: unlock.kind === 'page' ? { guest: unlock.guest, index: unlock.index } : null,
+    storyBonus,
     orderFulfilled,
     away: args.away,
   };
@@ -170,6 +186,10 @@ export function settleBrew(
       bag,
       journal,
       ordersDone: orderFulfilled ? { ...state.ordersDone, [day]: true } : state.ordersDone,
+      storyProgress:
+        unlock.kind === 'page'
+          ? { ...state.storyProgress, [unlock.guest]: unlock.index + 1 }
+          : state.storyProgress,
     },
   };
 }

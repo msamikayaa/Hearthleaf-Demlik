@@ -40,6 +40,9 @@ function reset() {
     resources: { leaves: 0, brick: 0, wood: 0, seed: 0, fabric: 0 },
     bag: [],
     buildings: starterBuildings(),
+    storyProgress: {},
+    storyRead: {},
+    chosenGuest: null,
   });
 }
 
@@ -167,5 +170,15 @@ describe('brew store (with native signals)', () => {
       error: 'overlap',
     });
     expect(useBrewStore.getState().buildings).toBe(before);
+  });
+
+  it('marks pages read, never past what is unlocked', () => {
+    useBrewStore.setState({ storyProgress: { mira: 2 } });
+    useBrewStore.getState().markRead('mira', 0);
+    expect(useBrewStore.getState().storyRead).toEqual({ mira: 1 });
+    useBrewStore.getState().markRead('mira', 7);
+    expect(useBrewStore.getState().storyRead).toEqual({ mira: 2 });
+    useBrewStore.getState().chooseGuest('tomas');
+    expect(useBrewStore.getState().chosenGuest).toBe('tomas');
   });
 });

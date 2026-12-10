@@ -51,7 +51,8 @@
         "unknown": "Unknown"
       }
     },
-    "grant": "Add test materials (+100 leaves, +5 of each)"
+    "grant": "Add test materials (+100 leaves, +5 of each)",
+    "page": "Open the next story page"
   },
   "tabs": {
     "brew": "Brew",
@@ -108,7 +109,10 @@
     "blendBonus": "New blend +{{count}}",
     "orderBonus": "{{guest}}'s order served +{{count}}",
     "done": "Lovely",
-    "goal": "+1 {{material}} for your next building"
+    "goal": "+1 {{material}} for your next building",
+    "page": "New page from {{guest}}'s story: {{title}}",
+    "read": "Read it",
+    "storyBonus": "Every story is read: +1 material instead"
   },
   "materials": {
     "brick": "Brick",
@@ -326,5 +330,21 @@
       "name": "Tea garden bench",
       "desc": "Sit, sip, watch the village go by."
     }
+  },
+  "stories": {
+    "title": "Guests",
+    "pages": "{{count}} of {{total}} pages",
+    "newPages": "{{count}} new",
+    "following": "Following",
+    "follow": "Follow this story",
+    "unfollow": "Stop following",
+    "followHint": "Each finished brew opens one page of the story you follow. If you follow no one, the newest guest's story moves on.",
+    "locked": "Moves in with the {{building}}.",
+    "empty": "Finish a brew to open {{guest}}'s first page.",
+    "pageOf": "Page {{n}} of {{total}}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "waitNext": "Finish another brew to open the next page.",
+    "finished": "That is the whole story, for now."
   }
 }

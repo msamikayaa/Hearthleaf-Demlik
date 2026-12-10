@@ -64,6 +64,43 @@ describe('settleBrew', () => {
     expect(second.record!.goal).toBeNull();
   });
 
+  it('a completed brew opens the next page of the active guest', () => {
+    const out = settleBrew(withActive(INITIAL_BREW_STATE), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    expect(out.record!.page).toEqual({ guest: 'mira', index: 0 });
+    expect(out.state.storyProgress).toEqual({ mira: 1 });
+  });
+
+  it('bitter or poured-out brews open no page', () => {
+    const out = settleBrew(withActive(INITIAL_BREW_STATE), {
+      result: 'bitter',
+      elapsedMs: min(25),
+      now: START,
+    });
+    expect(out.record!.page).toBeNull();
+    expect(out.state.storyProgress).toEqual({});
+  });
+
+  it('gives one extra material once every story is finished', () => {
+    const done = { ...INITIAL_BREW_STATE, storyProgress: { mira: 12 } };
+    const before = settleBrew(withActive(INITIAL_BREW_STATE), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    const after = settleBrew(withActive(done), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    expect(after.record!.storyBonus).toBe(true);
+    expect(after.record!.page).toBeNull();
+    expect(after.record!.materials).toHaveLength(before.record!.materials.length + 1);
+  });
+
   it('caps credited minutes at the planned length', () => {
     const out = settleBrew(withActive(INITIAL_BREW_STATE, 25), {
       result: 'completed',

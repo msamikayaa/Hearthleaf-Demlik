@@ -4,6 +4,8 @@ import { View } from 'react-native';
 
 import { AppText, Button, Screen, SwitchRow } from '@/components/ui';
 import { useBrewStore } from '@/features/brew/brewStore';
+import { activeGuest } from '@/features/stories/progress';
+import { arrivedGuests } from '@/features/town/catalog';
 import {
   useSettingsStore,
   type SupportedLocale,
@@ -85,6 +87,24 @@ export default function Settings() {
             variant="secondary"
             label={t('dev.focusProbe.title')}
             onPress={() => router.push('/dev/focus-probe')}
+          />
+          <Button
+            testID="dev-page"
+            variant="secondary"
+            label={t('dev.page')}
+            onPress={() => {
+              const st = useBrewStore.getState();
+              const g = activeGuest(
+                arrivedGuests(st.buildings.map((b) => b.type)),
+                st.chosenGuest,
+                st.storyProgress,
+              );
+              if (g) {
+                useBrewStore.setState({
+                  storyProgress: { ...st.storyProgress, [g]: (st.storyProgress[g] ?? 0) + 1 },
+                });
+              }
+            }}
           />
           <Button
             testID="dev-grant"
