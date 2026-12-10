@@ -1,6 +1,6 @@
 import { Canvas, Group, Path, RoundedRect, Skia, useClock } from '@shopify/react-native-skia';
 import { useMemo } from 'react';
-import { useDerivedValue } from 'react-native-reanimated';
+import { useDerivedValue, useReducedMotion } from 'react-native-reanimated';
 
 import { useTheme } from '@/theme';
 
@@ -59,7 +59,10 @@ export function SamovarArt({ progress, teaColor, steaming, size = 240 }: Props) 
     );
   }, [teaColor, progress]);
 
-  const clock = useClock();
+  // Respect "remove animations": no continuous redraw (also keeps UI tests idle).
+  const reduceMotion = useReducedMotion();
+  const liveClock = useClock();
+  const clock = reduceMotion ? { value: 0 } : liveClock;
   const steam = [0, 1, 2].map((i) => i);
   const steamPaths = useDerivedValue(() => {
     const t = clock.value / 1000;
@@ -79,7 +82,7 @@ export function SamovarArt({ progress, teaColor, steaming, size = 240 }: Props) 
   const steam1 = useDerivedValue(() => steamPaths.value[1] ?? Skia.Path.Make());
   const steam2 = useDerivedValue(() => steamPaths.value[2] ?? Skia.Path.Make());
   const steamOpacity = useDerivedValue(() =>
-    steaming ? 0.35 + 0.25 * Math.sin(clock.value / 600) : 0,
+    steaming ? (reduceMotion ? 0.45 : 0.35 + 0.25 * Math.sin(clock.value / 600)) : 0,
   );
 
   const scale = size / W;
