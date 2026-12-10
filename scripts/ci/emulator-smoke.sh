@@ -106,9 +106,8 @@ tap_text "build-next"; sleep 1
 tap_text "place-confirm"; sleep 2
 tap_text "build-next"; sleep 1
 tap_text "place-confirm"; shot 24-village-bakery 3
-adb shell input swipe 540 2000 540 1100 400; sleep 1
-tap_text "building-tea_stove"; sleep 1
-adb shell input swipe 540 1100 540 2000 400; sleep 1
+adb shell input swipe 540 2000 540 1100 400; sleep 3
+tap_text "building-tea_stove"; sleep 2
 tap_text "building-upgrade"; shot 25-village-upgraded 2
 tap_text "building-move"; sleep 1
 tap_text "place-rotate"; shot 26-village-moving 2

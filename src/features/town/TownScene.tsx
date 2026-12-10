@@ -96,9 +96,11 @@ export function TownScene({
     };
   }, [ghost]);
 
-  const initialScale = Math.min(1, width / (GRID_SIZE * TILE_WIDTH + 64));
+  // Start zoomed in on the village centre (about 7 tiles across) so the
+  // buildings are readable; pinch out to see the whole land.
+  const initialScale = Math.min(1, width / (7 * TILE_WIDTH));
   const tx = useSharedValue(width / 2);
-  const ty = useSharedValue(height / 2 - (GRID_SIZE * TILE_HEIGHT * initialScale) / 2);
+  const ty = useSharedValue(height / 2 - (GRID_SIZE / 2) * TILE_HEIGHT * initialScale);
   const scale = useSharedValue(initialScale);
 
   // Ghost mirrored on the UI thread so a drag can start without a JS hop.

@@ -1,7 +1,13 @@
 import * as Haptics from 'expo-haptics';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  View,
+  useWindowDimensions,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { AppText, Button } from '@/components/ui';
 import { useBrewStore } from '@/features/brew/brewStore';
@@ -46,6 +52,13 @@ export default function Village() {
   const [placing, setPlacing] = useState<Placing | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  // The action card sits at the top of the panel: bring it into view
+  // whenever the selection or placement changes (e.g. picked from the list).
+  const placingType = placing?.placement.type ?? null;
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [selectedId, placingType]);
 
   const tablet = width >= TABLET_MIN_WIDTH;
   const sceneW = tablet ? width - PANEL_WIDTH : width;
@@ -345,7 +358,9 @@ export default function Village() {
         onGhostDrag={onGhostDrag}
         accessibilityLabel={t('village.a11yMap')}
       />
-      <ScrollView style={tablet ? { width: PANEL_WIDTH } : { flex: 1 }}>{panel}</ScrollView>
+      <ScrollView ref={scrollRef} style={tablet ? { width: PANEL_WIDTH } : { flex: 1 }}>
+        {panel}
+      </ScrollView>
     </View>
   );
 }
