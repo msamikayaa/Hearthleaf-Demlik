@@ -8,6 +8,7 @@ import { blendColor, resolveBlend } from '../blends';
 import { useBrewStore } from '../brewStore';
 import { dayPartOf, seasonOf } from '../calendar';
 import { cancelReady } from '../notifications';
+import { useAmbient } from '../useAmbient';
 import { formatClock } from '../useBrewLifecycle';
 import { SamovarArt } from './SamovarArt';
 
@@ -21,6 +22,7 @@ export function BrewingView() {
   const cancel = useBrewStore((s) => s.cancel);
   const [remaining, setRemaining] = useState(remainingMs());
   const [confirming, setConfirming] = useState(false);
+  useAmbient(active !== null);
 
   useEffect(() => {
     const id = setInterval(() => {

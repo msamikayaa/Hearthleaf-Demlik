@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.0] — Advanced features and store prep (M5) — 2026-12-10
+
+### Added
+- **Focus labels**: tag a brew as Study, Work, Reading, Creating or Rest; the Journal shows where your phone-free minutes went over the last 30 days.
+- **19 badges** (streaks, total hours, long and early/late brews, village, stories, blends, orders, festivals). Kept forever once earned; new ones appear on the result card.
+- **Monthly calendar** heat map in the Journal, with previous/next month.
+- **Share my journal**: a plain-text summary (totals, streak, blends, badges, labels, recent brews) through the system share sheet.
+- **Samovar sound** while brewing (off by default): a soft procedural simmer, own work under CC0 (`scripts/generate-simmer.py`).
+- **Store kit** in `docs/store/`: Play listing EN+TR, privacy policy and terms EN+TR (drafts with placeholders), filled Data safety table, reviewer notes, release checklist, feature graphic and captioned phone screenshots (`scripts/store/make-graphics.py`).
+- Production and preview builds hide developer tools; the microphone permission that expo-audio would add is blocked.
+- 183 unit tests.
+
+### Known issues
+- The samovar sound plays only while the app is open; it stops when the screen locks (background audio would need a foreground service, which Play reviews strictly).
+- Privacy policy and terms are drafts: fill in the developer name, contact e-mail and governing law, and have them reviewed.
+- In-app purchases (RevenueCat) are not included; that needs a pricing decision and a new library.
+
 ## [0.5.0] — Local rhythm and seasons (new M4) — 2026-12-10
 
 ### Changed

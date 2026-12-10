@@ -24,6 +24,9 @@ type SettingsState = {
   onboarded: boolean;
   /** Hour of the gentle daily reminder; null = off. */
   reminderHour: number | null;
+  /** Samovar simmer sound while brewing (off by default). */
+  ambient: boolean;
+  setAmbient: (on: boolean) => void;
   setReminderHour: (hour: number | null) => void;
   /** Back to first-launch defaults (used by "Delete my data"). */
   resetSettings: () => void;
@@ -45,6 +48,8 @@ export const useSettingsStore = create<SettingsState>()(
       consent: { analytics: false, crashReports: false },
       onboarded: false,
       reminderHour: null,
+      ambient: false,
+      setAmbient: (ambient) => set({ ambient }),
       setReminderHour: (reminderHour) => set({ reminderHour }),
       resetSettings: () =>
         set({
@@ -56,6 +61,7 @@ export const useSettingsStore = create<SettingsState>()(
           consent: { analytics: false, crashReports: false },
           onboarded: false,
           reminderHour: null,
+          ambient: false,
         }),
       setOnboarded: () => set({ onboarded: true }),
       setLocale: (locale) => set({ locale }),
@@ -68,7 +74,18 @@ export const useSettingsStore = create<SettingsState>()(
       name: 'settings',
       version: 1,
       storage: createJSONStorage(() => zustandStorage),
-      partialize: ({ locale, theme, sound, music, haptics, consent, onboarded, reminderHour }) => ({
+      partialize: ({
+        locale,
+        theme,
+        sound,
+        music,
+        haptics,
+        consent,
+        onboarded,
+        reminderHour,
+        ambient,
+      }) => ({
+        ambient,
         onboarded,
         reminderHour,
         locale,

@@ -327,13 +327,15 @@ Her aşama sonunda: derleme + testler yeşil, `CHANGELOG.md`, 5 maddelik özet, 
 - [ ] "Verilerimi sil": tüm yerel verileri uygulama içinden sıfırlama (KVKK/GDPR)
 - [ ] Supabase istemcisi, migration'lar ve DB CI işinin kaldırılması
 
-### M5 — Mevsimler, mağaza, yayın hazırlığı
-- [ ] Mevsim içeriğini genişletme (M4'teki `seasons.json` üstüne kozmetik süsler)
-- [ ] RevenueCat: kozmetik paketler (kültür temaları, mevsim süsleri, demlik modelleri) + destekçi paketi; geri yükleme
-- [ ] Simge, açılış ekranı, telefon/tablet ekran görüntüsü şablonları
-- [ ] Gizlilik politikası, kullanım koşulları, Google Play mağaza metni (EN+TR), **Data safety** tablosu, Play inceleme notu (bildirim izni neden, test hesabı), kapalı test kanalı (yeni kişisel geliştirici hesaplarında Play'in üretim öncesi kapalı test şartı varsa takvime eklenir)
+### M5 — Gelişmiş özellikler ve yayın hazırlığı (Rev. 4)
+- [x] Niyet etiketleri (Ders, İş, Okuma, Üretim, Dinlenme) ve 30 günlük odak dağılımı
+- [x] 19 rozet (kalıcı), aylık takvim ısı haritası, defteri metin olarak paylaşma
+- [x] Demlerken isteğe bağlı semaver sesi (kendi üretimimiz, CC0)
+- [x] Üretim profili: geliştirici araçları kapalı, mikrofon izni engelli
+- [x] `docs/store/`: mağaza metni EN+TR, gizlilik politikası ve koşullar EN+TR (taslak), Data safety tablosu, inceleme notu, yayın listesi, tanıtım görseli ve telefon ekran görüntüleri
+- [ ] RevenueCat kozmetik paketler: **ertelendi** (yeni kütüphane ve ücretlendirme kararı kullanıcıda)
 - [ ] (Faz 2) App Store Privacy Nutrition Label, App Store inceleme notu
-- [ ] Kabul kriterlerinin gerçek cihaz test raporu
+- [ ] Gerçek cihaz test raporu (kullanıcıda)
 
 ---
 

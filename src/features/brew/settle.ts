@@ -19,11 +19,14 @@ import type { PlacedBuilding } from '@/features/town/placement';
 import { goalMaterial, starterBuildings } from '@/features/town/townOps';
 import { unlockForBrew, type StoryProgress } from '@/features/stories/progress';
 import type { GuestId } from './orders';
+import type { IntentId } from './intents';
+import { awardBadges, type BadgeId, type EarnedBadges } from '@/features/insights/badges';
 import { festivalOn, type FestivalId } from '@/features/seasons/festivals';
 
 export type ActiveBrew = {
   id: string;
   plannedMin: number;
+  intent?: IntentId | null;
   start: ClockReading;
   startedAt: string;
 };
@@ -48,6 +51,9 @@ export type BrewRecord = {
   storyBonus?: boolean;
   /** Festival whose gift (one extra material) this brew received. */
   festival?: FestivalId | null;
+  intent?: IntentId | null;
+  /** Badges this brew unlocked. */
+  badges?: BadgeId[];
   orderFulfilled: boolean;
   away?: AwayOutcome;
 };
@@ -69,6 +75,8 @@ export type BrewState = {
   storyRead: StoryProgress;
   /** Guest the player picked to follow (null = automatic). */
   chosenGuest: GuestId | null;
+  /** Badges earned, with the game day they were earned. */
+  badges: EarnedBadges;
 };
 
 export const INITIAL_BREW_STATE: BrewState = {
@@ -83,6 +91,7 @@ export const INITIAL_BREW_STATE: BrewState = {
   storyProgress: {},
   storyRead: {},
   chosenGuest: null,
+  badges: {},
 };
 
 export const HISTORY_LIMIT = 500;
@@ -175,6 +184,7 @@ export function settleBrew(
     page: unlock.kind === 'page' ? { guest: unlock.guest, index: unlock.index } : null,
     storyBonus,
     festival,
+    intent: active.intent ?? null,
     orderFulfilled,
     away: args.away,
   };
@@ -185,20 +195,20 @@ export function settleBrew(
     journal[blend] = prev ? { ...prev, count: prev.count + 1 } : { count: 1, firstDay: day };
   }
 
-  return {
-    record,
-    state: {
-      ...state,
-      active: null,
-      history: [record, ...state.history].slice(0, HISTORY_LIMIT),
-      resources: addResources(state.resources, reward.leaves, drawn),
-      bag,
-      journal,
-      ordersDone: orderFulfilled ? { ...state.ordersDone, [day]: true } : state.ordersDone,
-      storyProgress:
-        unlock.kind === 'page'
-          ? { ...state.storyProgress, [unlock.guest]: unlock.index + 1 }
-          : state.storyProgress,
-    },
+  const next: BrewState = {
+    ...state,
+    active: null,
+    history: [record, ...state.history].slice(0, HISTORY_LIMIT),
+    resources: addResources(state.resources, reward.leaves, drawn),
+    bag,
+    journal,
+    ordersDone: orderFulfilled ? { ...state.ordersDone, [day]: true } : state.ordersDone,
+    storyProgress:
+      unlock.kind === 'page'
+        ? { ...state.storyProgress, [unlock.guest]: unlock.index + 1 }
+        : state.storyProgress,
   };
+  const award = awardBadges(next, args.now, day);
+  record.badges = award.newly;
+  return { record, state: { ...next, badges: award.badges } };
 }

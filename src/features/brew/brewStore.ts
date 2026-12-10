@@ -16,8 +16,10 @@ import {
 } from '@/features/town/townOps';
 import type { Placement, Rotation } from '@/features/town/placement';
 import type { GuestId } from './orders';
+import type { IntentId } from './intents';
 import { gameDayKey } from './calendar';
 import { canRescue } from './rescue';
+import { awardBadges } from '@/features/insights/badges';
 import { INITIAL_BREW_STATE, settleBrew, type BrewRecord, type BrewState } from './settle';
 
 export const MIN_BREW_MINUTES = 10;
@@ -42,7 +44,7 @@ type BrewStore = BrewState & {
   rescueCall: () => boolean;
   /** Erase every saved brew, building and story (Settings > Delete my data). */
   resetAll: () => void;
-  start: (plannedMin: number) => void;
+  start: (plannedMin: number, intent?: IntentId | null) => void;
   /** Call on every tick and when the app returns to the foreground. */
   evaluate: () => BrewRecord | null;
   cancel: () => BrewRecord | null;
@@ -99,7 +101,11 @@ export const useBrewStore = create<BrewStore>()(
       };
 
       const applyTown = (r: OpResult): OpResult => {
-        if (r.ok) set({ resources: r.town.resources, buildings: r.town.buildings });
+        if (!r.ok) return r;
+        set({ resources: r.town.resources, buildings: r.town.buildings });
+        const now = new Date();
+        const award = awardBadges(pickState(get()), now, gameDayKey(now));
+        if (award.newly.length > 0) set({ badges: award.badges });
         return r;
       };
       const town = (): Town => ({ resources: get().resources, buildings: get().buildings });
@@ -137,7 +143,7 @@ export const useBrewStore = create<BrewStore>()(
             lastRescueDay: null,
           }),
 
-        start: (plannedMin) => {
+        start: (plannedMin, intent = null) => {
           const minutes = Math.min(
             MAX_BREW_MINUTES,
             Math.max(MIN_BREW_MINUTES, Math.round(plannedMin)),
@@ -147,6 +153,7 @@ export const useBrewStore = create<BrewStore>()(
             active: {
               id: newId(),
               plannedMin: minutes,
+              intent,
               start,
               startedAt: new Date().toISOString(),
             },
@@ -221,12 +228,13 @@ export const useBrewStore = create<BrewStore>()(
     },
     {
       name: 'brew',
-      version: 3,
+      version: 4,
       // v1 (0.2.x) had no village; v2 (0.3.x) had no stories.
       migrate: (persisted, version) => {
         let p = (persisted ?? {}) as Partial<BrewState>;
         if (version < 2 && !p.buildings) p = { ...p, buildings: starterBuildings() };
         if (version < 3) p = { storyProgress: {}, storyRead: {}, chosenGuest: null, ...p };
+        if (version < 4) p = { badges: {}, ...p };
         return p;
       },
       storage: createJSONStorage(() => zustandStorage),
@@ -242,6 +250,7 @@ export const useBrewStore = create<BrewStore>()(
         storyProgress: s.storyProgress,
         storyRead: s.storyRead,
         chosenGuest: s.chosenGuest,
+        badges: s.badges,
         checks: s.checks,
         lastResult: s.lastResult,
         beforeBitter: s.beforeBitter,

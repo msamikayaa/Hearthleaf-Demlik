@@ -11,6 +11,9 @@ import {
   type BlendId,
 } from '@/features/brew/blends';
 import { useBrewStore } from '@/features/brew/brewStore';
+import { BadgeGrid } from '@/features/insights/BadgeGrid';
+import { FocusBreakdown } from '@/features/insights/FocusBreakdown';
+import { MonthCalendar } from '@/features/insights/MonthCalendar';
 import { GUESTS } from '@/features/brew/orders';
 import { useArrivedGuests } from '@/features/brew/useArrivedGuests';
 import { CATALOG } from '@/features/town/catalog';
@@ -91,6 +94,15 @@ export default function Journal() {
           );
         })}
       </View>
+      <AppText variant="headline" accessibilityRole="header">
+        {t('journal.calendar')}
+      </AppText>
+      <MonthCalendar />
+      <FocusBreakdown />
+      <AppText variant="headline" accessibilityRole="header">
+        {t('journal.badges')}
+      </AppText>
+      <BadgeGrid />
       <AppText variant="headline" accessibilityRole="header">
         {t('journal.title')}
       </AppText>

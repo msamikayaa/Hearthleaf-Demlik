@@ -18,3 +18,9 @@ jest.mock('react-native-mmkv', () => {
   };
   return { createMMKV };
 });
+
+// expo-audio is native; a silent player is enough for unit tests.
+jest.mock('expo-audio', () => ({
+  createAudioPlayer: () => ({ play: jest.fn(), pause: jest.fn(), loop: false, volume: 1 }),
+  setAudioModeAsync: jest.fn(() => Promise.resolve()),
+}));

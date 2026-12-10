@@ -136,6 +136,11 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
             </AppText>
           )}
           {record.storyBonus && <AppText muted>{t('result.storyBonus')}</AppText>}
+          {(record.badges ?? []).map((b) => (
+            <AppText key={b} style={{ color: colors.accent, fontWeight: '600' }}>
+              {`★ ${t('result.badge', { name: t(`badges.${b}.name`) })}`}
+            </AppText>
+          ))}
           {record.festival && (
             <AppText muted>
               {t('result.festival', { name: t(`festivals.${record.festival}.name`) })}

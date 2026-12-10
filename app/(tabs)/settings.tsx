@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Share, View } from 'react-native';
 
 import { AppText, Button, Screen, SwitchRow } from '@/components/ui';
 import { useBrewStore } from '@/features/brew/brewStore';
@@ -19,13 +19,16 @@ import {
 import { resyncReminder } from '@/features/brew/useBrewLifecycle';
 import { REMINDER_HOURS } from '@/features/reminder/reminder';
 import { resetAnalytics } from '@/lib/analytics';
+import { exportText } from '@/features/insights/exportText';
 import { useTheme } from '@/theme';
 
 const LANGUAGE_LABELS: Record<SupportedLocale, string> = { en: 'English', tr: 'Türkçe' };
 const SHOW_DEV_TOOLS = process.env.EXPO_PUBLIC_SHOW_DEV_TOOLS !== 'false';
 
 export default function Settings() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const ambient = useSettingsStore((s) => s.ambient);
+  const setAmbient = useSettingsStore((s) => s.setAmbient);
   const { spacing } = useTheme();
   const { locale, theme, haptics, setLocale, setTheme, toggle } = useSettingsStore();
   const reminderHour = useSettingsStore((s) => s.reminderHour);
@@ -122,6 +125,26 @@ export default function Settings() {
       <AppText variant="caption" muted>
         {reminderDenied ? t('settings.reminderDenied') : t('settings.reminderHint')}
       </AppText>
+      <SwitchRow
+        testID="ambient-toggle"
+        label={t('settings.ambient')}
+        value={ambient}
+        onValueChange={setAmbient}
+      />
+      <AppText variant="caption" muted>
+        {t('settings.ambientHint')}
+      </AppText>
+      <Button
+        testID="export-journal"
+        variant="secondary"
+        label={t('settings.export')}
+        onPress={() =>
+          void Share.share({
+            title: t('settings.exportTitle'),
+            message: exportText(useBrewStore.getState(), t, i18n.language),
+          }).catch(() => {})
+        }
+      />
       <Button
         variant="secondary"
         label={t('settings.privacy')}

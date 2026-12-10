@@ -38,7 +38,11 @@
     "deleteData": "Verilerimi sil",
     "deleteConfirm": "Bu işlem bu telefondaki köyünü, defterini, hikâyelerini ve ayarlarını siler. Geri alınamaz.",
     "deleteYes": "Hepsini sil",
-    "deleteNo": "Vazgeç"
+    "deleteNo": "Vazgeç",
+    "ambient": "Demlerken semaver sesi",
+    "ambientHint": "Dem sırasında uygulama açıkken hafif bir kaynama sesi çalar.",
+    "export": "Defterimi paylaş",
+    "exportTitle": "Semaver defterim"
   },
   "dev": {
     "townStress": {
@@ -128,7 +132,8 @@
     "rescueHint": "Bir aramanın acılaştırdığı demi günde bir kez geri alabilirsin.",
     "festival": "{{name}} hediyesi: +1 malzeme",
     "minutes_other": "{{count}} dakika telefonsuz",
-    "minutes_one": "{{count}} dakika telefonsuz"
+    "minutes_one": "{{count}} dakika telefonsuz",
+    "badge": "Yeni rozet: {{name}}"
   },
   "materials": {
     "brick": "Tuğla",
@@ -190,7 +195,16 @@
     },
     "brewedTimes": "{{count}} kez demlendi",
     "history": "Son demler",
-    "empty": "Defterin boş. Başlamak için ilk demini demle."
+    "empty": "Defterin boş. Başlamak için ilk demini demle.",
+    "badges": "Rozetler",
+    "badgesProgress": "{{count}} / {{total}} kazanıldı",
+    "badgeLocked": "Henüz kazanılmadı",
+    "calendar": "Takvim",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "dayCell": "{{date}}: {{minutes}} dk",
+    "focusTitle": "Odağın nereye gitti (30 gün)",
+    "focusEmpty": "Bunu görmek için Demle ekranında demlerine etiket ver."
   },
   "village": {
     "title": "Köyün",
@@ -405,5 +419,103 @@
   "reminder": {
     "title": "Semaver sıcak",
     "body": "Hazır olduğunda seni sakin bir dem bekliyor."
+  },
+  "badges": {
+    "first_brew": {
+      "name": "İlk bardak",
+      "how": "İlk demini tamamla."
+    },
+    "ten_brews": {
+      "name": "Müdavim",
+      "how": "10 dem tamamla."
+    },
+    "fifty_brews": {
+      "name": "Çay ocağının demirbaşı",
+      "how": "50 dem tamamla."
+    },
+    "one_hour": {
+      "name": "Sakin bir saat",
+      "how": "Telefonsuz 60 dakika geçir."
+    },
+    "ten_hours": {
+      "name": "On sakin saat",
+      "how": "Telefonsuz 10 saat geçir."
+    },
+    "fifty_hours": {
+      "name": "Elli sakin saat",
+      "how": "Telefonsuz 50 saat geçir."
+    },
+    "streak_3": {
+      "name": "Üç gün üst üste",
+      "how": "Arka arkaya 3 gün demle."
+    },
+    "streak_7": {
+      "name": "Koca bir hafta",
+      "how": "Arka arkaya 7 gün demle."
+    },
+    "streak_30": {
+      "name": "Koca bir ay",
+      "how": "Arka arkaya 30 gün demle."
+    },
+    "long_brew": {
+      "name": "Sabır",
+      "how": "90 dakika ya da daha uzun bir demi tamamla."
+    },
+    "early_bird": {
+      "name": "Erkenci",
+      "how": "04:00 ile 07:00 arasında başlayan bir demi tamamla."
+    },
+    "night_owl": {
+      "name": "Gece kuşu",
+      "how": "22:00'den sonra başlayan bir demi tamamla."
+    },
+    "village_4": {
+      "name": "Mezra",
+      "how": "Köyünde 4 yapı olsun."
+    },
+    "village_all": {
+      "name": "Köy",
+      "how": "Bütün yapıları kur."
+    },
+    "full_grown": {
+      "name": "Tam gelişti",
+      "how": "Bir yapıyı 3. seviyeye çıkar."
+    },
+    "story_done": {
+      "name": "Bütün hikâye",
+      "how": "Bir misafirin hikâyesinin bütün sayfalarını oku."
+    },
+    "blends_12": {
+      "name": "Harman ustası",
+      "how": "12 harman keşfet."
+    },
+    "orders_10": {
+      "name": "İyi ev sahibi",
+      "how": "10 misafir siparişi ikram et."
+    },
+    "festival": {
+      "name": "Bayram bardağı",
+      "how": "Bir bayram gününde demle."
+    }
+  },
+  "intents": {
+    "title": "Bu dem ne için?",
+    "none": "Etiketsiz",
+    "study": "Ders",
+    "work": "İş",
+    "read": "Okuma",
+    "create": "Üretim",
+    "rest": "Dinlenme"
+  },
+  "export": {
+    "header": "Semaver defterim ({{date}})",
+    "totals": "Tamamlanan dem: {{brews}} · telefonsuz dakika: {{minutes}}",
+    "streak": "En uzun seri: {{days}} gün",
+    "blends": "Keşfedilen harmanlar: {{found}} / {{total}}",
+    "village": "Yapılar: {{count}}",
+    "badges": "Rozetler: {{count}} / {{total}}",
+    "focus": "Son 30 gün, etikete göre:",
+    "recent": "Son demler:",
+    "line": "{{date}} · {{minutes}} dk · {{result}}"
   }
 }

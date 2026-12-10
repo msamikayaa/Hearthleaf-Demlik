@@ -38,7 +38,11 @@
     "deleteData": "Delete my data",
     "deleteConfirm": "This erases your village, journal, stories and settings on this phone. It cannot be undone.",
     "deleteYes": "Erase everything",
-    "deleteNo": "Keep my data"
+    "deleteNo": "Keep my data",
+    "ambient": "Samovar sound while brewing",
+    "ambientHint": "A soft simmer plays while the app is open during a brew.",
+    "export": "Share my journal",
+    "exportTitle": "My Semaver journal"
   },
   "dev": {
     "townStress": {
@@ -128,7 +132,8 @@
     "rescueHint": "You can undo a bitter brew caused by a call once a day.",
     "festival": "{{name}} gift: +1 material",
     "minutes_one": "{{count}} phone-free minute",
-    "minutes_other": "{{count}} phone-free minutes"
+    "minutes_other": "{{count}} phone-free minutes",
+    "badge": "New badge: {{name}}"
   },
   "materials": {
     "brick": "Brick",
@@ -190,7 +195,16 @@
     },
     "brewedTimes": "Brewed {{count}}×",
     "history": "Recent brews",
-    "empty": "Your journal is empty. Brew your first cup to start it."
+    "empty": "Your journal is empty. Brew your first cup to start it.",
+    "badges": "Badges",
+    "badgesProgress": "{{count}} of {{total}} earned",
+    "badgeLocked": "Not earned yet",
+    "calendar": "Calendar",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dayCell": "{{date}}: {{minutes}} min",
+    "focusTitle": "Where your focus went (30 days)",
+    "focusEmpty": "Label your brews on the Brew screen to see this."
   },
   "village": {
     "title": "Your village",
@@ -405,5 +419,103 @@
   "reminder": {
     "title": "The samovar is warm",
     "body": "A quiet brew is waiting whenever you are ready."
+  },
+  "badges": {
+    "first_brew": {
+      "name": "First glass",
+      "how": "Finish your first brew."
+    },
+    "ten_brews": {
+      "name": "Regular",
+      "how": "Finish 10 brews."
+    },
+    "fifty_brews": {
+      "name": "Tea house regular",
+      "how": "Finish 50 brews."
+    },
+    "one_hour": {
+      "name": "One quiet hour",
+      "how": "Spend 60 phone-free minutes."
+    },
+    "ten_hours": {
+      "name": "Ten quiet hours",
+      "how": "Spend 10 phone-free hours."
+    },
+    "fifty_hours": {
+      "name": "Fifty quiet hours",
+      "how": "Spend 50 phone-free hours."
+    },
+    "streak_3": {
+      "name": "Three days running",
+      "how": "Brew on 3 days in a row."
+    },
+    "streak_7": {
+      "name": "A full week",
+      "how": "Brew on 7 days in a row."
+    },
+    "streak_30": {
+      "name": "A whole month",
+      "how": "Brew on 30 days in a row."
+    },
+    "long_brew": {
+      "name": "Patience",
+      "how": "Finish a brew of 90 minutes or more."
+    },
+    "early_bird": {
+      "name": "Early bird",
+      "how": "Finish a brew started between 04:00 and 07:00."
+    },
+    "night_owl": {
+      "name": "Night owl",
+      "how": "Finish a brew started after 22:00."
+    },
+    "village_4": {
+      "name": "Hamlet",
+      "how": "Have 4 buildings in your village."
+    },
+    "village_all": {
+      "name": "Village",
+      "how": "Build every building."
+    },
+    "full_grown": {
+      "name": "Fully grown",
+      "how": "Raise a building to level 3."
+    },
+    "story_done": {
+      "name": "Whole story",
+      "how": "Read every page of one guest's story."
+    },
+    "blends_12": {
+      "name": "Blend keeper",
+      "how": "Discover 12 blends."
+    },
+    "orders_10": {
+      "name": "Good host",
+      "how": "Serve 10 guest orders."
+    },
+    "festival": {
+      "name": "Festive cup",
+      "how": "Brew on a festival day."
+    }
+  },
+  "intents": {
+    "title": "What is this brew for?",
+    "none": "No label",
+    "study": "Study",
+    "work": "Work",
+    "read": "Reading",
+    "create": "Creating",
+    "rest": "Rest"
+  },
+  "export": {
+    "header": "My Semaver journal ({{date}})",
+    "totals": "Finished brews: {{brews}} · phone-free minutes: {{minutes}}",
+    "streak": "Best streak: {{days}} days",
+    "blends": "Blends discovered: {{found}} of {{total}}",
+    "village": "Buildings: {{count}}",
+    "badges": "Badges: {{count}} of {{total}}",
+    "focus": "Last 30 days by label:",
+    "recent": "Recent brews:",
+    "line": "{{date}} · {{minutes}} min · {{result}}"
   }
 }

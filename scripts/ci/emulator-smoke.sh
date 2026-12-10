@@ -68,6 +68,7 @@ tap_text "Start brewing"; shot 04-consent 3
 tap_text "Save my choice"; shot 05-brew-home 4
 tap_text "Custom"; shot 06-brew-custom 2
 tap_text "25 min"
+tap_text "intent-study"; shot 06b-intent 1
 tap_text "brew-start"; shot 07-notification-ask 3
 tap_text "notif-allow"; sleep 2
 tap_text "Allow"; shot 08-brewing 5
@@ -123,6 +124,9 @@ tap_text "Journal"; shot 27-journal-guests 3
 tap_text "guest-mira"; shot 28-story-page 3
 tap_text "story-prev"; shot 29-story-page-1 2
 adb shell input keyevent KEYCODE_BACK; sleep 2
+# v1.0: calendar, focus breakdown and badges further down the journal.
+adb shell input swipe 540 1900 540 900 400; sleep 3; shot 34-journal-calendar 1
+adb shell input swipe 540 1900 540 700 400; sleep 3; shot 35-journal-badges 1
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 700 540 1900 400; sleep 1
 shot 18-settings 2

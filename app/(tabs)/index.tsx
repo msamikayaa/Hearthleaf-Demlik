@@ -18,6 +18,8 @@ import {
 } from '@/features/brew/notifications';
 import { useSettingsStore } from '@/features/settings/settingsStore';
 import { FestivalCard } from '@/features/seasons/FestivalCard';
+import { IntentPicker } from '@/features/brew/components/IntentPicker';
+import type { IntentId } from '@/features/brew/intents';
 import { WeekChart } from '@/features/brew/components/WeekChart';
 import { useTheme } from '@/theme';
 
@@ -32,12 +34,13 @@ export default function BrewScreen() {
   const dismissResult = useBrewStore((s) => s.dismissResult);
   const [minutes, setMinutes] = useState(25);
   const [askNotif, setAskNotif] = useState(false);
+  const [intent, setIntent] = useState<IntentId | null>(null);
 
   if (!onboarded) return <Redirect href="/onboarding" />;
   if (!consentDecided) return <Redirect href="/consent" />;
 
   const begin = async () => {
-    start(minutes);
+    start(minutes, intent);
     await scheduleReady(minutes * 60, minutes);
   };
 
@@ -99,6 +102,7 @@ export default function BrewScreen() {
             </AppText>
           </View>
           <DurationPicker value={minutes} onChange={setMinutes} />
+          <IntentPicker value={intent} onChange={setIntent} />
           <Button testID="brew-start" label={t('brew.start')} onPress={onBrew} />
           <FestivalCard />
           <OrderCard />
