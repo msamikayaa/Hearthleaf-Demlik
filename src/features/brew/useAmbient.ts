@@ -16,8 +16,13 @@ function simmer(): AudioPlayer {
   return player;
 }
 
-/** Soft samovar simmer while brewing, if the player turned it on. */
-export function useAmbient(active: boolean) {
+export const AMBIENT_VOLUME = 0.6;
+
+/**
+ * Soft samovar simmer while brewing, if the player turned it on. `volume`
+ * can change while playing (the night brew fades it out).
+ */
+export function useAmbient(active: boolean, volume = AMBIENT_VOLUME) {
   const enabled = useSettingsStore((s) => s.ambient);
   useEffect(() => {
     if (!active || !enabled) {
@@ -31,4 +36,13 @@ export function useAmbient(active: boolean) {
     p.play();
     return () => p.pause();
   }, [active, enabled]);
+  useEffect(() => {
+    if (player) player.volume = Math.max(0, Math.min(1, volume));
+  }, [volume]);
+}
+
+/** Night brew: the simmer fades to silence over the first ten minutes. */
+export function nightVolume(elapsedMs: number, fadeMs = 10 * 60_000): number {
+  const left = 1 - Math.max(0, elapsedMs) / fadeMs;
+  return Math.round(AMBIENT_VOLUME * Math.max(0, left) * 100) / 100;
 }

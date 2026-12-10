@@ -42,7 +42,10 @@
     "ambient": "Demlerken semaver sesi",
     "ambientHint": "Dem sırasında uygulama açıkken hafif bir kaynama sesi çalar.",
     "export": "Defterimi paylaş",
-    "exportTitle": "Semaver defterim"
+    "exportTitle": "Semaver defterim",
+    "widgetAdd": "Ana ekrana widget ekle",
+    "widgetHint": "Bugünkü bardakları ve serini gör, tek dokunuşla 25 dakikalık demleme başlat.",
+    "widgetManual": "Başlatıcın buradan ekleyemedi. Ana ekrana uzun bas, Widget'lar'ı seç ve Semaver'i bul."
   },
   "dev": {
     "townStress": {
@@ -110,7 +113,31 @@
       "readyBody": "{{minutes}} dakika telefonsuz. Ne demlediğine gel bak."
     },
     "festivalToday": "Bugün köyde: {{name}}",
-    "festivalGift": "Bayram hediyesi: bugünkü ilk tam demin bir malzeme fazla getirir."
+    "festivalGift": "Bayram hediyesi: bugünkü ilk tam demin bir malzeme fazla getirir.",
+    "modeLabel": "Demleme türü",
+    "mode": {
+      "focus": "Tek",
+      "chain": "Zincir",
+      "night": "Gece"
+    },
+    "modeHint": {
+      "focus": "İstediğin uzunlukta tek bir demleme.",
+      "chain": "25 dakikalık turlar, aralarda 5 dakika mola. Bütün turları bitirirsen bonus var.",
+      "night": "Uykudan önce sessiz bir demleme. Ekran kararır, semaver sesi yavaşça kısılır."
+    },
+    "chainRounds_one": "{{count}} tur",
+    "chainRounds_other": "{{count}} tur",
+    "chainStart": "Zinciri başlat",
+    "nightStart": "Gece demini başlat",
+    "nightPutDown": "Uzan ve dinlen. Çay sabahı bekler.",
+    "chainRound": "Tur {{round}} / {{rounds}}",
+    "break": {
+      "title": "Mola",
+      "body": "Gerin, biraz su iç, pencereden dışarı bak.",
+      "next": "Tur {{round}} / {{rounds}}, {{time}} sonra kendiliğinden başlar.",
+      "skip": "Sonraki turu şimdi başlat",
+      "end": "Zinciri bitir"
+    }
   },
   "result": {
     "completed": "Tam kıvamında",
@@ -133,7 +160,12 @@
     "festival": "{{name}} hediyesi: +1 malzeme",
     "minutes_other": "{{count}} dakika telefonsuz",
     "minutes_one": "{{count}} dakika telefonsuz",
-    "badge": "Yeni rozet: {{name}}"
+    "badge": "Yeni rozet: {{name}}",
+    "goodMorning": "Günaydın",
+    "nightBody": "Sen dinlenirken gece demin tamamlandı.",
+    "nightGift": "Sabah hediyesi: bir malzeme fazladan.",
+    "chainRound": "Tur {{round}} / {{rounds}} tamam. 5 dakikalık mola başlıyor.",
+    "chainDone": "Zincir tamamlandı: +{{count}} yaprak"
   },
   "materials": {
     "brick": "Tuğla",
@@ -496,6 +528,14 @@
     "festival": {
       "name": "Bayram bardağı",
       "how": "Bir bayram gününde demle."
+    },
+    "moonlit": {
+      "name": "Mehtap",
+      "how": "5 gece demi tamamla."
+    },
+    "chain_4": {
+      "name": "Uzun zincir",
+      "how": "Bir zincirin 4 turunu da bitir."
     }
   },
   "intents": {
@@ -517,5 +557,10 @@
     "focus": "Son 30 gün, etikete göre:",
     "recent": "Son demler:",
     "line": "{{date}} · {{minutes}} dk · {{result}}"
+  },
+  "notifExtra": {
+    "breakOverTitle": "Mola bitti",
+    "breakOverBody": "Sonraki tur demleniyor. Telefonu yine bırak.",
+    "nightNote": "Gece demi bittiğinde bildirim çalmaz."
   }
 }

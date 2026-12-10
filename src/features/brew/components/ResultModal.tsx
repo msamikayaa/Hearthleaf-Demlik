@@ -7,7 +7,7 @@ import { storyPages } from '@/features/stories/content';
 import { useTheme } from '@/theme';
 import { blendColor } from '../blends';
 import { gameDayKey } from '../calendar';
-import { scheduleReady } from '../notifications';
+import { replanReadyNotifications } from '../replan';
 import { canRescue } from '../rescue';
 import type { BrewRecord } from '../settle';
 import { orderForDay } from '../orders';
@@ -52,9 +52,27 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
           }}
         >
           <AppText variant="headline" accessibilityRole="header">
-            {t(`result.${record.result}`)}
+            {record.night && record.result === 'completed'
+              ? t('result.goodMorning')
+              : t(`result.${record.result}`)}
           </AppText>
+          {record.night && record.result === 'completed' && (
+            <AppText>{t('result.nightBody')}</AppText>
+          )}
           <AppText muted>{t('result.minutes', { count: record.minutes })}</AppText>
+          {record.chain && record.result === 'completed' && !record.chainBonus && (
+            <AppText testID="result-chain">
+              {t('result.chainRound', {
+                round: record.chain.round,
+                rounds: record.chain.rounds,
+              })}
+            </AppText>
+          )}
+          {!!record.chainBonus && (
+            <AppText style={{ color: colors.accent, fontWeight: '600' }} testID="result-chain">
+              {t('result.chainDone', { count: record.chainBonus })}
+            </AppText>
+          )}
           {record.result === 'bitter' && record.away && (
             <AppText>
               {t('result.bitterBody', { seconds: Math.round(record.away.awayMs / 1000) })}
@@ -67,11 +85,7 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
                 variant="secondary"
                 label={t('result.rescue')}
                 onPress={() => {
-                  if (rescueCall()) {
-                    const left = Math.ceil(useBrewStore.getState().remainingMs() / 1000);
-                    const planned = useBrewStore.getState().active?.plannedMin ?? 0;
-                    if (left > 0) void scheduleReady(left, planned);
-                  }
+                  if (rescueCall()) void replanReadyNotifications();
                 }}
               />
               <AppText variant="caption" muted>
@@ -136,6 +150,9 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
             </AppText>
           )}
           {record.storyBonus && <AppText muted>{t('result.storyBonus')}</AppText>}
+          {record.night && record.result === 'completed' && (
+            <AppText muted>{t('result.nightGift')}</AppText>
+          )}
           {(record.badges ?? []).map((b) => (
             <AppText key={b} style={{ color: colors.accent, fontWeight: '600' }}>
               {`★ ${t('result.badge', { name: t(`badges.${b}.name`) })}`}

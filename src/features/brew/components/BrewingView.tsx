@@ -8,7 +8,7 @@ import { blendColor, resolveBlend } from '../blends';
 import { useBrewStore } from '../brewStore';
 import { dayPartOf, seasonOf } from '../calendar';
 import { cancelReady } from '../notifications';
-import { useAmbient } from '../useAmbient';
+import { AMBIENT_VOLUME, nightVolume, useAmbient } from '../useAmbient';
 import { formatClock } from '../useBrewLifecycle';
 import { SamovarArt } from './SamovarArt';
 
@@ -21,8 +21,11 @@ export function BrewingView() {
   const remainingMs = useBrewStore((s) => s.remainingMs);
   const cancel = useBrewStore((s) => s.cancel);
   const [remaining, setRemaining] = useState(remainingMs());
+  const chain = useBrewStore((s) => s.chain);
   const [confirming, setConfirming] = useState(false);
-  useAmbient(active !== null);
+  const night = active?.mode === 'night';
+  const elapsed = active ? active.plannedMin * 60_000 - remaining : 0;
+  useAmbient(active !== null, night ? nightVolume(elapsed) : AMBIENT_VOLUME);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -49,7 +52,7 @@ export function BrewingView() {
       <SamovarArt
         progress={progress}
         teaColor={blendColor(predicted ?? 'afternoon_rize')}
-        steaming
+        steaming={!night}
       />
       <AppText
         variant="display"
@@ -60,7 +63,7 @@ export function BrewingView() {
         {formatClock(remaining)}
       </AppText>
       <AppText muted style={{ textAlign: 'center' }}>
-        {t('brew.putDown')}
+        {t(night ? 'brew.nightPutDown' : 'brew.putDown')}
       </AppText>
       {predicted && (
         <AppText variant="caption" muted>
@@ -89,6 +92,11 @@ export function BrewingView() {
           variant="secondary"
           onPress={() => setConfirming(true)}
         />
+      )}
+      {active.chainRound && chain && (
+        <AppText variant="caption" muted testID="chain-round">
+          {t('brew.chainRound', { round: active.chainRound, rounds: chain.rounds })}
+        </AppText>
       )}
     </View>
   );

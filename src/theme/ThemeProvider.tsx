@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, type PropsWithChildren } from 'reac
 import { useColorScheme } from 'react-native';
 
 import { useSettingsStore } from '@/features/settings/settingsStore';
-import { buildTheme, type ColorScheme, type Theme } from './tokens';
+import { buildTheme, nightPalette, type ColorScheme, type Theme } from './tokens';
 
 const ThemeContext = createContext<Theme>(buildTheme('light'));
 
@@ -17,4 +17,11 @@ export function ThemeProvider({ children }: PropsWithChildren) {
 
 export function useTheme(): Theme {
   return useContext(ThemeContext);
+}
+
+const NIGHT_THEME: Theme = { ...buildTheme('dark'), colors: nightPalette };
+
+/** Forces the dim night palette for its children (gece demi). */
+export function NightThemeProvider({ children }: PropsWithChildren) {
+  return <ThemeContext.Provider value={NIGHT_THEME}>{children}</ThemeContext.Provider>;
 }

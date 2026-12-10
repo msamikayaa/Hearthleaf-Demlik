@@ -55,6 +55,26 @@ export const palettes: Record<ColorScheme, Palette> = {
   },
 };
 
+/**
+ * Gece demi (night brew) palette: very dark and low-glare, still WCAG AA.
+ * Used only while a night brew runs; not a user-selectable theme.
+ */
+export const nightPalette: Palette = {
+  background: '#0A0807',
+  surface: '#14100D',
+  surfaceRaised: '#1B1612',
+  text: '#B9A895',
+  textMuted: '#8F8070',
+  primary: '#5E4430',
+  onPrimary: '#E6D6C3',
+  accent: '#B08A5A',
+  leaf: '#6E8560',
+  border: '#2A221C',
+  danger: '#C0705A',
+  tea: '#7A4A26',
+  steam: '#8F8070',
+};
+
 export const spacing = {
   xxs: 2,
   xs: 4,

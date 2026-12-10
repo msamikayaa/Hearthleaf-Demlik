@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share, View } from 'react-native';
+import { SteepFocus } from 'steep-focus';
 
 import { AppText, Button, Screen, SwitchRow } from '@/components/ui';
 import { useBrewStore } from '@/features/brew/brewStore';
@@ -46,6 +47,15 @@ export default function Settings() {
     setReminderHour(hour);
     resyncReminder();
   };
+
+  const [widgetHint, setWidgetHint] = useState(false);
+  const [canPinWidget] = useState(() => {
+    try {
+      return SteepFocus?.canPinWidget() ?? false;
+    } catch {
+      return false;
+    }
+  });
 
   const deleteEverything = async () => {
     await cancelAllNotifications();
@@ -134,6 +144,27 @@ export default function Settings() {
       <AppText variant="caption" muted>
         {t('settings.ambientHint')}
       </AppText>
+      {canPinWidget && (
+        <>
+          <Button
+            testID="widget-add"
+            variant="secondary"
+            label={t('settings.widgetAdd')}
+            onPress={() => {
+              let ok = false;
+              try {
+                ok = SteepFocus?.requestPinWidget() ?? false;
+              } catch (e) {
+                console.warn('Widget pin request failed', e);
+              }
+              if (!ok) setWidgetHint(true);
+            }}
+          />
+          <AppText variant="caption" muted>
+            {widgetHint ? t('settings.widgetManual') : t('settings.widgetHint')}
+          </AppText>
+        </>
+      )}
       <Button
         testID="export-journal"
         variant="secondary"

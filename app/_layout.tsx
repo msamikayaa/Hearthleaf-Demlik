@@ -31,6 +31,7 @@ function ThemedStack() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="story/[guest]" options={{ title: '' }} />
+        <Stack.Screen name="brew" options={{ headerShown: false, animation: 'none' }} />
         <Stack.Screen name="consent" options={{ title: t('consent.title') }} />
         <Stack.Screen name="dev/town-stress" options={{ title: t('dev.townStress.title') }} />
         <Stack.Screen name="dev/focus-probe" options={{ title: t('dev.focusProbe.title') }} />

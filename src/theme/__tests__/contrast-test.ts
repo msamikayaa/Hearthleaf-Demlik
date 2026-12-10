@@ -1,12 +1,16 @@
 import { contrastRatio } from '../contrast';
-import { palettes, type ColorScheme } from '../tokens';
+import { nightPalette, palettes, type Palette } from '../tokens';
 
 const AA_NORMAL = 4.5;
 const AA_LARGE_OR_UI = 3;
 
-describe.each<ColorScheme>(['light', 'dark'])('%s palette meets WCAG AA', (scheme) => {
-  const c = palettes[scheme];
+const ALL: [string, Palette][] = [
+  ['light', palettes.light],
+  ['dark', palettes.dark],
+  ['night', nightPalette],
+];
 
+describe.each(ALL)('%s palette meets WCAG AA', (_scheme, c) => {
   it.each([
     ['text on background', c.text, c.background],
     ['text on surface', c.text, c.surface],

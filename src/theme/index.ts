@@ -1,2 +1,2 @@
 export * from './tokens';
-export { ThemeProvider, useTheme } from './ThemeProvider';
+export { NightThemeProvider, ThemeProvider, useTheme } from './ThemeProvider';

@@ -23,6 +23,8 @@ export const BADGES = [
   'blends_12',
   'orders_10',
   'festival',
+  'moonlit',
+  'chain_4',
 ] as const;
 export type BadgeId = (typeof BADGES)[number];
 export type EarnedBadges = Partial<Record<BadgeId, string>>;
@@ -71,6 +73,11 @@ export function qualifyingBadges(state: BrewState, now: Date): Set<BadgeId> {
   add(
     'festival',
     state.history.some((h) => !!h.festival),
+  );
+  add('moonlit', done.filter((h) => h.night).length >= 5);
+  add(
+    'chain_4',
+    done.some((h) => h.chain?.rounds === 4 && (h.chainBonus ?? 0) > 0),
   );
   return out;
 }

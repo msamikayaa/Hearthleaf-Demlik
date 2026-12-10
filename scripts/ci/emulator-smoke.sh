@@ -127,6 +127,37 @@ adb shell input keyevent KEYCODE_BACK; sleep 2
 # v1.0: calendar, focus breakdown and badges further down the journal.
 adb shell input swipe 540 1900 540 900 400; sleep 3; shot 34-journal-calendar 1
 adb shell input swipe 540 1900 540 700 400; sleep 3; shot 35-journal-badges 1
+# v1.1: brew types (single / chain / night), deep link and home-screen widget.
+adb shell input tap 135 2273; sleep 3
+tap_text "mode-chain"; shot 36-mode-chain 2
+tap_text "chain-2"; sleep 1
+tap_text "brew-start"; shot 37-chain-brewing 4
+tap_text "brew-cancel" "540 1544"; sleep 2
+tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "mode-night"; shot 38-mode-night 2
+tap_text "night-15"; sleep 1
+tap_text "brew-start"; shot 39-night-brewing 4
+tap_text "brew-cancel" "540 1544"; sleep 2
+tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "mode-focus"; sleep 1
+echo "--- appwidget providers ---"
+adb shell dumpsys appwidget | grep -i "semaver" | head -5
+adb shell am start -a android.intent.action.VIEW -d "semaver://brew?start=25" "$PKG" >/dev/null
+shot 40-deeplink-brewing 6
+tap_text "brew-cancel" "540 1544"; sleep 2
+tap_text "brew-cancel-confirm" "540 1692"; sleep 3
+tap_text "Settings"; sleep 2
+adb shell input swipe 540 1900 540 1000 400; sleep 2
+tap_text "widget-add"; shot 41-widget-pin-dialog 3
+for label in "Add to home screen" "Add automatically" "ADD AUTOMATICALLY" "Add" "ADD"; do
+  if adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && \
+     adb shell cat /sdcard/ui.xml | grep -q "text=\"$label\""; then tap_text "$label"; break; fi
+done
+sleep 2
+adb shell input keyevent KEYCODE_HOME; shot 42-widget-home 4
+tap_text "Brew 25 min"; shot 43-widget-tap-brewing 6
+tap_text "brew-cancel" "540 1544"; sleep 2
+tap_text "brew-cancel-confirm" "540 1692"; sleep 3
 tap_text "Settings"; sleep 2
 adb shell input swipe 540 700 540 1900 400; sleep 1
 shot 18-settings 2

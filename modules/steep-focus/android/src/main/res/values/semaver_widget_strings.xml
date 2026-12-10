@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="semaver_widget_label">Semaver</string>
+  <string name="semaver_widget_description">Today\'s cups, your streak and a one-tap brew.</string>
+  <string name="semaver_widget_brew">Brew 25 min</string>
+  <string name="semaver_widget_no_streak">Start a streak today</string>
+  <plurals name="semaver_widget_streak">
+    <item quantity="one">%d-day streak</item>
+    <item quantity="other">%d-day streak</item>
+  </plurals>
+  <plurals name="semaver_widget_cups">
+    <item quantity="one">%1$d cup today · %2$d min</item>
+    <item quantity="other">%1$d cups today · %2$d min</item>
+  </plurals>
+</resources>

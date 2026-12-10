@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] — Night brew, demlik chain, home-screen widget — 2026-12-10
+
+### Added
+- **Gece demi (night brew)**: a 15, 30 or 45-minute wind-down brew before sleep. The brewing screen switches to a very dark palette (still WCAG AA), the samovar sound fades to silence over ten minutes, and no "ready" notification rings. A finished night brew greets you with "Good morning" and brings one extra material.
+- **Demlik chain**: 2, 3 or 4 rounds of 25 minutes with 5-minute breaks. The break ends by itself and the next round counts from the end of the break even if the app was asleep; every round and break-end notification is planned up front. Skip the break or end the chain from the break screen. Pouring out or a bitter round ends the chain. Finishing every round gives +10 leaves.
+- **Home-screen widget** (own Kotlin code in `modules/steep-focus`, no new library): today's cups and minutes, the current streak, and a "Brew 25 min" button that opens `semaver://brew?start=25` and starts a brew. Follows the app language and light/dark mode; the day rolls over at 04:00 as in the app. Settings has an "Add the home-screen widget" button (launcher pin dialog).
+- Brew screen: brew type chips (Single / Chain / Night).
+- Two new badges: **Moonlit** (5 night brews) and **Long chain** (all 4 rounds); 21 badges in total.
+- "Ready" notifications carry an id prefix, so they are cancelled correctly even after the app process restarts.
+- 213 JS tests and Kotlin unit tests for the widget day/streak logic.
+
+### Known issues
+- The night brew dims the app, not the system brightness (that needs `expo-brightness`, a new library).
+- The widget refreshes when the app changes something and every 30 minutes; right after 04:00 it can show yesterday's cups for up to half an hour.
+- Starting a brew from the widget skips the notification permission question (it uses whatever was granted before).
+
 ## [1.0.0] — Advanced features and store prep (M5) — 2026-12-10
 
 ### Added

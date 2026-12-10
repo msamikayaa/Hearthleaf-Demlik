@@ -203,4 +203,64 @@ describe('settleBrew', () => {
     });
     expect(again.record!.orderFulfilled).toBe(false);
   });
+
+  it('a completed night brew gives one extra material; a poured-out one does not', () => {
+    const night = (st: BrewState): BrewState => ({
+      ...withActive(st, 30),
+      active: { ...withActive(st, 30).active!, mode: 'night' },
+    });
+    const day = settleBrew(withActive(INITIAL_BREW_STATE, 30), {
+      result: 'completed',
+      elapsedMs: min(30),
+      now: START,
+      rand: mulberry32(2),
+    });
+    const done = settleBrew(night(INITIAL_BREW_STATE), {
+      result: 'completed',
+      elapsedMs: min(30),
+      now: START,
+      rand: mulberry32(2),
+    });
+    expect(done.record!.night).toBe(true);
+    expect(done.record!.materials).toHaveLength(day.record!.materials.length + 1);
+    const poured = settleBrew(night(INITIAL_BREW_STATE), {
+      result: 'cancelled',
+      elapsedMs: min(10),
+      now: START,
+    });
+    expect(poured.record!.materials).toHaveLength(0);
+  });
+
+  it('chain rounds: break after a round, bonus after the last, reset on a bitter round', () => {
+    const inChain = (st: BrewState, round: number, rounds: number, done: number): BrewState => ({
+      ...withActive(st, 25),
+      active: { ...withActive(st, 25).active!, chainRound: round },
+      chain: { rounds, done, intent: null, breakStart: null },
+    });
+    const r1 = settleBrew(inChain(INITIAL_BREW_STATE, 1, 2, 0), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    expect(r1.state.chain).toMatchObject({ done: 1, breakStart: { monoMs: min(25) } });
+    expect(r1.record!.chainBonus).toBe(0);
+
+    const r2 = settleBrew(inChain(r1.state, 2, 2, 1), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    expect(r2.state.chain).toBeNull();
+    expect(r2.record!.chainBonus).toBe(10);
+    const b = r2.record!.reward.breakdown;
+    expect(r2.record!.reward.leaves).toBe(b.base + b.daily + b.blend + b.order + 10);
+
+    const bitter = settleBrew(inChain(INITIAL_BREW_STATE, 1, 4, 0), {
+      result: 'bitter',
+      elapsedMs: min(5),
+      now: START,
+    });
+    expect(bitter.state.chain).toBeNull();
+    expect(bitter.record!.chainBonus).toBe(0);
+  });
 });

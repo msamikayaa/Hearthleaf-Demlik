@@ -42,7 +42,10 @@
     "ambient": "Samovar sound while brewing",
     "ambientHint": "A soft simmer plays while the app is open during a brew.",
     "export": "Share my journal",
-    "exportTitle": "My Semaver journal"
+    "exportTitle": "My Semaver journal",
+    "widgetAdd": "Add the home-screen widget",
+    "widgetHint": "See today's cups and your streak, and start a 25-minute brew with one tap.",
+    "widgetManual": "Your launcher could not add it from here. Long-press your home screen, choose Widgets and find Semaver."
   },
   "dev": {
     "townStress": {
@@ -110,7 +113,31 @@
       "readyBody": "{{minutes}} phone-free minutes. Come and see what you brewed."
     },
     "festivalToday": "Today in the village: {{name}}",
-    "festivalGift": "Festival gift: your first full brew today brings one extra material."
+    "festivalGift": "Festival gift: your first full brew today brings one extra material.",
+    "modeLabel": "Brew type",
+    "mode": {
+      "focus": "Single",
+      "chain": "Chain",
+      "night": "Night"
+    },
+    "modeHint": {
+      "focus": "One brew, as long as you like.",
+      "chain": "25-minute rounds with 5-minute breaks. Finish every round for a bonus.",
+      "night": "A quiet brew before sleep. The screen dims and the samovar hushes itself."
+    },
+    "chainRounds_one": "{{count}} round",
+    "chainRounds_other": "{{count}} rounds",
+    "chainStart": "Start the chain",
+    "nightStart": "Start the night brew",
+    "nightPutDown": "Lie down and rest. The tea will wait for morning.",
+    "chainRound": "Round {{round}} of {{rounds}}",
+    "break": {
+      "title": "Break",
+      "body": "Stretch, drink some water, look out of a window.",
+      "next": "Round {{round}} of {{rounds}} starts by itself in {{time}}.",
+      "skip": "Start the next round now",
+      "end": "End the chain"
+    }
   },
   "result": {
     "completed": "Well brewed",
@@ -133,7 +160,12 @@
     "festival": "{{name}} gift: +1 material",
     "minutes_one": "{{count}} phone-free minute",
     "minutes_other": "{{count}} phone-free minutes",
-    "badge": "New badge: {{name}}"
+    "badge": "New badge: {{name}}",
+    "goodMorning": "Good morning",
+    "nightBody": "Your night brew finished while you rested.",
+    "nightGift": "Morning gift: one extra material.",
+    "chainRound": "Round {{round}} of {{rounds}} done. A 5-minute break begins.",
+    "chainDone": "Chain complete: +{{count}} leaves"
   },
   "materials": {
     "brick": "Brick",
@@ -496,6 +528,14 @@
     "festival": {
       "name": "Festive cup",
       "how": "Brew on a festival day."
+    },
+    "moonlit": {
+      "name": "Moonlit",
+      "how": "Finish 5 night brews."
+    },
+    "chain_4": {
+      "name": "Long chain",
+      "how": "Finish all 4 rounds of a chain."
     }
   },
   "intents": {
@@ -517,5 +557,10 @@
     "focus": "Last 30 days by label:",
     "recent": "Recent brews:",
     "line": "{{date}} · {{minutes}} min · {{result}}"
+  },
+  "notifExtra": {
+    "breakOverTitle": "Break is over",
+    "breakOverBody": "The next round is brewing. Put your phone down again.",
+    "nightNote": "Night brews never ring when they finish."
   }
 }

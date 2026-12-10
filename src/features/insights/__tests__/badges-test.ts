@@ -71,3 +71,20 @@ describe('badges', () => {
     expect(trimmed.badges.first_brew).toBe('2026-12-10');
   });
 });
+
+describe('night and chain badges', () => {
+  const now = new Date(2026, 11, 20, 12);
+  it('Moonlit needs five completed night brews', () => {
+    const four = [1, 2, 3, 4].map((d) => rec(`2026-12-0${d}`, 30, 22, { night: true }));
+    expect(qualifyingBadges(withHistory(four), now).has('moonlit')).toBe(false);
+    const five = [...four, rec('2026-12-05', 30, 22, { night: true })];
+    expect(qualifyingBadges(withHistory(five), now).has('moonlit')).toBe(true);
+  });
+
+  it('Long chain needs the bonus of a finished 4-round chain', () => {
+    const three = rec('2026-12-05', 25, 10, { chain: { round: 3, rounds: 3 }, chainBonus: 10 });
+    expect(qualifyingBadges(withHistory([three]), now).has('chain_4')).toBe(false);
+    const four = rec('2026-12-05', 25, 10, { chain: { round: 4, rounds: 4 }, chainBonus: 10 });
+    expect(qualifyingBadges(withHistory([four]), now).has('chain_4')).toBe(true);
+  });
+});

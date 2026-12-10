@@ -9,6 +9,19 @@ declare class SteepFocusNativeModule extends NativeModule<SteepFocusEvents> {
   isDeviceLocked(): boolean;
   getSignals(): FocusSignal[];
   clearSignals(): void;
+  /** Push today's numbers to the home-screen widget (Android). */
+  updateWidget(
+    streak: number,
+    lastBrewDay: string,
+    todayCups: number,
+    todayMinutes: number,
+    dayKey: string,
+    lang: string,
+  ): void;
+  /** True when the launcher supports adding the widget from inside the app. */
+  canPinWidget(): boolean;
+  /** Opens the launcher's "add widget" dialog; false when unsupported. */
+  requestPinWidget(): boolean;
 }
 
 /**

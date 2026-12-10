@@ -22,11 +22,20 @@ import type { GuestId } from './orders';
 import type { IntentId } from './intents';
 import { awardBadges, type BadgeId, type EarnedBadges } from '@/features/insights/badges';
 import { festivalOn, type FestivalId } from '@/features/seasons/festivals';
+import { stepChain, type ChainState } from './chain';
+
+export type BrewMode = 'focus' | 'night';
+/** Night brews: short wind-down lengths before sleep. */
+export const NIGHT_MINUTES = [15, 30, 45] as const;
 
 export type ActiveBrew = {
   id: string;
   plannedMin: number;
   intent?: IntentId | null;
+  /** 'night' = gece demi (dim screen, quiet, morning gift). Default focus. */
+  mode?: BrewMode;
+  /** 1-based round number when this brew is part of a chain. */
+  chainRound?: number | null;
   start: ClockReading;
   startedAt: string;
 };
@@ -54,6 +63,12 @@ export type BrewRecord = {
   intent?: IntentId | null;
   /** Badges this brew unlocked. */
   badges?: BadgeId[];
+  /** Night brew (gece demi); a completed one brings one extra material. */
+  night?: boolean;
+  /** Chain round this brew was, e.g. 2 of 4. */
+  chain?: { round: number; rounds: number } | null;
+  /** Leaves for finishing every round of a chain (included in reward.leaves). */
+  chainBonus?: number;
   orderFulfilled: boolean;
   away?: AwayOutcome;
 };
@@ -77,6 +92,8 @@ export type BrewState = {
   chosenGuest: GuestId | null;
   /** Badges earned, with the game day they were earned. */
   badges: EarnedBadges;
+  /** Running demlik chain (between or during rounds). */
+  chain: ChainState | null;
 };
 
 export const INITIAL_BREW_STATE: BrewState = {
@@ -92,6 +109,7 @@ export const INITIAL_BREW_STATE: BrewState = {
   storyRead: {},
   chosenGuest: null,
   badges: {},
+  chain: null,
 };
 
 export const HISTORY_LIMIT = 500;
@@ -118,7 +136,7 @@ export function settleBrew(
   const minutes = Math.min(elapsedMin, active.plannedMin);
 
   if (args.result === 'cancelled' && minutes < MIN_RECORDED_MINUTES) {
-    return { state: { ...state, active: null }, record: null };
+    return { state: { ...state, active: null, chain: null }, record: null };
   }
 
   const day = gameDayKey(startedAt);
@@ -147,19 +165,27 @@ export function settleBrew(
       completed,
     });
 
-  const reward = computeReward({
+  const baseReward = computeReward({
     minutes,
     result: args.result,
     firstOfDay,
     newBlend,
     orderFulfilled,
   });
+  const night = active.mode === 'night';
+  const nightGift = night && completed ? 1 : 0;
+  const chainStep = stepChain(
+    state.chain,
+    active.chainRound ? { start: active.start, plannedMin: active.plannedMin } : null,
+    args.result,
+  );
+  const reward = { ...baseReward, leaves: baseReward.leaves + chainStep.bonus };
   const unlock = unlockForBrew(completed, arrived, state.chosenGuest, state.storyProgress);
   const storyBonus = unlock.kind === 'bonus';
   const festival = firstOfDay ? festivalOn(day) : null;
   const bagDraw = drawMaterials(
     state.bag,
-    reward.materialCount + (storyBonus ? 1 : 0) + (festival ? 1 : 0),
+    reward.materialCount + (storyBonus ? 1 : 0) + (festival ? 1 : 0) + nightGift,
     args.rand,
   );
   // One targeted material a day keeps the next building within reach even
@@ -185,6 +211,12 @@ export function settleBrew(
     storyBonus,
     festival,
     intent: active.intent ?? null,
+    night,
+    chain:
+      active.chainRound && state.chain
+        ? { round: active.chainRound, rounds: state.chain.rounds }
+        : null,
+    chainBonus: chainStep.bonus,
     orderFulfilled,
     away: args.away,
   };
@@ -198,6 +230,7 @@ export function settleBrew(
   const next: BrewState = {
     ...state,
     active: null,
+    chain: chainStep.chain,
     history: [record, ...state.history].slice(0, HISTORY_LIMIT),
     resources: addResources(state.resources, reward.leaves, drawn),
     bag,

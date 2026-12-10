@@ -1,1 +1,16 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- Home-screen widget: today's cups, streak and a one-tap brew. -->
+    <receiver
+      android:name="expo.modules.steepfocus.SemaverWidgetProvider"
+      android:exported="false"
+      android:label="@string/semaver_widget_label">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/semaver_widget_info" />
+    </receiver>
+  </application>
+</manifest>

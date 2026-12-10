@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="semaver_widget_description">Bugünkü bardaklar, serin ve tek dokunuşla demleme.</string>
+  <string name="semaver_widget_brew">25 dk demle</string>
+  <string name="semaver_widget_no_streak">Bugün bir seri başlat</string>
+  <plurals name="semaver_widget_streak">
+    <item quantity="one">%d günlük seri</item>
+    <item quantity="other">%d günlük seri</item>
+  </plurals>
+  <plurals name="semaver_widget_cups">
+    <item quantity="one">Bugün %1$d bardak · %2$d dk</item>
+    <item quantity="other">Bugün %1$d bardak · %2$d dk</item>
+  </plurals>
+</resources>

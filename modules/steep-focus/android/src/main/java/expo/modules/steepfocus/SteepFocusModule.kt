@@ -1,6 +1,8 @@
 package expo.modules.steepfocus
 
 import android.app.KeyguardManager
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -47,6 +49,31 @@ class SteepFocusModule : Module() {
     Function("getSignals") { log.snapshot().map { it.toMap() } }
 
     Function("clearSignals") { log.clear() }
+
+    Function("updateWidget") {
+        streak: Int, lastBrewDay: String, todayCups: Int, todayMinutes: Int, dayKey: String, lang: String ->
+      SemaverWidgetProvider.save(
+        context,
+        WidgetSnapshot(streak, lastBrewDay, todayCups, todayMinutes, dayKey, lang),
+      )
+    }
+
+    Function("canPinWidget") {
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+        AppWidgetManager.getInstance(context).isRequestPinAppWidgetSupported
+    }
+
+    // Asks the launcher to add the widget; the launcher shows its own dialog.
+    Function("requestPinWidget") {
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return@Function false
+      val manager = AppWidgetManager.getInstance(context)
+      if (!manager.isRequestPinAppWidgetSupported) return@Function false
+      manager.requestPinAppWidget(
+        ComponentName(context, SemaverWidgetProvider::class.java),
+        null,
+        null,
+      )
+    }
 
     OnCreate { registerScreenReceiver() }
 

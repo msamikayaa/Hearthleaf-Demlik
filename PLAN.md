@@ -337,6 +337,12 @@ Her aşama sonunda: derleme + testler yeşil, `CHANGELOG.md`, 5 maddelik özet, 
 - [ ] (Faz 2) App Store Privacy Nutrition Label, App Store inceleme notu
 - [ ] Gerçek cihaz test raporu (kullanıcıda)
 
+### v1.1 — Gece demi, demlik zinciri, ana ekran widget'ı (kullanıcı seçimi 2026-12-10)
+- [x] Gece demi: 15/30/45 dk, karanlık palet, 10 dk'da sönen ses, bitiş bildirimi yok, sabah hediyesi (+1 malzeme), Mehtap rozeti
+- [x] Demlik zinciri: 2–4 × 25 dk, 5 dk mola (kendiliğinden biter), bildirimler baştan planlanır, tam zincirde +10 yaprak, Uzun zincir rozeti
+- [x] Ana ekran widget'ı: kendi Kotlin kodumuz (`modules/steep-focus`), bugünkü bardak/dakika, seri, `semaver://brew?start=25` ile tek dokunuş demleme, Ayarlar'dan ekleme
+- [ ] Sistem parlaklığını kısma (yeni kütüphane `expo-brightness` gerekir; sorulacak)
+
 ---
 
 ## 11. Riskler

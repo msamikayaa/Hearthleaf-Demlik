@@ -20,7 +20,15 @@ import type { IntentId } from './intents';
 import { gameDayKey } from './calendar';
 import { canRescue } from './rescue';
 import { awardBadges } from '@/features/insights/badges';
-import { INITIAL_BREW_STATE, settleBrew, type BrewRecord, type BrewState } from './settle';
+import {
+  INITIAL_BREW_STATE,
+  settleBrew,
+  type ActiveBrew,
+  type BrewRecord,
+  type BrewState,
+} from './settle';
+import type { ClockReading } from '@/features/session/clock';
+import { CHAIN_BREAK_MIN, CHAIN_ROUND_MIN, breakEndReading, newChain } from './chain';
 
 export const MIN_BREW_MINUTES = 10;
 export const MAX_BREW_MINUTES = 180;
@@ -45,6 +53,16 @@ type BrewStore = BrewState & {
   /** Erase every saved brew, building and story (Settings > Delete my data). */
   resetAll: () => void;
   start: (plannedMin: number, intent?: IntentId | null) => void;
+  /** Gece demi: a quiet wind-down brew before sleep. */
+  startNight: (plannedMin: number) => void;
+  /** Demlik chain: `rounds` × 25 min with 5-minute breaks. */
+  startChain: (rounds: number, intent?: IntentId | null) => void;
+  /** Start the next chain round now instead of waiting for the break to end. */
+  skipBreak: () => void;
+  /** Stop the chain during a break (finished rounds are kept). */
+  endChain: () => void;
+  /** Remaining ms of a running chain break (0 when none). */
+  breakRemainingMs: () => number;
   /** Call on every tick and when the app returns to the foreground. */
   evaluate: () => BrewRecord | null;
   cancel: () => BrewRecord | null;
@@ -110,6 +128,42 @@ export const useBrewStore = create<BrewStore>()(
       };
       const town = (): Town => ({ resources: get().resources, buildings: get().buildings });
 
+      const begin = (
+        plannedMin: number,
+        fields: Pick<ActiveBrew, 'intent' | 'mode' | 'chainRound'>,
+        start: ClockReading = readClock(),
+        startedAt: Date = new Date(),
+      ) => {
+        const minutes = Math.min(
+          MAX_BREW_MINUTES,
+          Math.max(MIN_BREW_MINUTES, Math.round(plannedMin)),
+        );
+        set({
+          active: {
+            id: newId(),
+            plannedMin: minutes,
+            ...fields,
+            start,
+            startedAt: startedAt.toISOString(),
+          },
+          checks: { checkpointMs: start.monoMs, judgedForegroundMs: start.monoMs },
+        });
+        track({ name: 'session_started', props: { planned_min: minutes } });
+      };
+
+      /** Starts the next chain round; `late` ms after the break should have ended. */
+      const nextRound = (start: ClockReading, late: number) => {
+        const chain = get().chain;
+        if (!chain) return;
+        set({ chain: { ...chain, breakStart: null } });
+        begin(
+          CHAIN_ROUND_MIN,
+          { intent: chain.intent, mode: 'focus', chainRound: chain.done + 1 },
+          start,
+          new Date(Date.now() - late),
+        );
+      };
+
       return {
         ...INITIAL_BREW_STATE,
         installSeed: Math.floor(Math.random() * 2 ** 31),
@@ -144,26 +198,50 @@ export const useBrewStore = create<BrewStore>()(
           }),
 
         start: (plannedMin, intent = null) => {
-          const minutes = Math.min(
-            MAX_BREW_MINUTES,
-            Math.max(MIN_BREW_MINUTES, Math.round(plannedMin)),
-          );
-          const start = readClock();
-          set({
-            active: {
-              id: newId(),
-              plannedMin: minutes,
-              intent,
-              start,
-              startedAt: new Date().toISOString(),
-            },
-            checks: { checkpointMs: start.monoMs, judgedForegroundMs: start.monoMs },
-            lastResult: null,
-          });
-          track({ name: 'session_started', props: { planned_min: minutes } });
+          set({ chain: null, lastResult: null });
+          begin(plannedMin, { intent, mode: 'focus', chainRound: null });
+        },
+
+        startNight: (plannedMin) => {
+          set({ chain: null, lastResult: null });
+          begin(plannedMin, { intent: null, mode: 'night', chainRound: null });
+        },
+
+        startChain: (rounds, intent = null) => {
+          set({ chain: newChain(rounds, intent), lastResult: null });
+          begin(CHAIN_ROUND_MIN, { intent, mode: 'focus', chainRound: 1 });
+        },
+
+        skipBreak: () => {
+          if (get().active || !get().chain?.breakStart) return;
+          nextRound(readClock(), 0);
+        },
+
+        endChain: () => {
+          if (!get().active) set({ chain: null });
+        },
+
+        breakRemainingMs: () => {
+          const { active, chain } = get();
+          if (active || !chain?.breakStart) return 0;
+          const el = elapsedBetween(chain.breakStart, readClock());
+          if (!el.ok) return 0;
+          return Math.max(0, CHAIN_BREAK_MIN * 60_000 - el.elapsedMs);
         },
 
         evaluate: () => {
+          const { chain } = get();
+          if (!get().active && chain?.breakStart) {
+            const el = elapsedBetween(chain.breakStart, readClock());
+            if (!el.ok) {
+              set({ chain: null });
+              return null;
+            }
+            const breakMs = CHAIN_BREAK_MIN * 60_000;
+            if (el.elapsedMs < breakMs) return null;
+            // The next round began when the break ended, even if the app was asleep.
+            nextRound(breakEndReading(chain.breakStart), el.elapsedMs - breakMs);
+          }
           const { active, checks } = get();
           if (!active || !checks) return null;
           const now = readClock();
@@ -228,13 +306,14 @@ export const useBrewStore = create<BrewStore>()(
     },
     {
       name: 'brew',
-      version: 4,
+      version: 5,
       // v1 (0.2.x) had no village; v2 (0.3.x) had no stories.
       migrate: (persisted, version) => {
         let p = (persisted ?? {}) as Partial<BrewState>;
         if (version < 2 && !p.buildings) p = { ...p, buildings: starterBuildings() };
         if (version < 3) p = { storyProgress: {}, storyRead: {}, chosenGuest: null, ...p };
         if (version < 4) p = { badges: {}, ...p };
+        if (version < 5) p = { chain: null, ...p };
         return p;
       },
       storage: createJSONStorage(() => zustandStorage),
@@ -251,6 +330,7 @@ export const useBrewStore = create<BrewStore>()(
         storyRead: s.storyRead,
         chosenGuest: s.chosenGuest,
         badges: s.badges,
+        chain: s.chain,
         checks: s.checks,
         lastResult: s.lastResult,
         beforeBitter: s.beforeBitter,

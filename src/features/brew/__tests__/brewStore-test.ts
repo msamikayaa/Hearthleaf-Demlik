@@ -45,6 +45,7 @@ function reset() {
     chosenGuest: null,
     beforeBitter: null,
     lastRescueDay: null,
+    chain: null,
   });
 }
 
@@ -231,5 +232,95 @@ describe('brew store (with native signals)', () => {
     expect(st.storyProgress).toEqual({});
     expect(st.journal).toEqual({});
     expect(st.buildings.map((b) => b.type)).toEqual(['tea_stove']);
+  });
+
+  describe('night brew', () => {
+    it('runs as a night brew and gives a morning gift material', () => {
+      useBrewStore.getState().startNight(15);
+      expect(useBrewStore.getState().active?.mode).toBe('night');
+      native.now += 15 * MIN;
+      const rec = useBrewStore.getState().evaluate();
+      expect(rec?.result).toBe('completed');
+      expect(rec?.night).toBe(true);
+    });
+  });
+
+  describe('demlik chain', () => {
+    it('starts a break after a round and the next round when the break ends', () => {
+      useBrewStore.getState().startChain(3);
+      expect(useBrewStore.getState().active?.chainRound).toBe(1);
+      native.now += 25 * MIN;
+      const r1 = useBrewStore.getState().evaluate();
+      expect(r1?.chain).toEqual({ round: 1, rounds: 3 });
+      expect(useBrewStore.getState().active).toBeNull();
+      expect(useBrewStore.getState().chain?.done).toBe(1);
+      expect(useBrewStore.getState().breakRemainingMs()).toBe(5 * MIN);
+
+      native.now += 4 * MIN;
+      expect(useBrewStore.getState().evaluate()).toBeNull();
+      expect(useBrewStore.getState().active).toBeNull();
+      native.now += 1 * MIN;
+      useBrewStore.getState().evaluate();
+      expect(useBrewStore.getState().active?.chainRound).toBe(2);
+      // The round result card stays until the player closes it.
+      expect(useBrewStore.getState().lastResult?.id).toBe(r1?.id);
+    });
+
+    it('counts the next round from the end of the break, even if the app slept', () => {
+      useBrewStore.getState().startChain(2);
+      native.now += 25 * MIN;
+      useBrewStore.getState().evaluate();
+      // App asleep through the break and the whole second round.
+      native.now += 5 * MIN + 25 * MIN;
+      const last = useBrewStore.getState().evaluate();
+      expect(last?.chain).toEqual({ round: 2, rounds: 2 });
+      expect(last?.chainBonus).toBe(10);
+      expect(useBrewStore.getState().chain).toBeNull();
+    });
+
+    it('skipping the break starts the next round now', () => {
+      useBrewStore.getState().startChain(2);
+      native.now += 25 * MIN;
+      useBrewStore.getState().evaluate();
+      native.now += 1 * MIN;
+      useBrewStore.getState().skipBreak();
+      expect(useBrewStore.getState().active?.chainRound).toBe(2);
+      expect(useBrewStore.getState().remainingMs()).toBe(25 * MIN);
+    });
+
+    it('pouring out a round ends the chain', () => {
+      useBrewStore.getState().startChain(4);
+      native.now += 10 * MIN;
+      useBrewStore.getState().cancel();
+      expect(useBrewStore.getState().chain).toBeNull();
+    });
+
+    it('ending the chain during a break keeps finished rounds', () => {
+      useBrewStore.getState().startChain(4);
+      native.now += 25 * MIN;
+      useBrewStore.getState().evaluate();
+      useBrewStore.getState().endChain();
+      expect(useBrewStore.getState().chain).toBeNull();
+      expect(useBrewStore.getState().history).toHaveLength(1);
+    });
+
+    it('a reboot during the break ends the chain', () => {
+      useBrewStore.getState().startChain(2);
+      native.now += 25 * MIN;
+      useBrewStore.getState().evaluate();
+      native.boot = 4;
+      native.now = 10_000;
+      useBrewStore.getState().evaluate();
+      expect(useBrewStore.getState().chain).toBeNull();
+      expect(useBrewStore.getState().active).toBeNull();
+    });
+
+    it('a single brew clears a leftover chain', () => {
+      useBrewStore.getState().startChain(2);
+      native.now += 25 * MIN;
+      useBrewStore.getState().evaluate();
+      useBrewStore.getState().start(25);
+      expect(useBrewStore.getState().chain).toBeNull();
+    });
   });
 });

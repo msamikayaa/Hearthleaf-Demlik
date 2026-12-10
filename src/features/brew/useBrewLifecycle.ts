@@ -5,6 +5,8 @@ import { SteepFocus } from 'steep-focus';
 import { useBrewStore } from './brewStore';
 import { useSettingsStore } from '@/features/settings/settingsStore';
 import { gameDayKey } from './calendar';
+import { syncWidget } from '@/features/widget/widget';
+import i18n from '@/lib/i18n';
 import {
   cancelCold,
   cancelReady,
@@ -32,12 +34,19 @@ export function useBrewLifecycle() {
     // Settle anything that finished while the app was closed.
     const rec = useBrewStore.getState().evaluate();
     if (rec) void cancelReady();
+    const pushWidget = () => syncWidget(useBrewStore.getState().history, i18n.language);
+    pushWidget();
     const unsubHistory = useBrewStore.subscribe((s, prev) => {
-      if (s.history !== prev.history) resyncReminder();
+      if (s.history !== prev.history) {
+        resyncReminder();
+        pushWidget();
+      }
     });
+    i18n.on('languageChanged', pushWidget);
 
     const sub = AppState.addEventListener('change', (state) => {
       const store = useBrewStore.getState();
+      if (state === 'active') pushWidget();
       if (!store.active) return;
       if (state === 'background') {
         const screenOn = SteepFocus ? SteepFocus.isInteractive() : false;
@@ -51,6 +60,7 @@ export function useBrewLifecycle() {
     return () => {
       sub.remove();
       unsubHistory();
+      i18n.off('languageChanged', pushWidget);
     };
   }, []);
 }

@@ -33,7 +33,7 @@ describe('Journal screen', () => {
     });
     await render(<Journal />);
     expect(screen.getByText('Study')).toBeTruthy();
-    expect(screen.getByText('1 of 19 earned')).toBeTruthy();
+    expect(screen.getByText('1 of 21 earned')).toBeTruthy();
     expect(screen.getByText('★ First glass')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Previous month' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Next month' }));
