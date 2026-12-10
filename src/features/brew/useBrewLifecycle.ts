@@ -3,7 +3,24 @@ import { AppState } from 'react-native';
 import { SteepFocus } from 'steep-focus';
 
 import { useBrewStore } from './brewStore';
-import { cancelCold, cancelReady, scheduleCold, setupNotificationChannel } from './notifications';
+import { useSettingsStore } from '@/features/settings/settingsStore';
+import { gameDayKey } from './calendar';
+import {
+  cancelCold,
+  cancelReady,
+  scheduleCold,
+  setupNotificationChannel,
+  syncReminder,
+} from './notifications';
+
+/** Re-plan the daily reminder from the current setting and today's brews. */
+export function resyncReminder() {
+  const today = gameDayKey(new Date());
+  const brewedToday = useBrewStore
+    .getState()
+    .history.some((h) => h.day === today && h.result === 'completed');
+  void syncReminder(useSettingsStore.getState().reminderHour, brewedToday);
+}
 
 /**
  * App-wide brew lifecycle: judge absences on return, warn when the user
@@ -11,10 +28,13 @@ import { cancelCold, cancelReady, scheduleCold, setupNotificationChannel } from 
  */
 export function useBrewLifecycle() {
   useEffect(() => {
-    void setupNotificationChannel();
+    void setupNotificationChannel().then(resyncReminder);
     // Settle anything that finished while the app was closed.
     const rec = useBrewStore.getState().evaluate();
     if (rec) void cancelReady();
+    const unsubHistory = useBrewStore.subscribe((s, prev) => {
+      if (s.history !== prev.history) resyncReminder();
+    });
 
     const sub = AppState.addEventListener('change', (state) => {
       const store = useBrewStore.getState();
@@ -28,7 +48,10 @@ export function useBrewLifecycle() {
         if (record && record.result !== 'completed') void cancelReady();
       }
     });
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      unsubHistory();
+    };
   }, []);
 }
 

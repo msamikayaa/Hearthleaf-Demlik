@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -11,6 +12,13 @@ import {
   type SupportedLocale,
   type ThemePreference,
 } from '@/features/settings/settingsStore';
+import {
+  cancelAllNotifications,
+  requestNotificationPermission,
+} from '@/features/brew/notifications';
+import { resyncReminder } from '@/features/brew/useBrewLifecycle';
+import { REMINDER_HOURS } from '@/features/reminder/reminder';
+import { resetAnalytics } from '@/lib/analytics';
 import { useTheme } from '@/theme';
 
 const LANGUAGE_LABELS: Record<SupportedLocale, string> = { en: 'English', tr: 'Türkçe' };
@@ -20,6 +28,30 @@ export default function Settings() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const { locale, theme, haptics, setLocale, setTheme, toggle } = useSettingsStore();
+  const reminderHour = useSettingsStore((s) => s.reminderHour);
+  const setReminderHour = useSettingsStore((s) => s.setReminderHour);
+  const [reminderDenied, setReminderDenied] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const pickReminder = async (hour: number | null) => {
+    if (hour !== null && !(await requestNotificationPermission())) {
+      setReminderDenied(true);
+      setReminderHour(null);
+      return;
+    }
+    setReminderDenied(false);
+    setReminderHour(hour);
+    resyncReminder();
+  };
+
+  const deleteEverything = async () => {
+    await cancelAllNotifications();
+    resetAnalytics();
+    useBrewStore.getState().resetAll();
+    useSettingsStore.getState().resetSettings();
+    setConfirmDelete(false);
+    router.replace('/');
+  };
 
   const themeOptions: { value: ThemePreference; label: string }[] = [
     { value: 'system', label: t('settings.themeSystem') },
@@ -68,11 +100,56 @@ export default function Settings() {
         value={haptics}
         onValueChange={() => toggle('haptics')}
       />
+      <SwitchRow
+        testID="reminder-toggle"
+        label={t('settings.reminder')}
+        value={reminderHour !== null}
+        onValueChange={(on) => void pickReminder(on ? REMINDER_HOURS[2] : null)}
+      />
+      {reminderHour !== null && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {REMINDER_HOURS.map((h) => (
+            <Button
+              key={h}
+              label={t('settings.reminderAt', { hour: `${h}`.padStart(2, '0') })}
+              variant={reminderHour === h ? 'primary' : 'secondary'}
+              accessibilityState={{ selected: reminderHour === h }}
+              onPress={() => void pickReminder(h)}
+            />
+          ))}
+        </View>
+      )}
+      <AppText variant="caption" muted>
+        {reminderDenied ? t('settings.reminderDenied') : t('settings.reminderHint')}
+      </AppText>
       <Button
         variant="secondary"
         label={t('settings.privacy')}
         onPress={() => router.push('/consent')}
       />
+      <AppText variant="title" accessibilityRole="header">
+        {t('settings.dataTitle')}
+      </AppText>
+      <AppText muted>{t('settings.dataBody')}</AppText>
+      {confirmDelete ? (
+        <View style={{ gap: spacing.sm }}>
+          <AppText accessibilityLiveRegion="polite">{t('settings.deleteConfirm')}</AppText>
+          <Button
+            testID="delete-yes"
+            variant="secondary"
+            label={t('settings.deleteYes')}
+            onPress={() => void deleteEverything()}
+          />
+          <Button label={t('settings.deleteNo')} onPress={() => setConfirmDelete(false)} />
+        </View>
+      ) : (
+        <Button
+          testID="delete-data"
+          variant="secondary"
+          label={t('settings.deleteData')}
+          onPress={() => setConfirmDelete(true)}
+        />
+      )}
       {SHOW_DEV_TOOLS && (
         <View style={{ gap: spacing.sm, marginTop: spacing.lg }}>
           <AppText variant="caption" muted>

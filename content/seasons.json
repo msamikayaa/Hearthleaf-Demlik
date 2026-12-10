@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "festivals": [
+    {
+      "id": "new_year",
+      "fixed": [
+        { "from": "12-31", "to": "12-31" },
+        { "from": "01-01", "to": "01-01" }
+      ]
+    },
+    { "id": "lunar_new_year", "dated": [{ "from": "2027-02-06", "to": "2027-02-07" }] },
+    { "id": "nowruz", "fixed": [{ "from": "03-21", "to": "03-21" }] },
+    { "id": "ramadan_feast", "dated": [{ "from": "2027-03-09", "to": "2027-03-11" }] },
+    { "id": "hidrellez", "fixed": [{ "from": "05-05", "to": "05-06" }] },
+    { "id": "sacrifice_feast", "dated": [{ "from": "2027-05-16", "to": "2027-05-19" }] },
+    { "id": "tea_day", "fixed": [{ "from": "05-21", "to": "05-21" }] },
+    {
+      "id": "diwali",
+      "dated": [
+        { "from": "2026-11-08", "to": "2026-11-08" },
+        { "from": "2027-10-29", "to": "2027-10-29" }
+      ]
+    },
+    { "id": "christmas", "fixed": [{ "from": "12-24", "to": "12-26" }] }
+  ]
+}

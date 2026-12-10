@@ -43,6 +43,8 @@ function reset() {
     storyProgress: {},
     storyRead: {},
     chosenGuest: null,
+    beforeBitter: null,
+    lastRescueDay: null,
   });
 }
 
@@ -180,5 +182,54 @@ describe('brew store (with native signals)', () => {
     expect(useBrewStore.getState().storyRead).toEqual({ mira: 2 });
     useBrewStore.getState().chooseGuest('tomas');
     expect(useBrewStore.getState().chosenGuest).toBe('tomas');
+  });
+
+  it('a phone call rescue undoes the bitter result once a day and the brew continues', () => {
+    useBrewStore.getState().start(50);
+    const t0 = native.now;
+    native.signals = [
+      { type: 'app_background_screen_on', atMs: t0 + 20 * MIN },
+      { type: 'app_foreground', atMs: t0 + 20 * MIN + 60_000 },
+    ];
+    native.now = t0 + 20 * MIN + 60_100;
+    expect(useBrewStore.getState().evaluate()?.result).toBe('bitter');
+    const historyBefore = useBrewStore.getState().history.length;
+
+    expect(useBrewStore.getState().rescueCall()).toBe(true);
+    const st = useBrewStore.getState();
+    expect(st.active).not.toBeNull();
+    expect(st.lastResult).toBeNull();
+    expect(st.history.length).toBe(historyBefore - 1);
+    // The same return is not judged again.
+    native.now += MIN;
+    expect(useBrewStore.getState().evaluate()).toBeNull();
+    // Finishes normally later.
+    native.now = t0 + 50 * MIN;
+    expect(useBrewStore.getState().evaluate()?.result).toBe('completed');
+
+    // Second bitter brew the same day: no more rescue.
+    useBrewStore.getState().start(25);
+    const t1 = native.now;
+    native.signals = [
+      { type: 'app_background_screen_on', atMs: t1 + MIN },
+      { type: 'app_foreground', atMs: t1 + MIN + 30_000 },
+    ];
+    native.now = t1 + MIN + 30_100;
+    expect(useBrewStore.getState().evaluate()?.result).toBe('bitter');
+    expect(useBrewStore.getState().rescueCall()).toBe(false);
+  });
+
+  it('delete my data resets everything to a fresh village', () => {
+    useBrewStore.setState({
+      resources: { leaves: 50, brick: 1, wood: 1, seed: 1, fabric: 1 },
+      storyProgress: { mira: 3 },
+      journal: { first_pour: { count: 1, firstDay: '2026-12-01' } },
+    });
+    useBrewStore.getState().resetAll();
+    const st = useBrewStore.getState();
+    expect(st.resources.leaves).toBe(0);
+    expect(st.storyProgress).toEqual({});
+    expect(st.journal).toEqual({});
+    expect(st.buildings.map((b) => b.type)).toEqual(['tea_stove']);
   });
 });

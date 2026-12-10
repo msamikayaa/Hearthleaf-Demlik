@@ -22,6 +22,11 @@ type SettingsState = {
   haptics: boolean;
   consent: Consent;
   onboarded: boolean;
+  /** Hour of the gentle daily reminder; null = off. */
+  reminderHour: number | null;
+  setReminderHour: (hour: number | null) => void;
+  /** Back to first-launch defaults (used by "Delete my data"). */
+  resetSettings: () => void;
   setOnboarded: () => void;
   setLocale: (locale: SupportedLocale | undefined) => void;
   setTheme: (theme: ThemePreference) => void;
@@ -39,6 +44,19 @@ export const useSettingsStore = create<SettingsState>()(
       haptics: true,
       consent: { analytics: false, crashReports: false },
       onboarded: false,
+      reminderHour: null,
+      setReminderHour: (reminderHour) => set({ reminderHour }),
+      resetSettings: () =>
+        set({
+          locale: undefined,
+          theme: 'system',
+          sound: true,
+          music: true,
+          haptics: true,
+          consent: { analytics: false, crashReports: false },
+          onboarded: false,
+          reminderHour: null,
+        }),
       setOnboarded: () => set({ onboarded: true }),
       setLocale: (locale) => set({ locale }),
       setTheme: (theme) => set({ theme }),
@@ -50,8 +68,9 @@ export const useSettingsStore = create<SettingsState>()(
       name: 'settings',
       version: 1,
       storage: createJSONStorage(() => zustandStorage),
-      partialize: ({ locale, theme, sound, music, haptics, consent, onboarded }) => ({
+      partialize: ({ locale, theme, sound, music, haptics, consent, onboarded, reminderHour }) => ({
         onboarded,
+        reminderHour,
         locale,
         theme,
         sound,

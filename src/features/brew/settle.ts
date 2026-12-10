@@ -19,6 +19,7 @@ import type { PlacedBuilding } from '@/features/town/placement';
 import { goalMaterial, starterBuildings } from '@/features/town/townOps';
 import { unlockForBrew, type StoryProgress } from '@/features/stories/progress';
 import type { GuestId } from './orders';
+import { festivalOn, type FestivalId } from '@/features/seasons/festivals';
 
 export type ActiveBrew = {
   id: string;
@@ -45,6 +46,8 @@ export type BrewRecord = {
   page?: { guest: GuestId; index: number } | null;
   /** True when every story was finished and a material was given instead. */
   storyBonus?: boolean;
+  /** Festival whose gift (one extra material) this brew received. */
+  festival?: FestivalId | null;
   orderFulfilled: boolean;
   away?: AwayOutcome;
 };
@@ -144,7 +147,12 @@ export function settleBrew(
   });
   const unlock = unlockForBrew(completed, arrived, state.chosenGuest, state.storyProgress);
   const storyBonus = unlock.kind === 'bonus';
-  const bagDraw = drawMaterials(state.bag, reward.materialCount + (storyBonus ? 1 : 0), args.rand);
+  const festival = firstOfDay ? festivalOn(day) : null;
+  const bagDraw = drawMaterials(
+    state.bag,
+    reward.materialCount + (storyBonus ? 1 : 0) + (festival ? 1 : 0),
+    args.rand,
+  );
   // One targeted material a day keeps the next building within reach even
   // for a single 25-minute brew (PLAN section 8: "1 bag + 1 goal").
   const goal = firstOfDay ? goalMaterial(state.buildings.map((b) => b.type)) : null;
@@ -166,6 +174,7 @@ export function settleBrew(
     goal,
     page: unlock.kind === 'page' ? { guest: unlock.guest, index: unlock.index } : null,
     storyBonus,
+    festival,
     orderFulfilled,
     away: args.away,
   };

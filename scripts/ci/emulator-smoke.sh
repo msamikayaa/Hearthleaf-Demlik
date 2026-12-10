@@ -91,6 +91,10 @@ shot 14-cold-notification 1
 sleep 16
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 shot 15-bitter-result 6
+# v0.5: "a call came in?" rescue keeps the brew going; then pour it out.
+tap_text "result-rescue"; shot 30-rescued-brewing 3
+tap_text "brew-cancel" "540 1544"; sleep 2
+tap_text "brew-cancel-confirm" "540 1692"; sleep 3
 tap_text "result-done"
 tap_text "Journal"; shot 16-journal 3
 tap_text "Village"; shot 17-village 8
@@ -125,6 +129,16 @@ shot 18-settings 2
 tap_text "Türkçe"; shot 19-settings-tr 3
 tap_text "Koyu"; shot 20-settings-dark 3
 tap_text "Demle"; shot 21-brew-tr-dark 3
+# v0.5: daily reminder and "delete my data".
+tap_text "Ayarlar"; sleep 2
+tap_text "reminder-toggle"; sleep 2
+tap_text "Allow"; sleep 1
+tap_text "İzin ver"; sleep 1
+shot 31-settings-reminder 2
+adb shell input swipe 540 1900 540 700 400; sleep 3
+tap_text "delete-data"; sleep 1
+shot 32-delete-confirm 1
+tap_text "delete-yes"; shot 33-after-delete 4
 
 adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ReactNativeJS.*(Error|error)|E ReactNative" "$OUT/logcat.txt" > "$OUT/errors.txt" || true

@@ -20,12 +20,21 @@ import {
 import { useDerivedValue, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { seasonOf, type Season } from '@/features/brew/calendar';
 import { useTheme } from '@/theme';
 import { boxFor, sortedBoxes, type Pt } from './boxes';
 import { GRID_SIZE, TILE_HEIGHT, TILE_WIDTH } from './iso';
 import { footprint, type PlacedBuilding, type Placement } from './placement';
 import { PlaceholderSheet } from './stress/PlaceholderSheet';
 import { SHEET, buildStressSprites } from './stress/layout';
+
+/** Light wash over the grass so the village follows the real season. */
+const SEASON_WASH: Record<Season, string | null> = {
+  spring: null,
+  summer: 'rgba(240,200,90,0.12)',
+  autumn: 'rgba(200,110,40,0.20)',
+  winter: 'rgba(245,248,255,0.45)',
+};
 
 const MIN_SCALE = 0.3;
 const MAX_SCALE = 3;
@@ -76,6 +85,17 @@ export function TownScene({
   );
   const transforms = useMemo(() => ground.map((s) => Skia.RSXform(1, 0, s.dx, s.dy)), [ground]);
 
+  const wash = SEASON_WASH[seasonOf(new Date())];
+  const land = useMemo(
+    () =>
+      poly([
+        [0, 0],
+        [(GRID_SIZE * TILE_WIDTH) / 2, (GRID_SIZE * TILE_HEIGHT) / 2],
+        [0, GRID_SIZE * TILE_HEIGHT],
+        [-(GRID_SIZE * TILE_WIDTH) / 2, (GRID_SIZE * TILE_HEIGHT) / 2],
+      ]),
+    [],
+  );
   const drawn = useMemo(
     () =>
       sortedBoxes(buildings).map(({ id, shape }) => ({
@@ -202,6 +222,7 @@ export function TownScene({
         <Canvas style={{ width, height }}>
           <Group transform={transform}>
             <Atlas image={texture} sprites={srcRects} transforms={transforms} />
+            {wash && <Path path={land} color={wash} />}
             {drawn.map((d) => (
               <Group key={d.id}>
                 <Path path={d.base} color="rgba(0,0,0,0.12)" />

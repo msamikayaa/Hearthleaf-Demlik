@@ -49,3 +49,26 @@ export function computeStats(history: readonly BrewRecord[], now: Date): BrewSta
 
   return { todayMinutes, weekMinutes, currentStreak: current, bestStreak: best, completedCount };
 }
+
+export type DayBar = { day: string; minutes: number; completed: boolean };
+
+/** The last seven game days, oldest first, for the weekly chart. */
+export function lastSevenDays(history: readonly BrewRecord[], now: Date): DayBar[] {
+  const today = gameDayKey(now);
+  const bars: DayBar[] = [];
+  for (let i = 6; i >= 0; i--) {
+    // Step back from the game day (not the calendar day) so 01:00 counts as yesterday.
+    const base = new Date(`${today}T12:00:00`);
+    base.setDate(base.getDate() - i);
+    bars.push({ day: gameDayKey(base), minutes: 0, completed: false });
+  }
+  const index = new Map(bars.map((b, i) => [b.day, i]));
+  for (const h of history) {
+    const i = index.get(h.day);
+    if (i === undefined) continue;
+    const bar = bars[i] as DayBar;
+    bar.minutes += h.minutes;
+    if (h.result === 'completed') bar.completed = true;
+  }
+  return bars;
+}

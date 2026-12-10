@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0] — Local rhythm and seasons (new M4) — 2026-12-10
+
+### Changed
+- **No accounts, no cloud, no shared pot** (decided 2026-12-10). Semaver is fully offline: everything stays on the phone. Removed the Supabase client, migrations, pgTAP tests and the database CI job. PLAN.md is now Rev. 4 and M4 is "Local rhythm and seasons".
+
+### Added
+- **"A call came in?"**: when a brew turns bitter because you were in another app, you can undo it once a day and the brew carries on (PLAN V7: Android shows an incoming call as an app switch, and we do not ask for the phone permission).
+- **Festivals** (`content/seasons.json`, zod-validated): New Year, Lunar New Year, Nowruz, Eid al-Fitr, Hıdrellez, Eid al-Adha, International Tea Day, Diwali, Christmas. On those days the Brew screen shows a festival card and the first full brew brings one extra material.
+- **Seasons in the village**: a light wash over the grass follows the real season (snowy winter, golden autumn).
+- **Weekly chart** on the Brew screen: phone-free minutes for the last seven game days, each bar readable by screen readers.
+- **Daily reminder** (off by default): one gentle notification at 08, 12, 17 or 21 o'clock, skipped on days you already brewed. Permission is asked when you turn it on.
+- **Delete my data** in Settings: erases brews, village, stories and settings after a confirmation, cancels notifications and forgets the anonymous analytics id.
+- 172 unit tests (rescue, festivals, reminder timing, weekly chart, settings screen).
+
+### Known issues
+- Moving festival dates (Eid, Lunar New Year, Diwali) are listed through 2027; a test fails in 2028 as a reminder to add the next year.
+- The reminder and festival texts in Turkish have not been proofread by a native editor.
+
 ## [0.4.0] — Guests and stories (M3) — 2026-12-10
 
 ### Added

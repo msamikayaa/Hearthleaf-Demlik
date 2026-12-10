@@ -28,7 +28,17 @@
     "themeDark": "Koyu",
     "privacy": "Gizlilik",
     "haptics": "Titreşimli geri bildirim",
-    "devTools": "Geliştirici araçları"
+    "devTools": "Geliştirici araçları",
+    "reminder": "Günlük hatırlatma",
+    "reminderHint": "Seçtiğin saatte günde bir nazik not. Zaten demlediğin günlerde gelmez.",
+    "reminderDenied": "Sistem ayarlarında Semaver bildirimleri kapalı.",
+    "reminderAt": "{{hour}}:00",
+    "dataTitle": "Verilerin",
+    "dataBody": "Semaver'in sakladığı her şey (demler, köy, hikâyeler, ayarlar) yalnızca bu telefonda durur. Hiçbir sunucuda saklanmaz.",
+    "deleteData": "Verilerimi sil",
+    "deleteConfirm": "Bu işlem bu telefondaki köyünü, defterini, hikâyelerini ve ayarlarını siler. Geri alınamaz.",
+    "deleteYes": "Hepsini sil",
+    "deleteNo": "Vazgeç"
   },
   "dev": {
     "townStress": {
@@ -94,7 +104,9 @@
       "coldBody": "Acılaşmaması için 15 saniye içinde geri dön.",
       "readyTitle": "Çayın hazır",
       "readyBody": "{{minutes}} dakika telefonsuz. Ne demlediğine gel bak."
-    }
+    },
+    "festivalToday": "Bugün köyde: {{name}}",
+    "festivalGift": "Bayram hediyesi: bugünkü ilk tam demin bir malzeme fazla getirir."
   },
   "result": {
     "completed": "Tam kıvamında",
@@ -112,7 +124,10 @@
     "goal": "Sıradaki yapın için +1 {{material}}",
     "page": "{{guest}} hikâyesinden yeni sayfa: {{title}}",
     "read": "Oku",
-    "storyBonus": "Bütün hikâyeler okundu: yerine +1 malzeme"
+    "storyBonus": "Bütün hikâyeler okundu: yerine +1 malzeme",
+    "rescue": "Telefon mu geldi? Demlemeye devam et",
+    "rescueHint": "Bir aramanın acılaştırdığı demi günde bir kez geri alabilirsin.",
+    "festival": "{{name}} hediyesi: +1 malzeme"
   },
   "materials": {
     "brick": "Tuğla",
@@ -159,7 +174,8 @@
     "streak": "Seri",
     "best": "En iyi",
     "minutesShort": "{{count}} dk",
-    "days": "{{count}} gün"
+    "days": "{{count}} gün",
+    "weekChart": "Son 7 gün"
   },
   "journal": {
     "title": "Harman defteri",
@@ -346,5 +362,47 @@
     "next": "Sonraki sayfa",
     "waitNext": "Sonraki sayfayı açmak için bir dem daha tamamla.",
     "finished": "Hikâyenin hepsi bu, şimdilik."
+  },
+  "festivals": {
+    "new_year": {
+      "name": "Yılbaşı",
+      "line": "Bütün köy yılın ilk bardağı için uyumuyor."
+    },
+    "lunar_new_year": {
+      "name": "Ay Yeni Yılı",
+      "line": "Fırında kırmızı fenerler ve uğur için tatlı bir dem."
+    },
+    "nowruz": {
+      "name": "Nevruz",
+      "line": "Bahar geldi. Küçük bir ateşin üstünden atla, sonra çaydanlığı koy."
+    },
+    "ramadan_feast": {
+      "name": "Ramazan Bayramı",
+      "line": "Her sofrada tatlı, her komşuya bir ziyaret."
+    },
+    "hidrellez": {
+      "name": "Hıdrellez",
+      "line": "Çeşmenin yanındaki gül dalına bir dilek bağla."
+    },
+    "sacrifice_feast": {
+      "name": "Kurban Bayramı",
+      "line": "Paylaşma günü: köy uzun bir sofra kuruyor."
+    },
+    "tea_day": {
+      "name": "Uluslararası Çay Günü",
+      "line": "Mira'nın en sevdiği gün. Her bardak küçük bir kutlama."
+    },
+    "diwali": {
+      "name": "Diwali",
+      "line": "Patika boyunca, çay ocağına kadar küçük kandiller."
+    },
+    "christmas": {
+      "name": "Noel",
+      "line": "Ines mum ışığında okuyor, Tomas baharatlı ekmek pişiriyor."
+    }
+  },
+  "reminder": {
+    "title": "Semaver sıcak",
+    "body": "Hazır olduğunda seni sakin bir dem bekliyor."
   }
 }

@@ -21,16 +21,14 @@ Expo Go is not supported (native modules: Skia, MMKV, steep-focus).
 |---|---|
 | `npm run verify` | typecheck + lint + prettier check + Jest with coverage |
 | `npm test` | Jest unit/component tests |
-| `npm run test:db` | applies `supabase/migrations` to a throwaway Postgres and runs pgTAP RLS tests (needs Postgres 16 + pgTAP locally, or use `supabase test db`) |
 
 ## Layout
 ```
 app/                 Expo Router screens (dev/ = M0 measurement screens)
 src/features/        session (clock, away rule), town (iso math, Skia), perf, settings
-src/lib/             i18n, storage (MMKV), analytics, monitoring, supabase
+src/lib/             i18n, storage (MMKV), analytics, monitoring
 src/theme/           design tokens (+ WCAG contrast tests)
 modules/steep-focus/ local Expo module (Kotlin): monotonic clock, boot id, screen/app signals
-supabase/            migrations + pgTAP tests
 assets/manifest.json drawable asset registry for illustrators
 docs/                device test procedures and results
 ```

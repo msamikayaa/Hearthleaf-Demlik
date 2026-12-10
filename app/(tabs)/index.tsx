@@ -17,6 +17,8 @@ import {
   shouldAskNotificationPermission,
 } from '@/features/brew/notifications';
 import { useSettingsStore } from '@/features/settings/settingsStore';
+import { FestivalCard } from '@/features/seasons/FestivalCard';
+import { WeekChart } from '@/features/brew/components/WeekChart';
 import { useTheme } from '@/theme';
 
 export default function BrewScreen() {
@@ -98,8 +100,10 @@ export default function BrewScreen() {
           </View>
           <DurationPicker value={minutes} onChange={setMinutes} />
           <Button testID="brew-start" label={t('brew.start')} onPress={onBrew} />
+          <FestivalCard />
           <OrderCard />
           <StatsRow />
+          <WeekChart />
         </>
       )}
       {lastResult && <ResultModal record={lastResult} onClose={dismissResult} />}

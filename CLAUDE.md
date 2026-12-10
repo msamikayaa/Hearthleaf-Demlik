@@ -49,5 +49,5 @@
 - İnceleme ekibine not: izinlerin neden istendiği, test hesabı bilgileri.
 
 ## Bu proje için notlar
-- Ürün gereksinimi ve plan: PLAN.md (Rev. 2). İlk sürüm yalnızca Android; iOS işleri Faz 2.
+- Ürün gereksinimi ve plan: PLAN.md (Rev. 4). Uygulama hesapsız ve tamamen çevrimdışı; arka uç (Supabase) yok, veriler yalnızca cihazda. İlk sürüm yalnızca Android; iOS işleri Faz 2.
 - Yerel native modül: `modules/steep-focus` (Expo Modules API, Kotlin).

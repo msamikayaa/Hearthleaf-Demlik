@@ -35,3 +35,9 @@ export function track(event: AnalyticsEvent) {
 }
 
 export { minutesBucket } from './events';
+
+/** Forget the anonymous install id (used by "Delete my data"). */
+export function resetAnalytics() {
+  client?.reset();
+  void client?.optOut();
+}

@@ -101,6 +101,29 @@ describe('settleBrew', () => {
     expect(after.record!.materials).toHaveLength(before.record!.materials.length + 1);
   });
 
+  it('the first full brew on a festival day gets one extra material', () => {
+    const xmas = new Date(2026, 11, 25, 10, 0, 0);
+    const normal = settleBrew(withActive(INITIAL_BREW_STATE), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: START,
+    });
+    const fest = settleBrew(withActive(INITIAL_BREW_STATE, 25, xmas), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: xmas,
+    });
+    expect(normal.record!.festival).toBeNull();
+    expect(fest.record!.festival).toBe('christmas');
+    expect(fest.record!.materials).toHaveLength(normal.record!.materials.length + 1);
+    const second = settleBrew(withActive(fest.state, 25, xmas), {
+      result: 'completed',
+      elapsedMs: min(25),
+      now: xmas,
+    });
+    expect(second.record!.festival).toBeNull();
+  });
+
   it('caps credited minutes at the planned length', () => {
     const out = settleBrew(withActive(INITIAL_BREW_STATE, 25), {
       result: 'completed',

@@ -28,7 +28,17 @@
     "themeDark": "Dark",
     "privacy": "Privacy",
     "haptics": "Haptic feedback",
-    "devTools": "Developer tools"
+    "devTools": "Developer tools",
+    "reminder": "Daily reminder",
+    "reminderHint": "One gentle note a day at the time you pick. Skipped on days you have already brewed.",
+    "reminderDenied": "Notifications are off for Semaver in system settings.",
+    "reminderAt": "{{hour}}:00",
+    "dataTitle": "Your data",
+    "dataBody": "Everything Semaver keeps (brews, village, stories, settings) lives only on this phone. Nothing is stored on a server.",
+    "deleteData": "Delete my data",
+    "deleteConfirm": "This erases your village, journal, stories and settings on this phone. It cannot be undone.",
+    "deleteYes": "Erase everything",
+    "deleteNo": "Keep my data"
   },
   "dev": {
     "townStress": {
@@ -94,7 +104,9 @@
       "coldBody": "Come back within 15 seconds to keep it from turning bitter.",
       "readyTitle": "Your tea is ready",
       "readyBody": "{{minutes}} phone-free minutes. Come and see what you brewed."
-    }
+    },
+    "festivalToday": "Today in the village: {{name}}",
+    "festivalGift": "Festival gift: your first full brew today brings one extra material."
   },
   "result": {
     "completed": "Well brewed",
@@ -112,7 +124,10 @@
     "goal": "+1 {{material}} for your next building",
     "page": "New page from {{guest}}'s story: {{title}}",
     "read": "Read it",
-    "storyBonus": "Every story is read: +1 material instead"
+    "storyBonus": "Every story is read: +1 material instead",
+    "rescue": "A call came in? Keep brewing",
+    "rescueHint": "You can undo a bitter brew caused by a call once a day.",
+    "festival": "{{name}} gift: +1 material"
   },
   "materials": {
     "brick": "Brick",
@@ -159,7 +174,8 @@
     "streak": "Streak",
     "best": "Best",
     "minutesShort": "{{count}} min",
-    "days": "{{count}} days"
+    "days": "{{count}} days",
+    "weekChart": "Last 7 days"
   },
   "journal": {
     "title": "Blend journal",
@@ -346,5 +362,47 @@
     "next": "Next page",
     "waitNext": "Finish another brew to open the next page.",
     "finished": "That is the whole story, for now."
+  },
+  "festivals": {
+    "new_year": {
+      "name": "New Year",
+      "line": "The whole village stays up for the first glass of the year."
+    },
+    "lunar_new_year": {
+      "name": "Lunar New Year",
+      "line": "Red lanterns on the bakery and a sweet brew for luck."
+    },
+    "nowruz": {
+      "name": "Nowruz",
+      "line": "Spring is here. Jump over a small fire, then put the kettle on."
+    },
+    "ramadan_feast": {
+      "name": "Eid al-Fitr",
+      "line": "Sweets on every table and a visit to every neighbour."
+    },
+    "hidrellez": {
+      "name": "Hıdrellez",
+      "line": "Tie a wish to the rose bush by the fountain."
+    },
+    "sacrifice_feast": {
+      "name": "Eid al-Adha",
+      "line": "A day for sharing: the village sets one long table."
+    },
+    "tea_day": {
+      "name": "International Tea Day",
+      "line": "Mira's favourite day. Every glass is a small celebration."
+    },
+    "diwali": {
+      "name": "Diwali",
+      "line": "Little lamps along the path, all the way up to the tea stove."
+    },
+    "christmas": {
+      "name": "Christmas",
+      "line": "Ines reads by candlelight and Tomas bakes spiced bread."
+    }
+  },
+  "reminder": {
+    "title": "The samovar is warm",
+    "body": "A quiet brew is waiting whenever you are ready."
   }
 }

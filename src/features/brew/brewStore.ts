@@ -16,6 +16,8 @@ import {
 } from '@/features/town/townOps';
 import type { Placement, Rotation } from '@/features/town/placement';
 import type { GuestId } from './orders';
+import { gameDayKey } from './calendar';
+import { canRescue } from './rescue';
 import { INITIAL_BREW_STATE, settleBrew, type BrewRecord, type BrewState } from './settle';
 
 export const MIN_BREW_MINUTES = 10;
@@ -28,9 +30,18 @@ type Checks = {
   judgedForegroundMs: number;
 };
 
+/** State just before a brew turned bitter, so a phone call can be undone. */
+type BeforeBitter = { state: BrewState; checks: Checks };
+
 type BrewStore = BrewState & {
   checks: Checks | null;
   lastResult: BrewRecord | null;
+  beforeBitter: BeforeBitter | null;
+  lastRescueDay: string | null;
+  /** Undo a bitter result caused by a call; the brew continues. */
+  rescueCall: () => boolean;
+  /** Erase every saved brew, building and story (Settings > Delete my data). */
+  resetAll: () => void;
   start: (plannedMin: number) => void;
   /** Call on every tick and when the app returns to the foreground. */
   evaluate: () => BrewRecord | null;
@@ -44,6 +55,12 @@ type BrewStore = BrewState & {
   chooseGuest: (g: GuestId | null) => void;
   markRead: (g: GuestId, index: number) => void;
 };
+
+function pickState(s: BrewState): BrewState {
+  const out = {} as Record<string, unknown>;
+  for (const k of Object.keys(INITIAL_BREW_STATE)) out[k] = s[k as keyof BrewState];
+  return out as BrewState;
+}
 
 function newId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -61,8 +78,17 @@ export const useBrewStore = create<BrewStore>()(
         elapsedMs: number,
         away?: AwayOutcome,
       ): BrewRecord | null => {
-        const out = settleBrew(get(), { result, elapsedMs, now: new Date(), away });
-        set({ ...out.state, checks: null, lastResult: out.record });
+        const before = get();
+        const out = settleBrew(before, { result, elapsedMs, now: new Date(), away });
+        set({
+          ...out.state,
+          checks: null,
+          lastResult: out.record,
+          beforeBitter:
+            result === 'bitter' && before.checks
+              ? { state: pickState(before), checks: before.checks }
+              : null,
+        });
         if (out.record) {
           track({
             name: 'session_result',
@@ -83,6 +109,33 @@ export const useBrewStore = create<BrewStore>()(
         installSeed: Math.floor(Math.random() * 2 ** 31),
         checks: null,
         lastResult: null,
+        beforeBitter: null,
+        lastRescueDay: null,
+
+        rescueCall: () => {
+          const { lastResult, beforeBitter, lastRescueDay } = get();
+          const today = gameDayKey(new Date());
+          if (!beforeBitter || !canRescue(lastResult, lastRescueDay, today)) return false;
+          set({
+            ...beforeBitter.state,
+            checks: beforeBitter.checks,
+            lastResult: null,
+            beforeBitter: null,
+            lastRescueDay: today,
+          });
+          return true;
+        },
+
+        resetAll: () =>
+          set({
+            ...INITIAL_BREW_STATE,
+            buildings: starterBuildings(),
+            installSeed: Math.floor(Math.random() * 2 ** 31),
+            checks: null,
+            lastResult: null,
+            beforeBitter: null,
+            lastRescueDay: null,
+          }),
 
         start: (plannedMin) => {
           const minutes = Math.min(
@@ -191,6 +244,8 @@ export const useBrewStore = create<BrewStore>()(
         chosenGuest: s.chosenGuest,
         checks: s.checks,
         lastResult: s.lastResult,
+        beforeBitter: s.beforeBitter,
+        lastRescueDay: s.lastRescueDay,
       }),
     },
   ),

@@ -6,6 +6,9 @@ import { AppText, Button } from '@/components/ui';
 import { storyPages } from '@/features/stories/content';
 import { useTheme } from '@/theme';
 import { blendColor } from '../blends';
+import { gameDayKey } from '../calendar';
+import { scheduleReady } from '../notifications';
+import { canRescue } from '../rescue';
 import type { BrewRecord } from '../settle';
 import { orderForDay } from '../orders';
 import { useBrewStore } from '../brewStore';
@@ -15,6 +18,9 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
   const { t, i18n } = useTranslation();
   const { colors, spacing, radius } = useTheme();
   const seed = useBrewStore((s) => s.installSeed);
+  const lastRescueDay = useBrewStore((s) => s.lastRescueDay);
+  const rescueCall = useBrewStore((s) => s.rescueCall);
+  const rescuable = canRescue(record, lastRescueDay, gameDayKey(new Date()));
   const b = record.reward.breakdown;
   const guests = useArrivedGuests();
   const guest = t(`guests.${orderForDay(record.day, seed, guests).guest}.name`);
@@ -53,6 +59,25 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
             <AppText>
               {t('result.bitterBody', { seconds: Math.round(record.away.awayMs / 1000) })}
             </AppText>
+          )}
+          {rescuable && (
+            <View style={{ gap: spacing.xs }}>
+              <Button
+                testID="result-rescue"
+                variant="secondary"
+                label={t('result.rescue')}
+                onPress={() => {
+                  if (rescueCall()) {
+                    const left = Math.ceil(useBrewStore.getState().remainingMs() / 1000);
+                    const planned = useBrewStore.getState().active?.plannedMin ?? 0;
+                    if (left > 0) void scheduleReady(left, planned);
+                  }
+                }}
+              />
+              <AppText variant="caption" muted>
+                {t('result.rescueHint')}
+              </AppText>
+            </View>
           )}
           {record.blend && (
             <View
@@ -111,6 +136,11 @@ export function ResultModal({ record, onClose }: { record: BrewRecord; onClose: 
             </AppText>
           )}
           {record.storyBonus && <AppText muted>{t('result.storyBonus')}</AppText>}
+          {record.festival && (
+            <AppText muted>
+              {t('result.festival', { name: t(`festivals.${record.festival}.name`) })}
+            </AppText>
+          )}
           {record.page && (
             <Button
               testID="result-read"

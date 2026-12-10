@@ -1,5 +1,7 @@
 # PLAN.md — Semaver (eski çalışma adı: Steep / Demlik)
 
+> **Rev. 4 (2026-12-10):** Kullanıcı kararıyla **hesap, bulut yedeği ve ortak demlik kapsam dışı**. Uygulama tamamen çevrimdışı ve hesapsız; veriler yalnızca cihazda (MMKV). Supabase, Edge Functions, Realtime ve RLS işleri kaldırıldı (§5, §6.2–6.4 tarihsel kayıt olarak duruyor, uygulanmayacak). M4 artık **"Yerel ritim ve mevsimler"**. Sosyal özellik olmadığı için V12/K6 yaş değerlendirmesi gerekmiyor; yalnızca analitik/çökme raporu rızası kalıyor.
+
 > **Rev. 3 (2026-12-09):** Ad **Semaver** olarak seçildi (paket `app.semaver.focus`). Yeni mekanikler: harman defteri (süre × günün saati × mevsim), günlük misafir siparişleri, semaver (ortak demlik), yaşayan köy. Ayrıntılar CHANGELOG 0.2.0.
 
 > Telefonsuz odak + cozy kasaba kurma oyunu. Bu belge M0 öncesi plan ve onay belgesidir. Kod yazılmadı.
@@ -317,16 +319,16 @@ Her aşama sonunda: derleme + testler yeşil, `CHANGELOG.md`, 5 maddelik özet, 
 - [ ] Hikâye okuyucu (dinamik yazı boyutu, ekran okuyucu)
 - [ ] İçerik: 3 karakter × 12 sayfa (80–120 kelime) **önce EN, sonra TR**; içerik şema doğrulama testi (kelime sayısı, eksik çeviri)
 
-### M4 — Hesap, bulut, ortak demlik
-- [ ] Supabase Auth (Google ile giriş + e-posta bağlantısı; Apple ile giriş Faz 2), hesapsız oynama korunur
-- [ ] `game_saves` yedekleme + version çakışması + yedeği geri yükle
-- [ ] `sessions` eşitleme (çevrimdışı kuyruk)
-- [ ] Odalar: oluştur/katıl (kod), Realtime presence, sonuçlar, ortak bonus, `room_members_public` görünümü
-- [ ] Şikâyet/engelle, görünen ad filtresi, hesap ve veri silme (Edge Function)
-- [ ] Tüm tablolar için RLS testleri
+### M4 — Yerel ritim ve mevsimler (Rev. 4; eski "Hesap, bulut, ortak demlik" iptal)
+- [ ] "Bir arama mı geldi?" kurtarma (V7): acı sonuçta günde 1 kez demi kaldığı yerden sürdürme
+- [ ] `content/seasons.json`: dört mevsim + bayramlar (yıl yıl tarihli), köy renk tonu, bayram kartı, bayram harmanları
+- [ ] Günlük hatırlatma bildirimi (isteğe bağlı, saat seçilebilir, izin ihtiyaç anında)
+- [ ] Haftalık odak grafiği
+- [ ] "Verilerimi sil": tüm yerel verileri uygulama içinden sıfırlama (KVKK/GDPR)
+- [ ] Supabase istemcisi, migration'lar ve DB CI işinin kaldırılması
 
 ### M5 — Mevsimler, mağaza, yayın hazırlığı
-- [ ] `seasons.json` (kış, bahar, Ay Yeni Yılı, Ramazan Bayramı, Diwali, Noel…) tarih aralıkları + yerel saat; değişken tarihli bayramlar yıl yıl listelenir
+- [ ] Mevsim içeriğini genişletme (M4'teki `seasons.json` üstüne kozmetik süsler)
 - [ ] RevenueCat: kozmetik paketler (kültür temaları, mevsim süsleri, demlik modelleri) + destekçi paketi; geri yükleme
 - [ ] Simge, açılış ekranı, telefon/tablet ekran görüntüsü şablonları
 - [ ] Gizlilik politikası, kullanım koşulları, Google Play mağaza metni (EN+TR), **Data safety** tablosu, Play inceleme notu (bildirim izni neden, test hesabı), kapalı test kanalı (yeni kişisel geliştirici hesaplarında Play'in üretim öncesi kapalı test şartı varsa takvime eklenir)
@@ -341,7 +343,7 @@ Her aşama sonunda: derleme + testler yeşil, `CHANGELOG.md`, 5 maddelik özet, 
 | (Faz 2) iOS kilit tespiti güvenilmez | Haksız acılaşma | Yumuşak mod, telemetri, "arama geldi" kurtarma |
 | Gelen arama Android'de uygulama değiştirme gibi görünür | Haksız acılaşma | "Arama geldi" kurtarma butonu (V7) |
 | Android OEM pil optimizasyonları (Xiaomi, Samsung) | Bildirim gecikmesi | Kazanç monotonik saatle; bildirim sadece hatırlatma |
-| Ortak demlik + çocuk kullanıcı | Hukuki | V12 kararı sizde; oda özelliği hesap ve yaş beyanı arkasında |
+| ~~Ortak demlik + çocuk kullanıcı~~ | — | Rev. 4: ortak demlik kapsam dışı |
 | İçerik çeviri kalitesi | TR metin doğal değil | TR çevirisi M3'te sizin gözden geçirmenize sunulur |
 
 ---
