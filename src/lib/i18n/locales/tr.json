@@ -335,7 +335,7 @@
     "title": "Misafirler",
     "pages": "{{count}} / {{total}} sayfa",
     "newPages": "{{count}} yeni",
-    "following": "Takipte",
+    "following": "Sıradaki sayfa buradan",
     "follow": "Bu hikâyeyi takip et",
     "unfollow": "Takibi bırak",
     "followHint": "Her tamamlanan dem, takip ettiğin hikâyenin bir sayfasını açar. Kimseyi takip etmezsen en son gelen misafirin hikâyesi ilerler.",

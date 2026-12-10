@@ -335,7 +335,7 @@
     "title": "Guests",
     "pages": "{{count}} of {{total}} pages",
     "newPages": "{{count}} new",
-    "following": "Following",
+    "following": "Next page comes from here",
     "follow": "Follow this story",
     "unfollow": "Stop following",
     "followHint": "Each finished brew opens one page of the story you follow. If you follow no one, the newest guest's story moves on.",
