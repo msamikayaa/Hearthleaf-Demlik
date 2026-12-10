@@ -113,7 +113,6 @@
     "bitter": "The tea turned bitter",
     "cancelled": "Poured out early",
     "bitterBody": "You were away in another app for {{seconds}} seconds. You still keep half.",
-    "minutes": "{{count}} phone-free minutes",
     "newBlend": "New blend for your journal!",
     "leaves": "+{{count}} tea leaves",
     "materials": "Materials",
@@ -127,7 +126,9 @@
     "storyBonus": "Every story is read: +1 material instead",
     "rescue": "A call came in? Keep brewing",
     "rescueHint": "You can undo a bitter brew caused by a call once a day.",
-    "festival": "{{name}} gift: +1 material"
+    "festival": "{{name}} gift: +1 material",
+    "minutes_one": "{{count}} phone-free minute",
+    "minutes_other": "{{count}} phone-free minutes"
   },
   "materials": {
     "brick": "Brick",

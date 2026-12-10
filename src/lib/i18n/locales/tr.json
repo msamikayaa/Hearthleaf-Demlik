@@ -113,7 +113,6 @@
     "bitter": "Çay acılaştı",
     "cancelled": "Erken döküldü",
     "bitterBody": "{{seconds}} saniye başka bir uygulamadaydın. Yine de yarısı sende kaldı.",
-    "minutes": "{{count}} dakika telefonsuz",
     "newBlend": "Defterine yeni bir harman!",
     "leaves": "+{{count}} çay yaprağı",
     "materials": "Malzemeler",
@@ -127,7 +126,9 @@
     "storyBonus": "Bütün hikâyeler okundu: yerine +1 malzeme",
     "rescue": "Telefon mu geldi? Demlemeye devam et",
     "rescueHint": "Bir aramanın acılaştırdığı demi günde bir kez geri alabilirsin.",
-    "festival": "{{name}} hediyesi: +1 malzeme"
+    "festival": "{{name}} hediyesi: +1 malzeme",
+    "minutes_other": "{{count}} dakika telefonsuz",
+    "minutes_one": "{{count}} dakika telefonsuz"
   },
   "materials": {
     "brick": "Tuğla",
